@@ -4675,7 +4675,7 @@ export const roles = [
 		"id": "zeno-2023-11",
 		"title": "Head of Engineering",
 		"company": "Zeno",
-		"location": "Dubai · Remote",
+		"location": "Dubai, United Arab Emirates · Remote",
 		"start": "2023-11",
 		"end": "2024-08",
 		"summary": "Head of engineering at an early-stage startup building a gamified, interactive video learning platform. Hands-on: I designed the architecture and wrote most of the core codebase.",
@@ -4918,7 +4918,7 @@ export const roles = [
 		"id": "ityka-2013-06",
 		"title": "System Administrator",
 		"company": "Ityka",
-		"location": "France",
+		"location": "Bordeaux",
 		"start": "2013-06",
 		"end": "2015-06",
 		"summary": "Started as an internship during my studies. Ran the infrastructure of a small call centre end to end.",
@@ -5362,7 +5362,7 @@ export const skills = [
 ]
 
 /** A hash of everything above, so a cache written from older content can be told apart. */
-export const version = "deb7a5840d8a"
+export const version = "2f2241084220"
 
 export const content = { site, shelves, posts, roles, schools, skills, version }
 
