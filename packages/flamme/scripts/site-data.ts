@@ -1,9 +1,10 @@
 /**
  * The site's data, adapted to `@emmanuel/schema`.
  *
- * The Library is curated in `data/portfolio.ts` and the experience entries in
- * `data/experience.ts`. The schemas are not identical, which is what the adapters
- * are for:
+ * The Library is curated in `data/portfolio.ts`. The experience entries are in
+ * `data/experience.generated.ts`, which is generated from a private source and
+ * must not be edited here. The schemas are not identical, which is what the
+ * adapters are for:
  *
  *   - a portfolio entry leaves out what it does not have (a homepage, an end
  *     year, links); `ProjectShape` carries each as `null` or an empty list, and
@@ -15,7 +16,7 @@
  */
 
 import type { ProjectShape, RoleShape, SchoolShape, ShelfShape, SkillShape } from "@emmanuel/schema"
-import { education, roles } from "./data/experience.ts"
+import { education, roles } from "./data/experience.generated.ts"
 import { type PortfolioEntry, portfolio, shelves as shelfList } from "./data/portfolio.ts"
 import { pulls } from "./data/contributions.ts"
 import { skills as skillList } from "./data/skills.ts"
