@@ -101,12 +101,12 @@ export const roles: Role[] = [
 	},
 	{
 		company: "Nuxt",
-		title: "Core Team",
+		title: "Nuxt Team",
 		start: "2023-03",
 		end: null,
 		location: "Remote · Part-time",
 		summary:
-			"Nuxt core team. Most of my work is on Nitro, the server engine that Nuxt and several other frameworks run on, and its integration with AWS, Azure, Cloudflare, Vercel and Netlify.",
+			"Nuxt team. Most of my work is on Nitro, the server engine that Nuxt and several other frameworks run on, and its integration with AWS, Azure, Cloudflare, Vercel and Netlify.",
 		highlights: [
 			"Work at framework level reaches millions of developers and users.",
 			"I also author and maintain community modules for Auth.js, Vue Query, form actions and server blocks."

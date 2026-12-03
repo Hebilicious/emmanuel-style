@@ -4697,12 +4697,12 @@ export const roles = [
 	},
 	{
 		"id": "nuxt-2023-03",
-		"title": "Core Team",
+		"title": "Nuxt Team",
 		"company": "Nuxt",
 		"location": "Remote · Part-time",
 		"start": "2023-03",
 		"end": null,
-		"summary": "Nuxt core team. Most of my work is on Nitro, the server engine that Nuxt and several other frameworks run on, and its integration with AWS, Azure, Cloudflare, Vercel and Netlify.",
+		"summary": "Nuxt team. Most of my work is on Nitro, the server engine that Nuxt and several other frameworks run on, and its integration with AWS, Azure, Cloudflare, Vercel and Netlify.",
 		"highlights": [
 			"Work at framework level reaches millions of developers and users.",
 			"I also author and maintain community modules for Auth.js, Vue Query, form actions and server blocks."
@@ -5362,7 +5362,7 @@ export const skills = [
 ]
 
 /** A hash of everything above, so a cache written from older content can be told apart. */
-export const version = "2f2241084220"
+export const version = "d55de5251e84"
 
 export const content = { site, shelves, posts, roles, schools, skills, version }
 
