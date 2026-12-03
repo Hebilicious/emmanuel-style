@@ -1,8 +1,10 @@
+// Generated. Do not edit by hand: changes here are overwritten.
+
 /**
  * Experience entries.
  *
- * Taken from the LinkedIn profile as approved and applied on 28 October 2026
- * (`~/GitHub/linked-in/profile.md`), which is the source of truth: a role's title,
+ * Taken from the LinkedIn profile as approved and applied on 28 October 2026,
+ * which is the source of truth: a role's title,
  * dates, place and text are the profile's, with its bullets as the highlights. The
  * stack of each role is the technology its text names. When the profile changes,
  * change this file to match; nothing here is written from memory.
@@ -66,7 +68,7 @@ export const roles: Role[] = [
 			"Built the web apps, backends and APIs end to end.",
 			"Wrote and published the SDKs and CLIs developers use to bridge to and build on Zeko.",
 			"Designed the infrastructure and migrated it to Cloudflare.",
-			"Led the team's move to agentic development: Linear-based workflows from issue to merged PR, shared agent context, verification and review.",
+			"Led the team's move to agentic development: Linear-based workflows from issue to merged PR, shared agent context, evals, verification and review.",
 			"Set up Sentry error reporting and the bug triage loop.",
 			"Worked on OCaml protocol code, smart contracts and ZK circuits."
 		],
@@ -285,7 +287,7 @@ export const roles: Role[] = [
 export const education = [
 	{
 		school: "Supinfo",
-		degree: "Computer science",
+		qualification: "Computer science",
 		start: "2013-09",
 		end: "2015-06",
 		location: "France",
