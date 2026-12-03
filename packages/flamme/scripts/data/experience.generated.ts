@@ -3,16 +3,15 @@
 /**
  * Experience entries.
  *
- * Taken from the LinkedIn profile as approved and applied on 28 October 2026,
- * which is the source of truth: a role's title,
- * dates, place and text are the profile's, with its bullets as the highlights. The
- * stack of each role is the technology its text names. When the profile changes,
- * change this file to match; nothing here is written from memory.
+ * Generated from the LinkedIn profile as approved, which is the source of truth: a role's
+ * title, dates, place and text are the profile's, with its bullets as the highlights. The
+ * stack of each role is the technology its text names. Do not edit by hand; nothing here is
+ * written from memory.
  *
  * What the profile does not say is filled in as little as possible, and marked:
  * Ityka's end is given as the year 2015, and June is used, the month before the
- * next role starts; Supinfo is given as 2013 to 2015, set here as school years;
- * neither has a place on the profile, so both say France.
+ * next role starts; Supinfo is given as 2013 to 2015, set here as school years, and
+ * has no place on the profile, so it says France.
  */
 export interface Role {
 	company: string
@@ -90,7 +89,7 @@ export const roles: Role[] = [
 		title: "Head of Engineering",
 		start: "2023-11",
 		end: "2024-08",
-		location: "Dubai · Remote",
+		location: "Dubai, United Arab Emirates · Remote",
 		summary:
 			"Head of engineering at an early-stage startup building a gamified, interactive video learning platform. Hands-on: I designed the architecture and wrote most of the core codebase.",
 		highlights: [
@@ -272,7 +271,7 @@ export const roles: Role[] = [
 		title: "System Administrator",
 		start: "2013-06",
 		end: "2015-06",
-		location: "France",
+		location: "Bordeaux",
 		summary:
 			"Started as an internship during my studies. Ran the infrastructure of a small call centre end to end.",
 		highlights: [
