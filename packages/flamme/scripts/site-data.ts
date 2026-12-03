@@ -1,18 +1,19 @@
 /**
- * The site's data, adapted to `@emmanuel/schema`.
+ * The site's data, converted to the types of `@emmanuel/schema`.
  *
- * The Library is curated in `data/portfolio.ts`. The experience entries are in
- * `data/experience.generated.ts`, which is generated from a private source and
- * must not be edited here. The schemas are not identical, which is what the
- * adapters are for:
+ * The data files are written by hand: the Library in `data/portfolio.ts`, and the
+ * experience entries in `data/experience.generated.ts`, which is exported from a
+ * private source and must not be edited here. The pages read the data through the
+ * GraphQL schema, whose types differ from the files in two ways. The functions
+ * below convert one into the other:
  *
- *   - a portfolio entry leaves out what it does not have (a homepage, an end
- *     year, links); `ProjectShape` carries each as `null` or an empty list, and
- *     says whether the entry is a project of its own or outside work;
- *   - the experience `Role` has no id; `RoleShape` exposes one, derived from the
- *     company and the start month, which is stable across builds;
- *   - the education entry spells its qualification `degree`; `SchoolShape` spells
- *     it `qualification`.
+ *   - A portfolio entry leaves out what it does not have (a homepage, an end
+ *     year, links). `ProjectShape` needs every field, so each missing one becomes
+ *     `null` or an empty list, and it also says whether the entry is a project of
+ *     its own or outside work.
+ *   - A role or a school has no id in the files. The schema needs one, so it is
+ *     made from the company or school and the start month, for example
+ *     `zeko-2024-11`. It stays the same from one build to the next.
  */
 
 import type { ProjectShape, RoleShape, SchoolShape, ShelfShape, SkillShape } from "@emmanuel/schema"
@@ -98,7 +99,7 @@ export const experiences: RoleShape[] = roles.map((role) => ({
 
 export const schools: SchoolShape[] = education.map((entry) => ({
 	id: `${slugify(entry.school)}-${entry.start}`,
-	qualification: entry.degree,
+	qualification: entry.qualification,
 	school: entry.school,
 	location: entry.location,
 	start: entry.start,

@@ -287,7 +287,7 @@ export const roles: Role[] = [
 export const education = [
 	{
 		school: "Supinfo",
-		degree: "Computer science",
+		qualification: "Computer science",
 		start: "2013-09",
 		end: "2015-06",
 		location: "France",
