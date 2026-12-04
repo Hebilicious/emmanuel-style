@@ -38,3 +38,6 @@ old
 
 # cssforge's `--mode all` also writes Style Dictionary tokens, which nothing here reads
 **/.cssforge/tokens.sd.json
+
+# Cargo build output of the vendored Flamme crates
+vendor/target/
