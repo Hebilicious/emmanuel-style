@@ -1029,12 +1029,12 @@ const boxStroke = (kind: string | undefined) =>
 	stroke-dashoffset: 0;
 }
 
-:global([data-cursor="true"]) .Line {
+[data-cursor="true"] .Line {
 	animation: cover-draw 900ms cubic-bezier(0.3, 0.6, 0.2, 1) both;
 	animation-delay: calc(var(--order, 0) * 30ms);
 }
 
-:global([data-cursor="true"]) .Dot {
+[data-cursor="true"] .Dot {
 	animation: cover-dot 900ms ease-out both;
 }
 

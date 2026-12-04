@@ -427,7 +427,7 @@ const blurbOf = (section: (typeof sections)[number]) =>
 	transition: opacity 500ms linear;
 }
 
-:global(:root[data-relief-shown]) .Photo {
+:root[data-relief-shown] .Photo {
 	opacity: 0;
 }
 
@@ -435,7 +435,7 @@ const blurbOf = (section: (typeof sections)[number]) =>
  * A page that is turning away (`shell/route-turns.ts`) is no longer in the pane the
  * press draws the relief for, so it shows its own photograph, or the plate is empty.
  */
-:global(:root [data-leaving]) .Photo {
+:root [data-leaving] .Photo {
 	opacity: 1;
 	transition: none;
 }
@@ -453,7 +453,7 @@ const blurbOf = (section: (typeof sections)[number]) =>
 	transition: opacity 400ms linear 600ms;
 }
 
-:global(:root[data-relief-shown]) .Live {
+:root[data-relief-shown] .Live {
 	opacity: 1;
 }
 
@@ -533,7 +533,7 @@ const blurbOf = (section: (typeof sections)[number]) =>
 	font-size: 0.85em;
 }
 
-:global(.mouse-enabled) .Link:hover {
+.mouse-enabled .Link:hover {
 	color: var(--ink);
 }
 

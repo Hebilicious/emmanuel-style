@@ -142,16 +142,16 @@ withDefaults(
 }
 
 /* The render is light on dark; on light paper it is printed dark. */
-:global(.LightTheme) .EmblemPicture {
+.LightTheme .EmblemPicture {
 	filter: invert(1);
 }
 
-:global(:root[data-relief-shown]) .EmblemPicture {
+:root[data-relief-shown] .EmblemPicture {
 	opacity: 0;
 }
 
 /* A page turning away shows its own picture: the press draws the relief for the pane it left. */
-:global(:root [data-leaving]) .EmblemPicture {
+:root [data-leaving] .EmblemPicture {
 	opacity: 0.85;
 	transition: none;
 }

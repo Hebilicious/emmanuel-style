@@ -201,7 +201,7 @@ defineExpose({
 	cursor: default;
 }
 
-:global(.mouse-enabled) .Turn:not(:disabled):hover {
+.mouse-enabled .Turn:not(:disabled):hover {
 	border-color: var(--accent);
 }
 

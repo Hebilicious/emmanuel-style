@@ -54,7 +54,7 @@ const shell = useShell()
 	transform: rotate(180deg);
 }
 
-:global(.mouse-enabled) .Switch:hover,
+.mouse-enabled .Switch:hover,
 .Switch:focus-visible {
 	color: var(--accent);
 	border-color: var(--accent);

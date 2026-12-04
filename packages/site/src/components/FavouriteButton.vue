@@ -106,7 +106,7 @@ const toggle = async () => {
 	animation: favourite-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-:global(.mouse-enabled) .Favourite:hover {
+.mouse-enabled .Favourite:hover {
 	border-color: var(--accent);
 	color: var(--accent);
 }
