@@ -11,7 +11,7 @@
  * added, not on every build: the outputs are committed, so a build needs no image
  * tooling and is the same on every machine.
  *
- *   pnpm --filter @emmanuel/flamme run images
+ *   pnpm --filter @emmanuel/site run images
  */
 
 import { execFileSync } from "node:child_process"

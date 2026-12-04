@@ -12,7 +12,7 @@ with distance, which is what a browser without the press shows.
 
 Run from the package, with Blender on the path:
 
-    pnpm --filter @emmanuel/flamme run emblems
+    pnpm --filter @emmanuel/site run emblems
 
     blender --background --python scripts/blender/emblems.py -- <output directory>
 """

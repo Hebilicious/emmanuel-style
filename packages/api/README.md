@@ -104,7 +104,7 @@ configuration:
 cd packages/api && pnpm dev --port 8787
 
 # terminal 2
-cd packages/flamme && pnpm exec vite dev
+cd packages/site && pnpm exec vite dev
 ```
 
 Set `VITE_API_BASE` when the worker runs elsewhere.
@@ -121,7 +121,7 @@ Set `VITE_API_BASE` when the worker runs elsewhere.
    origin, which is how the same-origin route setup works:
 
    ```sh
-   cd packages/flamme && VITE_API_BASE=https://emmanuel-style-api.<account>.workers.dev pnpm build
+   cd packages/site && VITE_API_BASE=https://emmanuel-style-api.<account>.workers.dev pnpm build
    ```
 
    The API allows cross-origin calls from `ALLOWED_ORIGINS` in `wrangler.jsonc`,

@@ -12,7 +12,7 @@
  * `public/fonts` are committed, so a build needs no font tooling. Run by hand
  * when a face changes, with uv on the path:
  *
- *   pnpm --filter @emmanuel/flamme run fonts
+ *   pnpm --filter @emmanuel/site run fonts
  */
 
 import { execFileSync } from "node:child_process"

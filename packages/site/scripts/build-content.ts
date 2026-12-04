@@ -10,7 +10,7 @@
  * for a field that does not exist fails at build time, and the data answers from
  * the bundle with the network off.
  *
- * Run it with `pnpm --filter @emmanuel/flamme run content`.
+ * Run it with `pnpm --filter @emmanuel/site run content`.
  */
 
 import { createHash } from "node:crypto"

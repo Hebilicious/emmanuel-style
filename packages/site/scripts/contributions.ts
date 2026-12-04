@@ -6,7 +6,7 @@
  * data, not prose: it is fetched with the GitHub CLI and committed, and a build
  * never needs the network. Run by hand when there is new work to show:
  *
- *   pnpm --filter @emmanuel/flamme run contributions
+ *   pnpm --filter @emmanuel/site run contributions
  */
 import { execFileSync } from "node:child_process"
 import { writeFileSync } from "node:fs"

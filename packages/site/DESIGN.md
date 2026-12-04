@@ -26,12 +26,12 @@ These are the owner's standing requirements. A change must keep every one of the
 
 ## Packages
 
-- `packages/flamme`: the site, on Flamme, with Vize compiling the single-file components (`vite.config.ts` is
+- `packages/site`: the site, on Flamme, with Vize compiling the single-file components (`vite.config.ts` is
   `plugins: [vize(), flamme()]`; `@vitejs/plugin-vue` is not used).
 - `packages/api`: the Cloudflare Worker for favourites and star counts. It answers `/api/*` on emmanuel.style, in front
   of the site, with `/api/health` and `/api/graphql`. Its `/` returns 404, which is correct.
 - `packages/schema`: the GraphQL schema the two share, written with Pothos.
-- `packages/site`: the site's build, packed as a Cloudflare Worker of static files.
+- `packages/site-worker`: the site's build, packed as a Cloudflare Worker of static files.
 - The previous builds live on the `legacy/astro` and `legacy/nuxt` branches.
 - `vendor/flamme`: Flamme itself, vendored because it is not published. `AGENTS.md` says how to get its builds.
 
@@ -49,7 +49,7 @@ the cursor, the footnote jumps, the prompt's commands (`terminal.ts`) and the We
 **Data.** Stars and favourites go to the worker through the GraphQL documents in `src/documents/`. The transport sends
 them to `VITE_API_BASE` if it is set, to the local worker in dev, and otherwise to the site's own origin. Favourites are
 local first: a toggle made offline is queued and replayed on reconnect. The content comes from markdown, built into
-`.content/content.ts` by `pnpm --filter @emmanuel/flamme run content`. The experience data is exported from another
+`.content/content.ts` by `pnpm --filter @emmanuel/site run content`. The experience data is exported from another
 repository into `scripts/data/experience.generated.ts`; never edit that file by hand.
 
 **Offline.** Every route loads with the network off and no console errors. `scripts/build.ts` versions the service

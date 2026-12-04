@@ -3,7 +3,7 @@ import { bindings, defineConfig, exports, triggers } from "cf/config"
 /**
  * The worker behind the site: favourites and star counts, at emmanuel.style/api.
  *
- * The site is a worker of its own on the same host (`packages/flamme`); this one
+ * The site is a worker of its own on the same host (`packages/site`); this one
  * answers `/api/*` in front of it. `cf deploy` reads this file; `wrangler` does
  * not.
  */

@@ -5,7 +5,7 @@
  *
  *   - the worker (`@emmanuel/api`) binds it to the Durable Objects and serves it
  *     over HTTP, which is how favourites and star counts reach a browser;
- *   - the site (`@emmanuel/flamme`) compiles its documents against it, so a
+ *   - the site (`@emmanuel/site`) compiles its documents against it, so a
  *     document that asks for a field that does not exist fails at build time.
  *
  * The content types (`Site`, `Post`, `Shelf`, `Project`, `Role`) are in the

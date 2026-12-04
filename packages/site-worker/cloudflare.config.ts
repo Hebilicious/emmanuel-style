@@ -6,7 +6,7 @@ import { defineConfig } from "cf/config"
  * It has no code of its own to run: the worker is its files. Which directory they
  * come from is a build setting, in `wrangler.config.ts` beside this file.
  *
- * This is a package of its own, beside `packages/flamme`, on purpose. `cf` builds
+ * This is a package of its own, beside `packages/site`, on purpose. `cf` builds
  * a project with the tool it finds in it, and in a Vite project that is a plain
  * `vite build`: it would skip the steps that write a document per route and the
  * service worker's list of files. Here there is nothing to find, so `cf` packs the
