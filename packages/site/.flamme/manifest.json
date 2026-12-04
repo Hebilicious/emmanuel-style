@@ -2,7 +2,7 @@
   "version": 1,
   "compiler": "0.0.0",
   "runtime": "0.0.0",
-  "schemaHash": "68f88f153c7e563f2dd3ce654c835119717a4cce2bb6babed5ed120df880fbe6",
+  "schemaHash": "dde24f646712824e5e8db58418caa72580d206c3061e4efaf91e3caba501f163",
   "documents": [
     {
       "name": "Blog",

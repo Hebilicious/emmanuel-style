@@ -4,20 +4,6 @@
 	"private": true,
 	"description": "emmanuel.style, built with Flamme, Vize and a Pothos GraphQL backend.",
 	"type": "module",
-	"scripts": {
-		"dev": "pnpm run cssforge && vite",
-		"build": "pnpm run cssforge && tsx ./scripts/build.ts",
-		"preview": "vite preview --port 4322",
-		"typecheck": "flamme generate && vue-tsc -p tsconfig.json",
-		"content": "tsx ./scripts/build-content.ts",
-		"content:check": "tsx ./scripts/check-content.ts",
-		"cssforge": "cssforge --config ./cssforge.config.ts --mode all --css ./src/styles/cssforge.css --json ./.cssforge/output.json --ts ./.cssforge/output.ts",
-		"codegen": "flamme generate",
-		"images": "tsx ./scripts/optimize-images.ts",
-		"contributions": "tsx ./scripts/contributions.ts",
-		"emblems": "blender --background --python ./scripts/blender/emblems.py -- ./public/images/emblems",
-		"fonts": "tsx ./scripts/fonts.ts"
-	},
 	"dependencies": {
 		"@emmanuel/schema": "workspace:*",
 		"@flamme/core": "workspace:*",

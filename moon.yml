@@ -1,13 +1,25 @@
 # yaml-language-server: $schema=.moon/cache/schemas/project.json
 
+# The workspace root: the checks that cover every package at once.
+id: root
 layer: tool
 
 tasks:
-  format-all:
+  format:
     command: oxfmt --check
     options:
       cache: false
-  format-all-fix:
+  format-fix:
     command: oxfmt
     options:
       cache: false
+      runInCI: false
+  lint:
+    command: oxlint
+    options:
+      cache: false
+  lint-fix:
+    command: oxlint --fix
+    options:
+      cache: false
+      runInCI: false

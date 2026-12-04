@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../.moon/cache/schemas/project.json
+
+tasks:
+  dev:
+    command: cf dev
+    preset: server
+  build:
+    command: cf build
+    options:
+      cache: false
+  typecheck:
+    command: tsc --noEmit
+    options:
+      cache: false
+  test:
+    command: node --test src/*.test.ts
+    options:
+      cache: false
+  # Regenerates the binding types after a binding changes.
+  types:
+    command: cf workers types
+    options:
+      cache: false
+      runInCI: false
+  deploy:
+    command: cf deploy --prebuilt
+    deps: [build]
+    options:
+      cache: false
+      runInCI: false
+  deploy-check:
+    command: cf deploy --prebuilt --dry-run
+    deps: [build]
+    options:
+      cache: false
+  deploy-pr:
+    command: cf previews deploy --prebuilt
+    deps: [build]
+    options:
+      cache: false
+      runInCI: false

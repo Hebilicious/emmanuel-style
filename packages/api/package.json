@@ -3,15 +3,6 @@
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
-	"scripts": {
-		"dev": "cf dev",
-		"deploy": "cf deploy",
-		"deploy:check": "cf deploy --dry-run",
-		"deploy-pr": "cf previews deploy",
-		"test": "node --test src/*.test.ts",
-		"typecheck": "tsc --noEmit",
-		"types": "cf workers types"
-	},
 	"dependencies": {
 		"graphql": "16.14.2",
 		"hono": "catalog:api"

@@ -1,6 +1,6 @@
 # Generated from packages/schema/src/index.ts. Do not edit by hand.
 #
-# `pnpm --filter @emmanuel/schema emit` writes it; the site's Flamme compiler
+# `moon run schema:emit` writes it; the site's Flamme compiler
 # validates every document against it.
 
 """One block of a page body, in reading order."""

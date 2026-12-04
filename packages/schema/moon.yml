@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../.moon/cache/schemas/project.json
+
+tasks:
+  # Writes `schema.graphql`, the SDL the site's Flamme compiler validates against.
+  emit:
+    command: tsx src/emit.ts
+    options:
+      cache: false
+      runInCI: false
+  typecheck:
+    command: tsc --noEmit
+    options:
+      cache: false

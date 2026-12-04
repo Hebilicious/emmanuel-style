@@ -73,11 +73,11 @@ secret to raise the upstream limit from 60 to 5000 an hour.
 
 ```sh
 pnpm install
-pnpm dev           # cf dev on http://localhost:8787
-pnpm test          # node --test, covers toggle idempotency per reader
-pnpm types         # regenerate the binding types after a binding change
-pnpm typecheck     # tsc --noEmit
-pnpm deploy:check  # build and validate a deploy without uploading
+moon run api:dev           # cf dev on http://localhost:8787
+moon run api:test          # node --test, covers toggle idempotency per reader
+moon run api:types         # regenerate the binding types after a binding change
+moon run api:typecheck     # tsc --noEmit
+moon run api:deploy-check  # build and validate a deploy without uploading
 ```
 
 The worker is configured in `cloudflare.config.ts` and deployed by CI when a pull
@@ -88,7 +88,7 @@ To check the GraphQL surface by hand against a state of its own, so an existing
 counter does not make the first answer look wrong:
 
 ```sh
-pnpm dev --port 8788 --persist-to /tmp/api-state
+moon run api:dev -- --port 8788 --persist-to /tmp/api-state
 curl -X POST localhost:8788/api/graphql -H 'content-type: application/json' \
   -H 'x-reader-id: a' -d '{"query":"mutation{ toggleFavourite(slug:\"x\"){count} }"}'
 ```
@@ -101,10 +101,10 @@ configuration:
 
 ```sh
 # terminal 1
-cd packages/api && pnpm dev --port 8787
+moon run api:dev -- --port 8787
 
 # terminal 2
-cd packages/site && pnpm exec vite dev
+moon run site:dev
 ```
 
 Set `VITE_API_BASE` when the worker runs elsewhere.
@@ -114,14 +114,14 @@ Set `VITE_API_BASE` when the worker runs elsewhere.
 1. Deploy the worker, then note its origin:
 
    ```sh
-   cd packages/api && pnpm deploy
+   moon run api:deploy
    ```
 
 2. Point the site at it and rebuild. Without this the site only talks to its own
    origin, which is how the same-origin route setup works:
 
    ```sh
-   cd packages/site && VITE_API_BASE=https://emmanuel-style-api.<account>.workers.dev pnpm build
+   VITE_API_BASE=https://emmanuel-style-api.<account>.workers.dev moon run site:build
    ```
 
    The API allows cross-origin calls from `ALLOWED_ORIGINS` in `wrangler.jsonc`,

@@ -12,7 +12,7 @@
  * own (its address), a cover the component can draw, a place on the front page that
  * no other project has, and outside work carries its pull requests.
  *
- * Run it with `pnpm --filter @emmanuel/site run content:check`.
+ * Run it with `moon run site:content-check`.
  */
 
 import { pulls } from "./data/contributions.ts"

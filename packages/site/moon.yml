@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../.moon/cache/schemas/project.json
+
+tasks:
+  # The design tokens, as CSS for the site and as JSON and TypeScript for the scripts.
+  cssforge:
+    command: cssforge --config ./cssforge.config.ts --mode all --css ./src/styles/cssforge.css --json ./.cssforge/output.json --ts ./.cssforge/output.ts
+    inputs:
+      - cssforge.config.ts
+      - palette.generated.ts
+    outputs:
+      - src/styles/cssforge.css
+      - .cssforge/output.json
+      - .cssforge/output.ts
+  dev:
+    command: vite
+    deps: [cssforge]
+    preset: server
+  build:
+    command: tsx ./scripts/build.ts
+    deps: [cssforge]
+    options:
+      cache: false
+  preview:
+    command: vite preview --port 4322
+    preset: server
+  codegen:
+    command: flamme generate
+    options:
+      cache: false
+  typecheck:
+    command: vue-tsc -p tsconfig.json
+    deps: [codegen]
+    options:
+      cache: false
+  test:
+    command: vitest run
+    options:
+      cache: false
+  content:
+    command: tsx ./scripts/build-content.ts
+    options:
+      cache: false
+  content-check:
+    command: tsx ./scripts/check-content.ts
+    options:
+      cache: false
+  images:
+    command: tsx ./scripts/optimize-images.ts
+    options:
+      cache: false
+      runInCI: false
+  contributions:
+    command: tsx ./scripts/contributions.ts
+    options:
+      cache: false
+      runInCI: false
+  emblems:
+    command: blender --background --python ./scripts/blender/emblems.py -- ./public/images/emblems
+    toolchains: [system]
+    options:
+      cache: false
+      runInCI: false
+  fonts:
+    command: tsx ./scripts/fonts.ts
+    options:
+      cache: false
+      runInCI: false
