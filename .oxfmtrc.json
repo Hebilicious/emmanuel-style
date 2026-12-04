@@ -8,6 +8,7 @@
 	"ignorePatterns": [
 		"vendor/**",
 		"**/.cssforge/**",
+		"**/src/styles/cssforge.css",
 		"**/.flamme/**",
 		"**/.content/**",
 		"**/.wrangler/**",
