@@ -26,30 +26,26 @@ const two = (value: number) => String(value).padStart(2, "0")
 </script>
 
 <template>
-  <div class="Strip" aria-hidden="true">
-    <div class="Track" :style='{ "--count": projects.length }'>
-      <div v-for="copy of 2" :key="copy" class="Run">
-        <figure
-          v-for="(project, index) of projects"
-          :key="project.name"
-          class="Card">
-          <span class="Plate">
-            <Cover
-              :motif="project.cover"
-              :seed="project.name"
-              :activity="project.activity"
-              :count="project.contributions"
-              :ratio="16 / 9"
-            />
-          </span>
-          <figcaption class="Caption">
-            <span class="Number">No.&nbsp;{{ two(index + 1) }}</span>
-            <span class="Name">{{ project.title }}</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
+	<div class="Strip" aria-hidden="true">
+		<div class="Track" :style="{ '--count': projects.length }">
+			<div v-for="copy of 2" :key="copy" class="Run">
+				<figure v-for="(project, index) of projects" :key="project.name" class="Card">
+					<span class="Plate">
+						<Cover
+							:motif="project.cover"
+							:seed="project.name"
+							:activity="project.activity"
+							:count="project.contributions"
+							:ratio="16 / 9" />
+					</span>
+					<figcaption class="Caption">
+						<span class="Number">No.&nbsp;{{ two(index + 1) }}</span>
+						<span class="Name">{{ project.title }}</span>
+					</figcaption>
+				</figure>
+			</div>
+		</div>
+	</div>
 </template>
 
 <style scoped>
@@ -60,92 +56,86 @@ const two = (value: number) => String(value).padStart(2, "0")
  * cut by an edge.
  */
 .Strip {
-  --caption: 1.7rem;
-  --gap: var(--spacing_fluid-tight-space-tight-m);
-  position: relative;
-  flex: 1 1 0;
-  min-height: 7rem;
-  overflow: clip;
-  container-type: size;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
+	--caption: 1.7rem;
+	--gap: var(--spacing_fluid-tight-space-tight-m);
+	position: relative;
+	flex: 1 1 0;
+	min-height: 7rem;
+	overflow: clip;
+	container-type: size;
+	mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
 /* Both copies of the row, moved left by one of them, at the same pace for ever. */
 .Track {
-  display: flex;
-  width: max-content;
-  height: 100%;
-  animation: strip-drift calc(var(--count) * 7s) linear infinite;
+	display: flex;
+	width: max-content;
+	height: 100%;
+	animation: strip-drift calc(var(--count) * 7s) linear infinite;
 }
 
 .Run {
-  display: flex;
-  gap: var(--gap);
-  padding-inline-end: var(--gap);
+	display: flex;
+	gap: var(--gap);
+	padding-inline-end: var(--gap);
 }
 
 .Card {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  width: calc((100cqh - var(--caption)) * 16 / 9);
-  margin: 0;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	width: calc((100cqh - var(--caption)) * 16 / 9);
+	margin: 0;
 }
 
 .Plate {
-  position: relative;
-  display: block;
-  height: calc(100cqh - var(--caption));
-  overflow: hidden;
-  border: var(--spacing-size-hairline) solid var(--rule-strong);
-  background: var(--sunk);
+	position: relative;
+	display: block;
+	height: calc(100cqh - var(--caption));
+	overflow: hidden;
+	border: var(--spacing-size-hairline) solid var(--rule-strong);
+	background: var(--sunk);
 }
 
 .Plate :deep(svg) {
-  position: absolute;
-  inset: 0;
+	position: absolute;
+	inset: 0;
 }
 
 .Caption {
-  display: flex;
-  align-items: baseline;
-  gap: 0.8em;
-  height: var(--caption);
-  padding-top: 0.45rem;
-  overflow: hidden;
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
+	display: flex;
+	align-items: baseline;
+	gap: 0.8em;
+	height: var(--caption);
+	padding-top: 0.45rem;
+	overflow: hidden;
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
 }
 
 .Number {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+	color: var(--accent);
+	font-variant-numeric: tabular-nums;
 }
 
 .Name {
-  overflow: hidden;
-  color: var(--ink);
-  font-weight: var(--typography-weight-body-bold);
-  text-overflow: ellipsis;
+	overflow: hidden;
+	color: var(--ink);
+	font-weight: var(--typography-weight-body-bold);
+	text-overflow: ellipsis;
 }
 
 @keyframes strip-drift {
-  to {
-    transform: translateX(-50%);
-  }
+	to {
+		transform: translateX(-50%);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .Track {
-    animation: none;
-  }
+	.Track {
+		animation: none;
+	}
 }
 </style>

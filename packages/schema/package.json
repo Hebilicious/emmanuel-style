@@ -2,8 +2,8 @@
 	"name": "@emmanuel/schema",
 	"version": "0.0.0",
 	"private": true,
-	"type": "module",
 	"description": "The GraphQL schema for emmanuel.style, built with Pothos, plus the generated SDL the Flamme compiler validates against.",
+	"type": "module",
 	"exports": {
 		".": {
 			"types": "./src/index.ts",

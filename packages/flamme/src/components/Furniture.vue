@@ -45,87 +45,87 @@ const running = computed(() => {
 </script>
 
 <template>
-  <div class="Furniture" aria-hidden="true">
-    <span class="Crop TopLeft"></span>
-    <span class="Crop TopRight"></span>
-    <span class="Crop BottomLeft"></span>
-    <span class="Crop BottomRight"></span>
+	<div class="Furniture" aria-hidden="true">
+		<span class="Crop TopLeft"></span>
+		<span class="Crop TopRight"></span>
+		<span class="Crop BottomLeft"></span>
+		<span class="Crop BottomRight"></span>
 
-    <span class="Pile Read" :style='{ "--edges": read }'></span>
-    <span class="Pile Ahead" :style='{ "--edges": left }'></span>
+		<span class="Pile Read" :style="{ '--edges': read }"></span>
+		<span class="Pile Ahead" :style="{ '--edges': left }"></span>
 
-    <span class="Running">{{ running }}</span>
-  </div>
+		<span class="Running">{{ running }}</span>
+	</div>
 </template>
 
 <style scoped>
 .Furniture {
-  --margin: var(--spacing_fluid-gutter-space-gutter-s);
-  position: absolute;
-  inset-block: 0;
-  inset-inline: calc(var(--margin) * -1);
-  pointer-events: none;
-  color: var(--faint);
+	--margin: var(--spacing_fluid-gutter-space-gutter-s);
+	position: absolute;
+	inset-block: 0;
+	inset-inline: calc(var(--margin) * -1);
+	pointer-events: none;
+	color: var(--faint);
 }
 
 /* A crop mark: two hairlines that stop short of the corner of the page they mark. */
 .Crop {
-  position: absolute;
-  width: calc(var(--margin) * 0.22);
-  height: calc(var(--margin) * 0.22);
+	position: absolute;
+	width: calc(var(--margin) * 0.22);
+	height: calc(var(--margin) * 0.22);
 }
 
 .Crop::before,
 .Crop::after {
-  content: "";
-  position: absolute;
-  background: var(--rule-strong);
+	content: "";
+	position: absolute;
+	background: var(--rule-strong);
 }
 
 .Crop::before {
-  width: 100%;
-  height: var(--spacing-size-hairline);
+	width: 100%;
+	height: var(--spacing-size-hairline);
 }
 
 .Crop::after {
-  width: var(--spacing-size-hairline);
-  height: 100%;
+	width: var(--spacing-size-hairline);
+	height: 100%;
 }
 
 .TopLeft {
-  top: var(--spacing_fluid-tight-space-tight-m);
-  left: calc(var(--margin) * 0.28);
+	top: var(--spacing_fluid-tight-space-tight-m);
+	left: calc(var(--margin) * 0.28);
 }
 
 .TopLeft::before {
-  bottom: 0;
+	bottom: 0;
 }
 
 .TopLeft::after {
-  right: 0;
+	right: 0;
 }
 
 .TopRight {
-  top: var(--spacing_fluid-tight-space-tight-m);
-  right: calc(var(--margin) * 0.28);
+	top: var(--spacing_fluid-tight-space-tight-m);
+	right: calc(var(--margin) * 0.28);
 }
 
 .TopRight::before {
-  bottom: 0;
+	bottom: 0;
 }
 
 .BottomLeft {
-  bottom: var(--spacing_fluid-tight-space-tight-s);
-  left: calc(var(--margin) * 0.28);
+	bottom: var(--spacing_fluid-tight-space-tight-s);
+	left: calc(var(--margin) * 0.28);
 }
 
 .BottomLeft::after {
-  right: 0;
+	right: 0;
 }
 
 .BottomRight {
-  bottom: var(--spacing_fluid-tight-space-tight-s);
-  right: calc(var(--margin) * 0.28);
+	bottom: var(--spacing_fluid-tight-space-tight-s);
+	right: calc(var(--margin) * 0.28);
 }
 
 /*
@@ -133,44 +133,40 @@ const running = computed(() => {
  * the page. Each grows and shrinks as the pages turn from one to the other.
  */
 .Pile {
-  position: absolute;
-  inset-block: calc(var(--spacing_fluid-flow-space-xs) + 0.6rem)
-    calc(var(--spacing_fluid-tight-space-tight-l) + 0.6rem);
-  width: calc(var(--edges) * 3px);
-  background: repeating-linear-gradient(
-    to right,
-    var(--rule-strong) 0 1px,
-    transparent 1px 3px
-  );
-  transition: width 500ms cubic-bezier(0.22, 0.6, 0.36, 1);
+	position: absolute;
+	inset-block: calc(var(--spacing_fluid-flow-space-xs) + 0.6rem)
+		calc(var(--spacing_fluid-tight-space-tight-l) + 0.6rem);
+	width: calc(var(--edges) * 3px);
+	background: repeating-linear-gradient(to right, var(--rule-strong) 0 1px, transparent 1px 3px);
+	transition: width 500ms cubic-bezier(0.22, 0.6, 0.36, 1);
 }
 
 .Pile.Read {
-  right: calc(100% - var(--margin) + 5px);
+	right: calc(100% - var(--margin) + 5px);
 }
 
 .Pile.Ahead {
-  left: calc(100% - var(--margin) + 5px);
+	left: calc(100% - var(--margin) + 5px);
 }
 
 /* The running line, set up the outer margin the way a sheet's slug is. */
 .Running {
-  position: absolute;
-  top: 50%;
-  right: calc(var(--margin) * 0.3);
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%);
+	position: absolute;
+	top: 50%;
+	right: calc(var(--margin) * 0.3);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	writing-mode: vertical-rl;
+	transform: translateY(-50%);
 }
 
 /* A margin too narrow for any of it: a phone, a tablet upright. */
 @media (max-width: 60rem) {
-  .Furniture {
-    display: none;
-  }
+	.Furniture {
+		display: none;
+	}
 }
 </style>

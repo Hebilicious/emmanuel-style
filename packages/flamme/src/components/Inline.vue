@@ -23,19 +23,20 @@ const parts = computed(() =>
 </script>
 
 <template>
-  <span><template v-for="(part, index) of parts" :key="index"><code
-        v-if="part.code"
-        class="Code">{{ part.text }}</code><template v-else>{{
-        part.text
-      }}</template></template></span>
+	<span
+		><template v-for="(part, index) of parts" :key="index"
+			><code v-if="part.code" class="Code">{{ part.text }}</code
+			><template v-else>{{ part.text }}</template></template
+		></span
+	>
 </template>
 
 <style scoped>
 .Code {
-  padding: 0 0.3em;
-  background: var(--sunk);
-  color: var(--accent);
-  font-family: inherit;
-  font-size: 0.95em;
+	padding: 0 0.3em;
+	background: var(--sunk);
+	color: var(--accent);
+	font-family: inherit;
+	font-size: 0.95em;
 }
 </style>

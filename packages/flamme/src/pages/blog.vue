@@ -43,9 +43,7 @@ interface BlogItem extends PagerItem {
 
 const stories = computed<BlogItem[]>(() =>
 	posts.value.map((post, index) => {
-		const figure = (post.blocks ?? []).find(
-			(block) => block.kind === "figure" && block.image
-		)
+		const figure = (post.blocks ?? []).find((block) => block.kind === "figure" && block.image)
 		return {
 			id: post.slug,
 			kind: "post" as const,
@@ -55,9 +53,7 @@ const stories = computed<BlogItem[]>(() =>
 			screen: index === 0,
 			fit: index === 0,
 			opens: index === 0,
-			plate: figure?.image
-				? { src: figure.image, caption: figure.caption ?? "" }
-				: null,
+			plate: figure?.image ? { src: figure.image, caption: figure.caption ?? "" } : null,
 			minutes: readingTime((post.blocks ?? []).map((block) => block.text)),
 			number: posts.value.length - index
 		}
@@ -67,16 +63,11 @@ const stories = computed<BlogItem[]>(() =>
 const items = computed<(LandingItem | BlogItem)[]>(() =>
 	stories.value.length === 0
 		? []
-		: [
-				{ id: "landing", kind: "landing", screen: wide.value, fit: true },
-				...stories.value
-			]
+		: [{ id: "landing", kind: "landing", screen: wide.value, fit: true }, ...stories.value]
 )
 
 const latest = computed(() => stories.value[0] ?? null)
-const minutes = computed(() =>
-	stories.value.reduce((sum, story) => sum + story.minutes, 0)
-)
+const minutes = computed(() => stories.value.reduce((sum, story) => sum + story.minutes, 0))
 const figures = computed(() => [
 	{
 		label: posts.value.length === 1 ? "dispatch" : "dispatches",
@@ -94,113 +85,103 @@ const secondary = { label: "Browse every dispatch", to: { query: { page: 2 } } }
 </script>
 
 <template>
-  <Pager :items label="Articles">
-    <template #item="{ item }">
-      <SectionLanding
-        v-if='item.kind === "landing"'
-        kicker="dispatches"
-        title="The Blog"
-        standfirst="Long-form writing on philosophy, science and history: how ideas met the tools of their time, and what came of it."
-        :figures
-        :cta
-        :secondary
-        emblem="/images/emblems/blog.png"
-        :wide>
-        <figure v-if="wide && latest?.plate" class="LandingPlate">
-          <img :src="latest.plate.src" alt="" decoding="async" />
-          <figcaption>{{ latest.plate.caption }}</figcaption>
-        </figure>
-        <nav class="Contents" aria-label="Contents">
-          <p class="ContentsTitle">
-            <span class="Mark" aria-hidden="true">§</span> Contents
-          </p>
-          <RouterLink
-            v-for="story of stories"
-            :key="story.post.slug"
-            class="Entry"
-            :to="`/blog/${story.post.slug}`"
-            data-row
-            :data-label="story.post.title">
-            <span class="EntryNumber">{{
-              String(story.number).padStart(3, "0")
-            }}</span>
-            <span class="EntryTitle">{{ story.post.title }}</span>
-            <span class="EntryMeta">{{ formatDate(story.post.date) }} · {{
-                story.minutes
-              }} min</span>
-          </RouterLink>
-        </nav>
-      </SectionLanding>
+	<Pager :items label="Articles">
+		<template #item="{ item }">
+			<SectionLanding
+				v-if="item.kind === 'landing'"
+				kicker="dispatches"
+				title="The Blog"
+				standfirst="Long-form writing on philosophy, science and history: how ideas met the tools of their time, and what came of it."
+				:figures
+				:cta
+				:secondary
+				emblem="/images/emblems/blog.png"
+				:wide>
+				<figure v-if="wide && latest?.plate" class="LandingPlate">
+					<img :src="latest.plate.src" alt="" decoding="async" />
+					<figcaption>{{ latest.plate.caption }}</figcaption>
+				</figure>
+				<nav class="Contents" aria-label="Contents">
+					<p class="ContentsTitle"><span class="Mark" aria-hidden="true">§</span> Contents</p>
+					<RouterLink
+						v-for="story of stories"
+						:key="story.post.slug"
+						class="Entry"
+						:to="`/blog/${story.post.slug}`"
+						data-row
+						:data-label="story.post.title">
+						<span class="EntryNumber">{{ String(story.number).padStart(3, "0") }}</span>
+						<span class="EntryTitle">{{ story.post.title }}</span>
+						<span class="EntryMeta"
+							>{{ formatDate(story.post.date) }} · {{ story.minutes }} min</span
+						>
+					</RouterLink>
+				</nav>
+			</SectionLanding>
 
-      <article v-else class="Story" :class="{ Lead: item.lead }">
-        <RouterLink
-          v-if="item.lead && item.plate"
-          class="Plate"
-          :to="`/blog/${item.post.slug}`"
-          tabindex="-1"
-          aria-hidden="true">
-          <img :src="item.plate.src" alt="" decoding="async" />
-          <span class="Credit">{{ item.plate.caption }}</span>
-        </RouterLink>
+			<article v-else class="Story" :class="{ Lead: item.lead }">
+				<RouterLink
+					v-if="item.lead && item.plate"
+					class="Plate"
+					:to="`/blog/${item.post.slug}`"
+					tabindex="-1"
+					aria-hidden="true">
+					<img :src="item.plate.src" alt="" decoding="async" />
+					<span class="Credit">{{ item.plate.caption }}</span>
+				</RouterLink>
 
-        <div class="Copy">
-          <p v-if="item.lead" class="Masthead" aria-hidden="true">
-            <span class="Numeral display-accent">{{
-              String(item.number).padStart(3, "0")
-            }}</span>
-            <span class="Latest">the latest<br />dispatch</span>
-          </p>
-          <p class="Kicker">
-            <span class="Issue">no. {{
-                String(item.number).padStart(3, "0")
-              }}</span>
-            <span class="Dot" aria-hidden="true">·</span>
-            <time :datetime="item.post.date">{{
-              formatDate(item.post.date)
-            }}</time>
-            <span class="Dot" aria-hidden="true">·</span>
-            <span>{{ item.minutes }} min read</span>
-          </p>
+				<div class="Copy">
+					<p v-if="item.lead" class="Masthead" aria-hidden="true">
+						<span class="Numeral display-accent">{{ String(item.number).padStart(3, "0") }}</span>
+						<span class="Latest">the latest<br />dispatch</span>
+					</p>
+					<p class="Kicker">
+						<span class="Issue">no. {{ String(item.number).padStart(3, "0") }}</span>
+						<span class="Dot" aria-hidden="true">·</span>
+						<time :datetime="item.post.date">{{ formatDate(item.post.date) }}</time>
+						<span class="Dot" aria-hidden="true">·</span>
+						<span>{{ item.minutes }} min read</span>
+					</p>
 
-          <RouterLink
-            class="Headline"
-            :to="`/blog/${item.post.slug}`"
-            data-row
-            :data-label="item.post.title">
-            <span class="Title display">{{ item.post.title }}</span>
-          </RouterLink>
+					<RouterLink
+						class="Headline"
+						:to="`/blog/${item.post.slug}`"
+						data-row
+						:data-label="item.post.title">
+						<span class="Title display">{{ item.post.title }}</span>
+					</RouterLink>
 
-          <p class="Standfirst">{{ item.post.description }}</p>
+					<p class="Standfirst">{{ item.post.description }}</p>
 
-          <p class="Tags">
-            <span v-for="tag of item.post.tags" :key="tag">#{{ tag }}</span>
-          </p>
+					<p class="Tags">
+						<span v-for="tag of item.post.tags" :key="tag">#{{ tag }}</span>
+					</p>
 
-          <p class="Actions">
-            <RouterLink
-              class="Read"
-              :to="`/blog/${item.post.slug}`"
-              :data-row="item.lead ? true : undefined"
-              :data-cursor-home="item.lead ? true : undefined"
-              :data-label="item.lead ? `read: ${item.post.title}` : undefined"
-              :tabindex="item.lead ? undefined : -1">
-              read the dispatch <span aria-hidden="true">→</span>
-            </RouterLink>
-            <FavouriteButton :slug="item.post.slug" />
-          </p>
-        </div>
-      </article>
-    </template>
-  </Pager>
+					<p class="Actions">
+						<RouterLink
+							class="Read"
+							:to="`/blog/${item.post.slug}`"
+							:data-row="item.lead ? true : undefined"
+							:data-cursor-home="item.lead ? true : undefined"
+							:data-label="item.lead ? `read: ${item.post.title}` : undefined"
+							:tabindex="item.lead ? undefined : -1">
+							read the dispatch <span aria-hidden="true">→</span>
+						</RouterLink>
+						<FavouriteButton :slug="item.post.slug" />
+					</p>
+				</div>
+			</article>
+		</template>
+	</Pager>
 </template>
 
 <style scoped>
 .Story {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing_fluid-tight-space-tight-m);
-  padding-block: var(--spacing_fluid-tight-space-tight-m);
-  border-bottom: var(--spacing-size-hairline) solid var(--rule);
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing_fluid-tight-space-tight-m);
+	padding-block: var(--spacing_fluid-tight-space-tight-m);
+	border-bottom: var(--spacing-size-hairline) solid var(--rule);
 }
 
 /*
@@ -213,48 +194,48 @@ const secondary = { label: "Browse every dispatch", to: { query: { page: 2 } } }
  * right, with the pager's gutter between them so the fold falls between the two.
  */
 .Story.Lead {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing_fluid-column-space-column-s);
-  min-height: var(--page-height);
-  padding: 0;
-  border: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing_fluid-column-space-column-s);
+	min-height: var(--page-height);
+	padding: 0;
+	border: 0;
 }
 
 .Plate {
-  position: relative;
-  display: block;
-  min-height: 14rem;
-  overflow: hidden;
-  border: var(--spacing-size-hairline) solid var(--rule-strong);
-  background: var(--sunk);
+	position: relative;
+	display: block;
+	min-height: 14rem;
+	overflow: hidden;
+	border: var(--spacing-size-hairline) solid var(--rule-strong);
+	background: var(--sunk);
 }
 
 .Plate img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(0.35) contrast(1.05);
-  transition: filter 400ms ease;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: grayscale(0.35) contrast(1.05);
+	transition: filter 400ms ease;
 }
 
 .Plate .Credit {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 2.5rem 0.9rem 0.7rem;
-  background: linear-gradient(transparent, rgb(0 0 0 / 70%));
-  color: oklch(92% 0.01 90);
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  letter-spacing: 0.06em;
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	padding: 2.5rem 0.9rem 0.7rem;
+	background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+	color: oklch(92% 0.01 90);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	letter-spacing: 0.06em;
 }
 
 .Copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing_fluid-tight-space-tight-m);
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing_fluid-tight-space-tight-m);
 }
 
 /*
@@ -262,236 +243,235 @@ const secondary = { label: "Browse every dispatch", to: { query: { page: 2 } } }
  * low on the page under a rule.
  */
 .Lead .Copy {
-  justify-content: flex-end;
-  padding-bottom: var(--spacing_fluid-tight-space-tight-s);
+	justify-content: flex-end;
+	padding-bottom: var(--spacing_fluid-tight-space-tight-s);
 }
 
 .Masthead {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--spacing_fluid-tight-space-tight-l);
-  margin-bottom: auto;
+	display: flex;
+	align-items: flex-end;
+	gap: var(--spacing_fluid-tight-space-tight-l);
+	margin-bottom: auto;
 }
 
 .Numeral {
-  font-size: clamp(3.5rem, 1.5rem + 5vw, 7rem);
-  line-height: 0.85;
+	font-size: clamp(3.5rem, 1.5rem + 5vw, 7rem);
+	line-height: 0.85;
 }
 
 .Latest {
-  padding-bottom: 0.6rem;
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  letter-spacing: 0.16em;
-  line-height: 1.5;
-  text-transform: uppercase;
+	padding-bottom: 0.6rem;
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.16em;
+	line-height: 1.5;
+	text-transform: uppercase;
 }
 
 .Lead .Kicker {
-  padding-top: var(--spacing_fluid-tight-space-tight-m);
-  border-top: var(--spacing-size-rule) double var(--rule-strong);
+	padding-top: var(--spacing_fluid-tight-space-tight-m);
+	border-top: var(--spacing-size-rule) double var(--rule-strong);
 }
 
 .Kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing_fluid-tight-space-tight-s);
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing_fluid-tight-space-tight-s);
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
 }
 
 .Issue {
-  color: var(--accent);
+	color: var(--accent);
 }
 
 .Dot {
-  color: var(--faint);
+	color: var(--faint);
 }
 
 .Headline {
-  display: block;
-  padding: 0.15rem 0.4rem 0.25rem;
-  margin-inline: -0.4rem;
+	display: block;
+	padding: 0.15rem 0.4rem 0.25rem;
+	margin-inline: -0.4rem;
 }
 
 .Title {
-  display: block;
-  font-size: var(--typography_fluid-display-font-size-display-s);
-  line-height: 1.1;
-  text-wrap: balance;
+	display: block;
+	font-size: var(--typography_fluid-display-font-size-display-s);
+	line-height: 1.1;
+	text-wrap: balance;
 }
 
 .Lead .Title {
-  font-size: var(--typography_fluid-display-font-size-display-m);
-  line-height: 1.04;
+	font-size: var(--typography_fluid-display-font-size-display-m);
+	line-height: 1.04;
 }
 
 .Standfirst {
-  max-width: 62ch;
-  color: var(--muted);
-  font-size: var(--typography_fluid-content-font-size-m);
-  line-height: 1.55;
-  text-wrap: pretty;
+	max-width: 62ch;
+	color: var(--muted);
+	font-size: var(--typography_fluid-content-font-size-m);
+	line-height: 1.55;
+	text-wrap: pretty;
 }
 
 .Lead .Standfirst {
-  color: var(--ink);
-  font-size: var(--typography_fluid-content-font-size-l);
+	color: var(--ink);
+	font-size: var(--typography_fluid-content-font-size-l);
 }
 
 .Tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing_fluid-tight-space-tight-m);
-  color: var(--faint);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  letter-spacing: 0.04em;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing_fluid-tight-space-tight-m);
+	color: var(--faint);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.04em;
 }
 
 .Actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing_fluid-tight-space-tight-m);
-  padding-top: var(--spacing_fluid-tight-space-tight-s);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing_fluid-tight-space-tight-m);
+	padding-top: var(--spacing_fluid-tight-space-tight-s);
 }
 
 .Read {
-  color: var(--accent);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+	color: var(--accent);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
 }
 
 /* The lead story's "read" is the way into it, so it is set as the call to action. */
 .Lead .Read {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8em;
-  padding: var(--spacing_fluid-tight-space-tight-m)
-    var(--spacing_fluid-tight-space-tight-xl);
-  border: var(--spacing-size-rule) solid var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: var(--typography_fluid-content-font-size-m);
-  font-weight: var(--typography-weight-body-bold);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8em;
+	padding: var(--spacing_fluid-tight-space-tight-m) var(--spacing_fluid-tight-space-tight-xl);
+	border: var(--spacing-size-rule) solid var(--accent);
+	background: var(--accent);
+	color: var(--accent-ink);
+	font-size: var(--typography_fluid-content-font-size-m);
+	font-weight: var(--typography-weight-body-bold);
 }
 
 .Lead .Read[data-cursor="true"] {
-  background: var(--paper);
-  box-shadow: none;
-  color: var(--accent);
+	background: var(--paper);
+	box-shadow: none;
+	color: var(--accent);
 }
 
 /* The landing's right-hand page: the latest plate, then the contents. */
 .LandingPlate {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: var(--spacing_fluid-tight-space-tight-xs);
-  min-height: 10rem;
-  margin: 0;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--spacing_fluid-tight-space-tight-xs);
+	min-height: 10rem;
+	margin: 0;
 }
 
 .LandingPlate img {
-  flex: 1 1 0;
-  width: 100%;
-  min-height: 0;
-  object-fit: cover;
-  border: var(--spacing-size-hairline) solid var(--rule-strong);
-  filter: grayscale(0.3) contrast(1.05);
+	flex: 1 1 0;
+	width: 100%;
+	min-height: 0;
+	object-fit: cover;
+	border: var(--spacing-size-hairline) solid var(--rule-strong);
+	filter: grayscale(0.3) contrast(1.05);
 }
 
 .LandingPlate figcaption {
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  letter-spacing: 0.06em;
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	letter-spacing: 0.06em;
 }
 
 .Contents {
-  display: flex;
-  flex-direction: column;
+	display: flex;
+	flex-direction: column;
 }
 
 .ContentsTitle {
-  padding-bottom: var(--spacing_fluid-tight-space-tight-xs);
-  border-bottom: var(--spacing-size-rule) double var(--rule-strong);
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+	padding-bottom: var(--spacing_fluid-tight-space-tight-xs);
+	border-bottom: var(--spacing-size-rule) double var(--rule-strong);
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
 }
 
 .Mark {
-  color: var(--accent);
+	color: var(--accent);
 }
 
 .Entry {
-  display: grid;
-  grid-template-columns: 3.4em minmax(0, 1fr);
-  grid-template-areas:
-    "number title"
-    ". meta";
-  gap: 0.1rem var(--spacing_fluid-tight-space-tight-s);
-  padding-block: 0.5rem;
-  border-bottom: var(--spacing-size-hairline) solid var(--rule);
-  color: var(--ink);
-  text-decoration: none;
+	display: grid;
+	grid-template-columns: 3.4em minmax(0, 1fr);
+	grid-template-areas:
+		"number title"
+		". meta";
+	gap: 0.1rem var(--spacing_fluid-tight-space-tight-s);
+	padding-block: 0.5rem;
+	border-bottom: var(--spacing-size-hairline) solid var(--rule);
+	color: var(--ink);
+	text-decoration: none;
 }
 
 .EntryNumber {
-  grid-area: number;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+	grid-area: number;
+	color: var(--accent);
+	font-variant-numeric: tabular-nums;
 }
 
 .EntryTitle {
-  grid-area: title;
-  font-weight: var(--typography-weight-body-bold);
+	grid-area: title;
+	font-weight: var(--typography-weight-body-bold);
 }
 
 .EntryMeta {
-  grid-area: meta;
-  color: var(--faint);
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+	grid-area: meta;
+	color: var(--faint);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 }
 
 :global(.mouse-enabled) .Plate:hover img {
-  filter: none;
+	filter: none;
 }
 
 @media (max-width: 60rem) {
-  .Story.Lead {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing_fluid-tight-space-tight-l);
-  }
+	.Story.Lead {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing_fluid-tight-space-tight-l);
+	}
 
-  .Plate {
-    flex: 1 1 0;
-    min-height: 9rem;
-  }
+	.Plate {
+		flex: 1 1 0;
+		min-height: 9rem;
+	}
 
-  .Lead .Copy {
-    flex: none;
-    padding-block: var(--spacing_fluid-tight-space-tight-l);
-  }
+	.Lead .Copy {
+		flex: none;
+		padding-block: var(--spacing_fluid-tight-space-tight-l);
+	}
 
-  .Masthead {
-    display: none;
-  }
+	.Masthead {
+		display: none;
+	}
 
-  .Lead .Title {
-    font-size: var(--typography_fluid-display-font-size-display-m);
-  }
+	.Lead .Title {
+		font-size: var(--typography_fluid-display-font-size-display-m);
+	}
 
-  .Lead .Standfirst {
-    font-size: var(--typography_fluid-content-font-size-m);
-  }
+	.Lead .Standfirst {
+		font-size: var(--typography_fluid-content-font-size-m);
+	}
 }
 </style>

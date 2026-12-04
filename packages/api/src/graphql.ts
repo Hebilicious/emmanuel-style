@@ -41,7 +41,9 @@ import type { StarCount } from "./stars"
  * so it is not declared here at all.
  */
 export const typeDefs = /* GraphQL */ `
-	"""The favourite count of one article."""
+	"""
+	The favourite count of one article.
+	"""
 	type Favourite {
 		slug: ID
 		count: Int
@@ -62,15 +64,21 @@ export const typeDefs = /* GraphQL */ `
 	}
 
 	type Query {
-		"""The favourite count of one article."""
+		"""
+		The favourite count of one article.
+		"""
 		favourites(slug: String!): Favourite
 
-		"""Repositories with their star counts, for the Library."""
+		"""
+		Repositories with their star counts, for the Library.
+		"""
 		stars(names: [String!]!): [Repository!]
 	}
 
 	type Mutation {
-		"""Favourite an article for this reader, or take the favourite back."""
+		"""
+		Favourite an article for this reader, or take the favourite back.
+		"""
 		toggleFavourite(slug: String!): Favourite
 	}
 `

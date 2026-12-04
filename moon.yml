@@ -4,10 +4,10 @@ layer: tool
 
 tasks:
   format-all:
-    command: dprint check --allow-no-files
+    command: oxfmt --check
     options:
       cache: false
   format-all-fix:
-    command: dprint fmt --allow-no-files
+    command: oxfmt
     options:
       cache: false

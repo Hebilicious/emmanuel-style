@@ -19,9 +19,24 @@ pages keep rendering when this worker is down or not deployed.
 nothing else:
 
 ```graphql
-query { favourites(slug: "x") { slug count } }
-query { stars(names: ["emmanuelstyle"]) { repo stars } }
-mutation { toggleFavourite(slug: "x") { slug count } }
+query {
+	favourites(slug: "x") {
+		slug
+		count
+	}
+}
+query {
+	stars(names: ["emmanuelstyle"]) {
+		repo
+		stars
+	}
+}
+mutation {
+	toggleFavourite(slug: "x") {
+		slug
+		count
+	}
+}
 ```
 
 `site`, `post`, `shelves`, `roles` and `schools` are **not** here. Those are

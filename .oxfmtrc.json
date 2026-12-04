@@ -1,0 +1,31 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"printWidth": 100,
+	"semi": false,
+	"trailingComma": "none",
+	"bracketSameLine": true,
+	"ignorePatterns": [
+		"vendor/**",
+		"**/.cssforge/**",
+		"**/.flamme/**",
+		"**/.content/**",
+		"**/.wrangler/**",
+		"**/.cloudflare/**",
+		"**/generated/*.d.ts",
+		"**/worker-configuration.d.ts",
+		"packages/schema/schema.graphql",
+		"packages/flamme/scripts/data/contributions.ts",
+		".agents/skills/gh-stack/**",
+		"pnpm-lock.yaml",
+		"pnpm-workspace.yaml"
+	],
+	"overrides": [
+		{
+			"files": ["*.css"],
+			"options": {
+				"printWidth": 150
+			}
+		}
+	]
+}

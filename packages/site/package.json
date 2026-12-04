@@ -2,8 +2,8 @@
 	"name": "@emmanuel/site",
 	"version": "0.0.0",
 	"private": true,
-	"type": "module",
 	"description": "The site as a Cloudflare Worker: the build of @emmanuel/flamme, served from emmanuel.style.",
+	"type": "module",
 	"scripts": {
 		"build": "pnpm --filter @emmanuel/flamme run build && cf build",
 		"deploy": "pnpm run build && cf deploy --prebuilt",

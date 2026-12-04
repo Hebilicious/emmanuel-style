@@ -3,11 +3,11 @@
 	"private": true,
 	"type": "module",
 	"devDependencies": {
-		"@biomejs/biome": "^2.5.14",
 		"@moonrepo/cli": "^2.5.5",
 		"colorjs.io": "0.7.1",
-		"dprint": "^0.57.4",
 		"lefthook": "^2.1.14",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
 		"typescript": "^6.0.3"
 	},
 	"engines": {

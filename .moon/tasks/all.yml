@@ -5,11 +5,11 @@ taskOptions:
 
 tasks:
   format:
-    command: dprint check
+    command: oxfmt --check
     options:
       runInCI: true
   format-fix:
-    command: dprint fmt --allow-no-files
+    command: oxfmt
   test:
     options:
       runInCI: true
@@ -17,10 +17,10 @@ tasks:
     options:
       runInCI: true
   lint:
-    command: biome check --formatter-enabled=false
+    command: oxlint
     options:
       runInCI: true
   lint-fix:
-    command: biome check --formatter-enabled=false --write
+    command: oxlint --fix
     options:
       runInCI: true

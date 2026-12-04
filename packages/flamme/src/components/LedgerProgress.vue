@@ -42,9 +42,7 @@ const active = computed(() => {
 	return found
 })
 
-const total = computed(
-	() => props.segments.reduce((sum, segment) => sum + segment.weight, 0) || 1
-)
+const total = computed(() => props.segments.reduce((sum, segment) => sum + segment.weight, 0) || 1)
 const fill = computed(() => {
 	const done = props.segments
 		.slice(0, active.value + 1)
@@ -59,156 +57,158 @@ const to = (segment: Segment) => ({
 </script>
 
 <template>
-  <nav
-    class="Progress"
-    :class="{ Dense: segments.length > DENSE_FROM }"
-    aria-label="The ledger, screen by screen">
-    <ol class="Track">
-      <li
-        v-for="(segment, index) of segments"
-        :key="segment.id"
-        class="Slot"
-        :style="{ flexGrow: segment.weight }">
-        <RouterLink
-          class="Segment"
-          :class="{ Done: index < active, Current: index === active }"
-          :to="to(segment)"
-          :aria-current='index === active ? "step" : undefined'
-          data-row
-          :data-label="segment.label">
-          <span class="Number">{{ segment.short }}</span>
-          <span class="Label">{{ segment.label }}</span>
-        </RouterLink>
-      </li>
-    </ol>
-    <span class="Rail" aria-hidden="true">
-      <span class="Fill" :style="{ width: fill }"></span>
-    </span>
-  </nav>
+	<nav
+		class="Progress"
+		:class="{ Dense: segments.length > DENSE_FROM }"
+		aria-label="The ledger, screen by screen">
+		<ol class="Track">
+			<li
+				v-for="(segment, index) of segments"
+				:key="segment.id"
+				class="Slot"
+				:style="{ flexGrow: segment.weight }">
+				<RouterLink
+					class="Segment"
+					:class="{ Done: index < active, Current: index === active }"
+					:to="to(segment)"
+					:aria-current="index === active ? 'step' : undefined"
+					data-row
+					:data-label="segment.label">
+					<span class="Number">{{ segment.short }}</span>
+					<span class="Label">{{ segment.label }}</span>
+				</RouterLink>
+			</li>
+		</ol>
+		<span class="Rail" aria-hidden="true">
+			<span class="Fill" :style="{ width: fill }"></span>
+		</span>
+	</nav>
 </template>
 
 <style scoped>
 .Progress {
-  position: relative;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding-bottom: var(--spacing_fluid-tight-space-tight-s);
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding-bottom: var(--spacing_fluid-tight-space-tight-s);
 }
 
 .Track {
-  display: flex;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+	display: flex;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
 .Slot {
-  flex-basis: 0;
-  min-width: 2.4rem;
+	flex-basis: 0;
+	min-width: 2.4rem;
 }
 
 .Segment {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
-  min-width: 0;
-  padding: 0.3rem 0.45rem 0.25rem;
-  border-top: var(--spacing-size-rule) solid var(--rule);
-  color: var(--faint);
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: color 200ms linear, border-color 200ms linear;
+	display: flex;
+	align-items: baseline;
+	gap: 0.5em;
+	min-width: 0;
+	padding: 0.3rem 0.45rem 0.25rem;
+	border-top: var(--spacing-size-rule) solid var(--rule);
+	color: var(--faint);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	letter-spacing: 0.1em;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition:
+		color 200ms linear,
+		border-color 200ms linear;
 }
 
 .Segment.Done {
-  border-top-color: color-mix(in oklab, var(--accent) 45%, var(--rule));
-  color: var(--muted);
+	border-top-color: color-mix(in oklab, var(--accent) 45%, var(--rule));
+	color: var(--muted);
 }
 
 .Segment.Current {
-  border-top-color: var(--accent);
-  color: var(--ink);
+	border-top-color: var(--accent);
+	color: var(--ink);
 }
 
 .Number {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+	color: var(--accent);
+	font-variant-numeric: tabular-nums;
 }
 
 .Label {
-  overflow: hidden;
-  text-overflow: ellipsis;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .Segment[data-cursor="true"] {
-  background: var(--sunk);
-  box-shadow: none;
-  color: var(--ink);
+	background: var(--sunk);
+	box-shadow: none;
+	color: var(--ink);
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .Segment[data-cursor="true"] {
-    background: none;
-  }
+	.Segment[data-cursor="true"] {
+		background: none;
+	}
 }
 
 /* The rail under the segments, filled to the screen being read. */
 .Rail {
-  position: relative;
-  display: block;
-  height: 3px;
-  background: var(--rule);
+	position: relative;
+	display: block;
+	height: 3px;
+	background: var(--rule);
 }
 
 .Fill {
-  view-transition-name: ledger-progress;
-  position: absolute;
-  inset-block: 0;
-  left: 0;
-  background: var(--accent);
-  box-shadow: 0 0 0.6rem color-mix(in oklab, var(--accent) 50%, transparent);
-  transition: width 420ms cubic-bezier(0.22, 0.6, 0.36, 1);
+	view-transition-name: ledger-progress;
+	position: absolute;
+	inset-block: 0;
+	left: 0;
+	background: var(--accent);
+	box-shadow: 0 0 0.6rem color-mix(in oklab, var(--accent) 50%, transparent);
+	transition: width 420ms cubic-bezier(0.22, 0.6, 0.36, 1);
 }
 
 /* A long ledger: the numbers, not the names; the page itself names the role. */
 .Dense .Label {
-  display: none;
+	display: none;
 }
 
 .Dense .Slot {
-  min-width: 1.9rem;
+	min-width: 1.9rem;
 }
 
 .Dense .Segment {
-  justify-content: center;
-  padding-inline: 0.2rem;
+	justify-content: center;
+	padding-inline: 0.2rem;
 }
 
 /* A phone has room for the numbers, not the names. */
 @media (max-width: 40rem) {
-  /* Every segment the same width: sized by their length, the short ones ran together. */
-  .Dense .Slot {
-    min-width: 0;
-    flex-grow: 1 !important;
-  }
+	/* Every segment the same width: sized by their length, the short ones ran together. */
+	.Dense .Slot {
+		min-width: 0;
+		flex-grow: 1 !important;
+	}
 
-  .Dense .Segment {
-    padding-inline: 0;
-    letter-spacing: 0;
-  }
+	.Dense .Segment {
+		padding-inline: 0;
+		letter-spacing: 0;
+	}
 
-  .Label {
-    display: none;
-  }
+	.Label {
+		display: none;
+	}
 
-  .Slot {
-    min-width: 1.8rem;
-  }
+	.Slot {
+		min-width: 1.8rem;
+	}
 }
 </style>

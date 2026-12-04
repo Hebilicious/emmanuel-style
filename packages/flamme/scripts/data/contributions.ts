@@ -13,7 +13,6 @@ export interface Pull {
 	readonly date: string
 }
 
-// dprint-ignore
 export const pulls: readonly Pull[] = [
 	{"repository":"baselime/edge-logger","number":5,"title":"chore: fix some typos in the readme","date":"2024-04-08"},
 	{"repository":"danielroe/firstcommit.is","number":17,"title":"fix: typo in server seo meta description/og description","date":"2023-09-01"},

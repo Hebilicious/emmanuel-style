@@ -24,7 +24,7 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
   first handoff. A pull request that closes an issue says `Closes #<number>` in its body.
 - When a change is too large for one pull request, use `gh stack` (see
   [.agents/skills/gh-stack/SKILL.md](.agents/skills/gh-stack/SKILL.md), upstream's skill from `github/gh-stack`, kept
-  byte-identical and excluded from dprint): one branch and one pull request for each layer, in one worktree. Use it
+  byte-identical and excluded from oxfmt): one branch and one pull request for each layer, in one worktree. Use it
   when the work splits into layers that a reviewer can read one at a time.
 - A branch that starts from another unmerged branch is a layer of a stack: use `gh stack`. Never open a pull request to
   `main` that holds the commits of another open pull request.
@@ -36,7 +36,8 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
   - `pnpm --filter @emmanuel/flamme run build`
   - `pnpm --filter api-worker test` (the worker's package is `api-worker`; a filter that matches no package exits
     0 without running anything, so check that the output lists the tests)
-  - `dprint check` on the files the branch changes
+  - `pnpm exec oxfmt --check`
+  - `pnpm exec oxlint`
 - Every handoff includes the clickable URL of the pull request, or of every pull request in its stack, each time,
   including handoffs after a review correction. Copy it from `gh pr view --json url` or `gh stack view`.
 - Every handoff also includes the URL of one dev server, the site's, started from the task's worktree with
@@ -72,4 +73,4 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
   for the task (a baseline, a comparison).
 
 Install the git hooks once per clone with `pnpm exec lefthook install`. The pre-commit hook formats the staged files
-with dprint.
+with oxfmt.

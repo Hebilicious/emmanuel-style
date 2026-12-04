@@ -94,32 +94,32 @@ watch(
 </script>
 
 <template>
-  <div class="Terminal">
-    <a class="Skip" href="#main">Skip to content</a>
-    <Bar />
-    <div class="Edge" aria-hidden="true"></div>
-    <Wire />
+	<div class="Terminal">
+		<a class="Skip" href="#main">Skip to content</a>
+		<Bar />
+		<div class="Edge" aria-hidden="true"></div>
+		<Wire />
 
-    <div class="Desk">
-      <main id="main" class="Page" tabindex="-1">
-        <!--
+		<div class="Desk">
+			<main id="main" class="Page" tabindex="-1">
+				<!--
           Keyed by the path, so another route is another page: the old one is handed
           to the route's turn as it leaves, and kept until its leaf has turned.
         -->
-        <RouterView #default="{ Component, route: shown }">
-          <Transition :css="false" @leave="routeTurn.leave">
-            <component :is="Component" :key="shown.path" />
-          </Transition>
-        </RouterView>
-      </main>
-      <Furniture />
-    </div>
+				<RouterView #default="{ Component, route: shown }">
+					<Transition :css="false" @leave="routeTurn.leave">
+						<component :is="Component" :key="shown.path" />
+					</Transition>
+				</RouterView>
+			</main>
+			<Furniture />
+		</div>
 
-    <Dock ref="dock" />
+		<Dock ref="dock" />
 
-    <MouseGate />
-    <ProjectDialog />
-    <Zoom />
-    <Press />
-  </div>
+		<MouseGate />
+		<ProjectDialog />
+		<Zoom />
+		<Press />
+	</div>
 </template>

@@ -59,64 +59,64 @@ const toggle = async () => {
 </script>
 
 <template>
-  <button
-    type="button"
-    class="Favourite"
-    :class="{ On: mine, Compact: compact }"
-    :aria-pressed="mine"
-    :title='mine ? "Take your favourite back" : "Favourite this article"'
-    data-row
-    :data-label='mine ? "favourited" : "favourite"'
-    @click.stop="toggle">
-    <span class="Mark" aria-hidden="true">{{ mine ? "★" : "☆" }}</span>
-    <span class="Count">{{ count === null ? "–" : count }}</span>
-    <span class="visually-hidden">favourites</span>
-  </button>
+	<button
+		type="button"
+		class="Favourite"
+		:class="{ On: mine, Compact: compact }"
+		:aria-pressed="mine"
+		:title="mine ? 'Take your favourite back' : 'Favourite this article'"
+		data-row
+		:data-label="mine ? 'favourited' : 'favourite'"
+		@click.stop="toggle">
+		<span class="Mark" aria-hidden="true">{{ mine ? "★" : "☆" }}</span>
+		<span class="Count">{{ count === null ? "–" : count }}</span>
+		<span class="visually-hidden">favourites</span>
+	</button>
 </template>
 
 <style scoped>
 .Favourite {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.2em 0.6em;
-  border: var(--spacing-size-hairline) solid var(--rule);
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  transition:
-    color 120ms linear,
-    border-color 120ms linear,
-    background-color 120ms linear;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	padding: 0.2em 0.6em;
+	border: var(--spacing-size-hairline) solid var(--rule);
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.08em;
+	white-space: nowrap;
+	transition:
+		color 120ms linear,
+		border-color 120ms linear,
+		background-color 120ms linear;
 }
 
 .Mark {
-  font-size: 1.1em;
-  line-height: 1;
+	font-size: 1.1em;
+	line-height: 1;
 }
 
 .On {
-  border-color: var(--accent);
-  color: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent);
 }
 
 .On .Mark {
-  animation: favourite-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+	animation: favourite-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
 :global(.mouse-enabled) .Favourite:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent);
 }
 
 @keyframes favourite-pop {
-  0% {
-    transform: scale(0.6);
-  }
-  100% {
-    transform: scale(1);
-  }
+	0% {
+		transform: scale(0.6);
+	}
+	100% {
+		transform: scale(1);
+	}
 }
 </style>

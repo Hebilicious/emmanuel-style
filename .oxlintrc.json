@@ -1,0 +1,25 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "oxc", "import", "vue"],
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"no-unused-vars": "error",
+		"prefer-const": "error",
+		"unicorn/prefer-number-properties": "error",
+		"unicorn/no-useless-spread": "warn",
+		"oxc/only-used-in-recursion": "warn"
+	},
+	"ignorePatterns": [
+		"vendor/**",
+		"**/.flamme/**",
+		"**/.content/**",
+		"**/.cssforge/**",
+		"**/.wrangler/**",
+		"**/.cloudflare/**",
+		"**/dist/**",
+		"**/worker-configuration.d.ts",
+		"packages/flamme/scripts/data/contributions.ts"
+	]
+}
