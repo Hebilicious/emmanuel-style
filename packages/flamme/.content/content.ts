@@ -4675,7 +4675,7 @@ export const roles = [
 		"id": "zeno-2023-11",
 		"title": "Head of Engineering",
 		"company": "Zeno",
-		"location": "Dubai · Remote",
+		"location": "Dubai, United Arab Emirates · Remote",
 		"start": "2023-11",
 		"end": "2024-08",
 		"summary": "Head of engineering at an early-stage startup building a gamified, interactive video learning platform. Hands-on: I designed the architecture and wrote most of the core codebase.",
@@ -4697,12 +4697,12 @@ export const roles = [
 	},
 	{
 		"id": "nuxt-2023-03",
-		"title": "Core Team",
+		"title": "Nuxt Team",
 		"company": "Nuxt",
 		"location": "Remote · Part-time",
 		"start": "2023-03",
 		"end": null,
-		"summary": "Nuxt core team. Most of my work is on Nitro, the server engine that Nuxt and several other frameworks run on, and its integration with AWS, Azure, Cloudflare, Vercel and Netlify.",
+		"summary": "Nuxt team. Most of my work is on Nitro, the server engine that Nuxt and several other frameworks run on, and its integration with AWS, Azure, Cloudflare, Vercel and Netlify.",
 		"highlights": [
 			"Work at framework level reaches millions of developers and users.",
 			"I also author and maintain community modules for Auth.js, Vue Query, form actions and server blocks."
@@ -4918,7 +4918,7 @@ export const roles = [
 		"id": "ityka-2013-06",
 		"title": "System Administrator",
 		"company": "Ityka",
-		"location": "France",
+		"location": "Bordeaux",
 		"start": "2013-06",
 		"end": "2015-06",
 		"summary": "Started as an internship during my studies. Ran the infrastructure of a small call centre end to end.",
@@ -5362,7 +5362,7 @@ export const skills = [
 ]
 
 /** A hash of everything above, so a cache written from older content can be told apart. */
-export const version = "deb7a5840d8a"
+export const version = "d55de5251e84"
 
 export const content = { site, shelves, posts, roles, schools, skills, version }
 
