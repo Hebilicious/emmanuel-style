@@ -3,7 +3,7 @@
   /*____ Colors ____*/
   /* Palette */
   /* neutral */
-  --palette-neutral-0: oklch(100% 0 0);
+  --palette-neutral-0: oklch(100% 0 none);
   --palette-neutral-50: oklch(97.308% 0.00412 91.44624);
   --palette-neutral-100: oklch(93.72% 0.00703 88.64431);
   --palette-neutral-200: oklch(88.264% 0.01005 87.47654);
@@ -118,15 +118,123 @@
   --typography_fluid-micro-font-size-micro-l: clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem);
   --typography_fluid-micro-font-size-micro-m: clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem);
   --typography_fluid-micro-font-size-micro-s: clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem);
+  --typography_fluid-micro-font-size-micro-pow-min-width: 20;
+  --typography_fluid-micro-font-size-micro-pow-max-width: 90;
+  --typography_fluid-micro-font-size-micro-pow-min-font-size: 0.75;
+  --typography_fluid-micro-font-size-micro-pow-max-font-size: 0.875;
+  --typography_fluid-micro-font-size-micro-pow-min-type-scale: 1.2;
+  --typography_fluid-micro-font-size-micro-pow-max-type-scale: 1.2;
+  --typography_fluid-micro-font-size-micro-pow-progress: clamp(
+    0rem,
+    (
+      100vw - var(--typography_fluid-micro-font-size-micro-pow-min-width) * 1rem
+    ) /
+      (
+      var(--typography_fluid-micro-font-size-micro-pow-max-width) - var(--typography_fluid-micro-font-size-micro-pow-min-width)
+    ),
+    1rem
+  );
+  --typography_fluid-micro-font-size-micro-pow-at-min: calc(
+    var(--typography_fluid-micro-font-size-micro-pow-min-font-size) * (1rem - var(--typography_fluid-micro-font-size-micro-pow-progress))
+  );
+  --typography_fluid-micro-font-size-micro-pow-at-max: calc(
+    var(--typography_fluid-micro-font-size-micro-pow-max-font-size) * var(--typography_fluid-micro-font-size-micro-pow-progress)
+  );
+  --typography_fluid-micro-font-size-micro-pow-l: calc(
+    var(--typography_fluid-micro-font-size-micro-pow-at-min) * var(--typography_fluid-micro-font-size-micro-pow-min-type-scale) +
+      var(--typography_fluid-micro-font-size-micro-pow-at-max) * var(--typography_fluid-micro-font-size-micro-pow-max-type-scale)
+  );
+  --typography_fluid-micro-font-size-micro-pow-m: calc(
+    var(--typography_fluid-micro-font-size-micro-pow-at-min) + var(--typography_fluid-micro-font-size-micro-pow-at-max)
+  );
+  --typography_fluid-micro-font-size-micro-pow-s: calc(
+    var(--typography_fluid-micro-font-size-micro-pow-m) / var(--typography_fluid-micro-font-size-micro-pow-min-type-scale)
+  );
   --typography_fluid-content-font-size-2xl: clamp(1.728rem, 1.559rem + 0.8448vw, 2.3193rem);
   --typography_fluid-content-font-size-xl: clamp(1.44rem, 1.3213rem + 0.5935vw, 1.8555rem);
   --typography_fluid-content-font-size-l: clamp(1.2rem, 1.1188rem + 0.4063vw, 1.4844rem);
   --typography_fluid-content-font-size-m: clamp(1rem, 0.9464rem + 0.2679vw, 1.1875rem);
-  --typography_fluid-content-font-size-s: clamp(0.8333rem, 0.8rem + 0.1667vw, 0.95rem);
+  --typography_fluid-content-font-size-s: clamp(0.8333rem, 0.7887rem + 0.2232vw, 0.9896rem);
+  --typography_fluid-content-font-size-pow-min-width: 20;
+  --typography_fluid-content-font-size-pow-max-width: 90;
+  --typography_fluid-content-font-size-pow-min-font-size: 1;
+  --typography_fluid-content-font-size-pow-max-font-size: 1.1875;
+  --typography_fluid-content-font-size-pow-min-type-scale: 1.2;
+  --typography_fluid-content-font-size-pow-max-type-scale: 1.25;
+  --typography_fluid-content-font-size-pow-progress: clamp(
+    0rem,
+    (
+      100vw - var(--typography_fluid-content-font-size-pow-min-width) * 1rem
+    ) /
+      (
+      var(--typography_fluid-content-font-size-pow-max-width) - var(--typography_fluid-content-font-size-pow-min-width)
+    ),
+    1rem
+  );
+  --typography_fluid-content-font-size-pow-at-min: calc(
+    var(--typography_fluid-content-font-size-pow-min-font-size) * (1rem - var(--typography_fluid-content-font-size-pow-progress))
+  );
+  --typography_fluid-content-font-size-pow-at-max: calc(
+    var(--typography_fluid-content-font-size-pow-max-font-size) * var(--typography_fluid-content-font-size-pow-progress)
+  );
+  --typography_fluid-content-font-size-pow-2xl: calc(
+    var(--typography_fluid-content-font-size-pow-at-min) * pow(var(--typography_fluid-content-font-size-pow-min-type-scale), 3) +
+      var(--typography_fluid-content-font-size-pow-at-max) * pow(var(--typography_fluid-content-font-size-pow-max-type-scale), 3)
+  );
+  --typography_fluid-content-font-size-pow-xl: calc(
+    var(--typography_fluid-content-font-size-pow-at-min) * pow(var(--typography_fluid-content-font-size-pow-min-type-scale), 2) +
+      var(--typography_fluid-content-font-size-pow-at-max) * pow(var(--typography_fluid-content-font-size-pow-max-type-scale), 2)
+  );
+  --typography_fluid-content-font-size-pow-l: calc(
+    var(--typography_fluid-content-font-size-pow-at-min) * var(--typography_fluid-content-font-size-pow-min-type-scale) +
+      var(--typography_fluid-content-font-size-pow-at-max) * var(--typography_fluid-content-font-size-pow-max-type-scale)
+  );
+  --typography_fluid-content-font-size-pow-m: calc(
+    var(--typography_fluid-content-font-size-pow-at-min) + var(--typography_fluid-content-font-size-pow-at-max)
+  );
+  --typography_fluid-content-font-size-pow-s: calc(
+    var(--typography_fluid-content-font-size-pow-m) / var(--typography_fluid-content-font-size-pow-min-type-scale)
+  );
   --typography_fluid-display-font-size-display-xl: clamp(2.5391rem, 1.7914rem + 3.7383vw, 5.997rem);
   --typography_fluid-display-font-size-display-l: clamp(2.0313rem, 1.4977rem + 2.6677vw, 4.4989rem);
   --typography_fluid-display-font-size-display-m: clamp(1.625rem, 1.2466rem + 1.8919vw, 3.375rem);
-  --typography_fluid-display-font-size-display-s: clamp(1.3rem, 1.0336rem + 1.3318vw, 2.5319rem);
+  --typography_fluid-display-font-size-display-s: clamp(1.3rem, 0.9973rem + 1.5135vw, 2.7rem);
+  --typography_fluid-display-font-size-display-pow-min-width: 20;
+  --typography_fluid-display-font-size-display-pow-max-width: 112.5;
+  --typography_fluid-display-font-size-display-pow-min-font-size: 1.625;
+  --typography_fluid-display-font-size-display-pow-max-font-size: 3.375;
+  --typography_fluid-display-font-size-display-pow-min-type-scale: 1.25;
+  --typography_fluid-display-font-size-display-pow-max-type-scale: 1.333;
+  --typography_fluid-display-font-size-display-pow-progress: clamp(
+    0rem,
+    (
+      100vw - var(--typography_fluid-display-font-size-display-pow-min-width) * 1rem
+    ) /
+      (
+      var(--typography_fluid-display-font-size-display-pow-max-width) - var(--typography_fluid-display-font-size-display-pow-min-width)
+    ),
+    1rem
+  );
+  --typography_fluid-display-font-size-display-pow-at-min: calc(
+    var(--typography_fluid-display-font-size-display-pow-min-font-size) * (1rem - var(--typography_fluid-display-font-size-display-pow-progress))
+  );
+  --typography_fluid-display-font-size-display-pow-at-max: calc(
+    var(--typography_fluid-display-font-size-display-pow-max-font-size) * var(--typography_fluid-display-font-size-display-pow-progress)
+  );
+  --typography_fluid-display-font-size-display-pow-xl: calc(
+    var(--typography_fluid-display-font-size-display-pow-at-min) * pow(var(--typography_fluid-display-font-size-display-pow-min-type-scale), 2) +
+      var(--typography_fluid-display-font-size-display-pow-at-max) * pow(var(--typography_fluid-display-font-size-display-pow-max-type-scale), 2)
+  );
+  --typography_fluid-display-font-size-display-pow-l: calc(
+    var(--typography_fluid-display-font-size-display-pow-at-min) * var(--typography_fluid-display-font-size-display-pow-min-type-scale) +
+      var(--typography_fluid-display-font-size-display-pow-at-max) * var(--typography_fluid-display-font-size-display-pow-max-type-scale)
+  );
+  --typography_fluid-display-font-size-display-pow-m: calc(
+    var(--typography_fluid-display-font-size-display-pow-at-min) + var(--typography_fluid-display-font-size-display-pow-at-max)
+  );
+  --typography_fluid-display-font-size-display-pow-s: calc(
+    var(--typography_fluid-display-font-size-display-pow-m) / var(--typography_fluid-display-font-size-display-pow-min-type-scale)
+  );
   --typography-weight-body-regular: 400;
   --typography-weight-body-medium: 500;
   --typography-weight-body-bold: 700;
@@ -151,7 +259,7 @@
   --primaryBackground: var(--palette-neutral-50);
   --primaryText: var(--palette-neutral-900);
   --colorAccent: var(--palette-rose-700);
-  --activeBorder: var(--rule-strong);
+  --activeBorder: var(--palette-neutral-800);
   --tagBackground: var(--palette-neutral-900);
   --tagText: var(--palette-neutral-50);
 }
@@ -175,7 +283,7 @@
   --primaryBackground: var(--palette-neutral-950);
   --primaryText: var(--palette-neutral-50);
   --colorAccent: var(--palette-gold-300);
-  --activeBorder: var(--rule-strong);
+  --activeBorder: var(--palette-neutral-400);
   --tagBackground: var(--palette-neutral-50);
   --tagText: var(--palette-neutral-900);
 }

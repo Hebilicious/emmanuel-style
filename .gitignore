@@ -35,3 +35,6 @@ old
 
 # Cloudflare build output and generated types
 .cloudflare
+
+# cssforge's `--mode all` also writes Style Dictionary tokens, which nothing here reads
+**/.cssforge/tokens.sd.json

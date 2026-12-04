@@ -1,5 +1,5 @@
 import { defineConfig } from "@hebilicious/cssforge"
-import { accents, neutrals } from "./palette.generated"
+import { accents, neutrals } from "./palette.generated.ts"
 
 /**
  * Design tokens for emmanuel.style.
