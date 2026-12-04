@@ -13,7 +13,7 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
   worktree. Keep the main worktree as you found it: scratch scripts, logs and screenshots go under `.artifacts/` in the
   task worktree, or into the commit when they are review evidence.
 - A new worktree does not run until it has the vendored Flamme builds, which git ignores: copy
-  `vendor/flamme/*/dist` from the main checkout (or rebuild them with `pnpm -r --filter "./vendor/flamme/*" build`),
+  `vendor/flamme/*/dist` from the main checkout (or rebuild them with `pnpm -r --filter "./vendor/flamme/*" --no-sort --workspace-concurrency=1 build`),
   then `pnpm install --frozen-lockfile`.
 - When you start a subagent, tell it which branch and worktree it uses: the parent's, or a new one that you name. The
   subagent does not choose.
