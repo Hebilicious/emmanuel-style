@@ -3,8 +3,8 @@ export const cssForge = {
     "neutral": {
       "0": {
         "key": "--palette-neutral-0",
-        "value": "oklch(100% 0 0)",
-        "variable": "--palette-neutral-0: oklch(100% 0 0);"
+        "value": "oklch(100% 0 none)",
+        "variable": "--palette-neutral-0: oklch(100% 0 none);"
       },
       "50": {
         "key": "--palette-neutral-50",
@@ -465,8 +465,8 @@ export const cssForge = {
         },
         "activeBorder": {
           "key": "--activeBorder",
-          "value": "var(--rule-strong)",
-          "variable": "--activeBorder: var(--rule-strong);"
+          "value": "var(--palette-neutral-800)",
+          "variable": "--activeBorder: var(--palette-neutral-800);"
         },
         "tagBackground": {
           "key": "--tagBackground",
@@ -569,8 +569,8 @@ export const cssForge = {
         },
         "activeBorder": {
           "key": "--activeBorder",
-          "value": "var(--rule-strong)",
-          "variable": "--activeBorder: var(--rule-strong);"
+          "value": "var(--palette-neutral-400)",
+          "variable": "--activeBorder: var(--palette-neutral-400);"
         },
         "tagBackground": {
           "key": "--tagBackground",
@@ -587,246 +587,453 @@ export const cssForge = {
   },
   "spacing_fluid": {
     "flow@xs": {
-      "variable": "--spacing_fluid-flow-space-xs: clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem);",
       "key": "--spacing_fluid-flow-space-xs",
-      "value": "clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem)"
+      "value": "clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem)",
+      "variable": "--spacing_fluid-flow-space-xs: clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem);"
     },
     "flow@s": {
-      "variable": "--spacing_fluid-flow-space-s: clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem);",
       "key": "--spacing_fluid-flow-space-s",
-      "value": "clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem)"
+      "value": "clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem)",
+      "variable": "--spacing_fluid-flow-space-s: clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem);"
     },
     "flow@m": {
-      "variable": "--spacing_fluid-flow-space-m: clamp(1.5rem, 1.1786rem + 1.6071vw, 2.625rem);",
       "key": "--spacing_fluid-flow-space-m",
-      "value": "clamp(1.5rem, 1.1786rem + 1.6071vw, 2.625rem)"
+      "value": "clamp(1.5rem, 1.1786rem + 1.6071vw, 2.625rem)",
+      "variable": "--spacing_fluid-flow-space-m: clamp(1.5rem, 1.1786rem + 1.6071vw, 2.625rem);"
     },
     "flow@l": {
-      "variable": "--spacing_fluid-flow-space-l: clamp(2rem, 1.5714rem + 2.1429vw, 3.5rem);",
       "key": "--spacing_fluid-flow-space-l",
-      "value": "clamp(2rem, 1.5714rem + 2.1429vw, 3.5rem)"
+      "value": "clamp(2rem, 1.5714rem + 2.1429vw, 3.5rem)",
+      "variable": "--spacing_fluid-flow-space-l: clamp(2rem, 1.5714rem + 2.1429vw, 3.5rem);"
     },
     "flow@xl": {
-      "variable": "--spacing_fluid-flow-space-xl: clamp(3rem, 2.3571rem + 3.2143vw, 5.25rem);",
       "key": "--spacing_fluid-flow-space-xl",
-      "value": "clamp(3rem, 2.3571rem + 3.2143vw, 5.25rem)"
+      "value": "clamp(3rem, 2.3571rem + 3.2143vw, 5.25rem)",
+      "variable": "--spacing_fluid-flow-space-xl: clamp(3rem, 2.3571rem + 3.2143vw, 5.25rem);"
     },
     "flow@2xl": {
-      "variable": "--spacing_fluid-flow-space-2xl: clamp(4rem, 3.1429rem + 4.2857vw, 7rem);",
       "key": "--spacing_fluid-flow-space-2xl",
-      "value": "clamp(4rem, 3.1429rem + 4.2857vw, 7rem)"
+      "value": "clamp(4rem, 3.1429rem + 4.2857vw, 7rem)",
+      "variable": "--spacing_fluid-flow-space-2xl: clamp(4rem, 3.1429rem + 4.2857vw, 7rem);"
     },
     "flow@xs-s": {
-      "variable": "--spacing_fluid-flow-space-xs-s: clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem);",
       "key": "--spacing_fluid-flow-space-xs-s",
-      "value": "clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem)"
+      "value": "clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem)",
+      "variable": "--spacing_fluid-flow-space-xs-s: clamp(1rem, 0.7857rem + 1.0714vw, 1.75rem);"
     },
     "flow@s-m": {
-      "variable": "--spacing_fluid-flow-space-s-m: clamp(1rem, 0.5357rem + 2.3214vw, 2.625rem);",
       "key": "--spacing_fluid-flow-space-s-m",
-      "value": "clamp(1rem, 0.5357rem + 2.3214vw, 2.625rem)"
+      "value": "clamp(1rem, 0.5357rem + 2.3214vw, 2.625rem)",
+      "variable": "--spacing_fluid-flow-space-s-m: clamp(1rem, 0.5357rem + 2.3214vw, 2.625rem);"
     },
     "flow@m-l": {
-      "variable": "--spacing_fluid-flow-space-m-l: clamp(1.5rem, 0.9286rem + 2.8571vw, 3.5rem);",
       "key": "--spacing_fluid-flow-space-m-l",
-      "value": "clamp(1.5rem, 0.9286rem + 2.8571vw, 3.5rem)"
+      "value": "clamp(1.5rem, 0.9286rem + 2.8571vw, 3.5rem)",
+      "variable": "--spacing_fluid-flow-space-m-l: clamp(1.5rem, 0.9286rem + 2.8571vw, 3.5rem);"
     },
     "flow@l-xl": {
-      "variable": "--spacing_fluid-flow-space-l-xl: clamp(2rem, 1.0714rem + 4.6429vw, 5.25rem);",
       "key": "--spacing_fluid-flow-space-l-xl",
-      "value": "clamp(2rem, 1.0714rem + 4.6429vw, 5.25rem)"
+      "value": "clamp(2rem, 1.0714rem + 4.6429vw, 5.25rem)",
+      "variable": "--spacing_fluid-flow-space-l-xl: clamp(2rem, 1.0714rem + 4.6429vw, 5.25rem);"
     },
     "flow@xl-2xl": {
-      "variable": "--spacing_fluid-flow-space-xl-2xl: clamp(3rem, 1.8571rem + 5.7143vw, 7rem);",
       "key": "--spacing_fluid-flow-space-xl-2xl",
-      "value": "clamp(3rem, 1.8571rem + 5.7143vw, 7rem)"
+      "value": "clamp(3rem, 1.8571rem + 5.7143vw, 7rem)",
+      "variable": "--spacing_fluid-flow-space-xl-2xl: clamp(3rem, 1.8571rem + 5.7143vw, 7rem);"
     },
     "tight@xs": {
-      "variable": "--spacing_fluid-tight-space-tight-xs: clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem);",
       "key": "--spacing_fluid-tight-space-tight-xs",
-      "value": "clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem)"
+      "value": "clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem)",
+      "variable": "--spacing_fluid-tight-space-tight-xs: clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem);"
     },
     "tight@s": {
-      "variable": "--spacing_fluid-tight-space-tight-s: clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem);",
       "key": "--spacing_fluid-tight-space-tight-s",
-      "value": "clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem)"
+      "value": "clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem)",
+      "variable": "--spacing_fluid-tight-space-tight-s: clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem);"
     },
     "tight@m": {
-      "variable": "--spacing_fluid-tight-space-tight-m: clamp(0.5625rem, 0.4554rem + 0.5357vw, 0.9375rem);",
       "key": "--spacing_fluid-tight-space-tight-m",
-      "value": "clamp(0.5625rem, 0.4554rem + 0.5357vw, 0.9375rem)"
+      "value": "clamp(0.5625rem, 0.4554rem + 0.5357vw, 0.9375rem)",
+      "variable": "--spacing_fluid-tight-space-tight-m: clamp(0.5625rem, 0.4554rem + 0.5357vw, 0.9375rem);"
     },
     "tight@l": {
-      "variable": "--spacing_fluid-tight-space-tight-l: clamp(0.75rem, 0.6071rem + 0.7143vw, 1.25rem);",
       "key": "--spacing_fluid-tight-space-tight-l",
-      "value": "clamp(0.75rem, 0.6071rem + 0.7143vw, 1.25rem)"
+      "value": "clamp(0.75rem, 0.6071rem + 0.7143vw, 1.25rem)",
+      "variable": "--spacing_fluid-tight-space-tight-l: clamp(0.75rem, 0.6071rem + 0.7143vw, 1.25rem);"
     },
     "tight@xl": {
-      "variable": "--spacing_fluid-tight-space-tight-xl: clamp(1.125rem, 0.9107rem + 1.0714vw, 1.875rem);",
       "key": "--spacing_fluid-tight-space-tight-xl",
-      "value": "clamp(1.125rem, 0.9107rem + 1.0714vw, 1.875rem)"
+      "value": "clamp(1.125rem, 0.9107rem + 1.0714vw, 1.875rem)",
+      "variable": "--spacing_fluid-tight-space-tight-xl: clamp(1.125rem, 0.9107rem + 1.0714vw, 1.875rem);"
     },
     "tight@xs-s": {
-      "variable": "--spacing_fluid-tight-space-tight-xs-s: clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem);",
       "key": "--spacing_fluid-tight-space-tight-xs-s",
-      "value": "clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem)"
+      "value": "clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem)",
+      "variable": "--spacing_fluid-tight-space-tight-xs-s: clamp(0.375rem, 0.3036rem + 0.3571vw, 0.625rem);"
     },
     "tight@s-m": {
-      "variable": "--spacing_fluid-tight-space-tight-s-m: clamp(0.375rem, 0.2143rem + 0.8036vw, 0.9375rem);",
       "key": "--spacing_fluid-tight-space-tight-s-m",
-      "value": "clamp(0.375rem, 0.2143rem + 0.8036vw, 0.9375rem)"
+      "value": "clamp(0.375rem, 0.2143rem + 0.8036vw, 0.9375rem)",
+      "variable": "--spacing_fluid-tight-space-tight-s-m: clamp(0.375rem, 0.2143rem + 0.8036vw, 0.9375rem);"
     },
     "tight@m-l": {
-      "variable": "--spacing_fluid-tight-space-tight-m-l: clamp(0.5625rem, 0.3661rem + 0.9821vw, 1.25rem);",
       "key": "--spacing_fluid-tight-space-tight-m-l",
-      "value": "clamp(0.5625rem, 0.3661rem + 0.9821vw, 1.25rem)"
+      "value": "clamp(0.5625rem, 0.3661rem + 0.9821vw, 1.25rem)",
+      "variable": "--spacing_fluid-tight-space-tight-m-l: clamp(0.5625rem, 0.3661rem + 0.9821vw, 1.25rem);"
     },
     "tight@l-xl": {
-      "variable": "--spacing_fluid-tight-space-tight-l-xl: clamp(0.75rem, 0.4286rem + 1.6071vw, 1.875rem);",
       "key": "--spacing_fluid-tight-space-tight-l-xl",
-      "value": "clamp(0.75rem, 0.4286rem + 1.6071vw, 1.875rem)"
+      "value": "clamp(0.75rem, 0.4286rem + 1.6071vw, 1.875rem)",
+      "variable": "--spacing_fluid-tight-space-tight-l-xl: clamp(0.75rem, 0.4286rem + 1.6071vw, 1.875rem);"
     },
     "gutter@s": {
-      "variable": "--spacing_fluid-gutter-space-gutter-s: clamp(1rem, 0.25rem + 3.75vw, 4rem);",
       "key": "--spacing_fluid-gutter-space-gutter-s",
-      "value": "clamp(1rem, 0.25rem + 3.75vw, 4rem)"
+      "value": "clamp(1rem, 0.25rem + 3.75vw, 4rem)",
+      "variable": "--spacing_fluid-gutter-space-gutter-s: clamp(1rem, 0.25rem + 3.75vw, 4rem);"
     },
     "gutter@m": {
-      "variable": "--spacing_fluid-gutter-space-gutter-m: clamp(1.5rem, 0.375rem + 5.625vw, 6rem);",
       "key": "--spacing_fluid-gutter-space-gutter-m",
-      "value": "clamp(1.5rem, 0.375rem + 5.625vw, 6rem)"
+      "value": "clamp(1.5rem, 0.375rem + 5.625vw, 6rem)",
+      "variable": "--spacing_fluid-gutter-space-gutter-m: clamp(1.5rem, 0.375rem + 5.625vw, 6rem);"
     },
     "gutter@l": {
-      "variable": "--spacing_fluid-gutter-space-gutter-l: clamp(2rem, 0.5rem + 7.5vw, 8rem);",
       "key": "--spacing_fluid-gutter-space-gutter-l",
-      "value": "clamp(2rem, 0.5rem + 7.5vw, 8rem)"
+      "value": "clamp(2rem, 0.5rem + 7.5vw, 8rem)",
+      "variable": "--spacing_fluid-gutter-space-gutter-l: clamp(2rem, 0.5rem + 7.5vw, 8rem);"
     },
     "gutter@s-m": {
-      "variable": "--spacing_fluid-gutter-space-gutter-s-m: clamp(1rem, -0.25rem + 6.25vw, 6rem);",
       "key": "--spacing_fluid-gutter-space-gutter-s-m",
-      "value": "clamp(1rem, -0.25rem + 6.25vw, 6rem)"
+      "value": "clamp(1rem, -0.25rem + 6.25vw, 6rem)",
+      "variable": "--spacing_fluid-gutter-space-gutter-s-m: clamp(1rem, -0.25rem + 6.25vw, 6rem);"
     },
     "gutter@m-l": {
-      "variable": "--spacing_fluid-gutter-space-gutter-m-l: clamp(1.5rem, -0.125rem + 8.125vw, 8rem);",
       "key": "--spacing_fluid-gutter-space-gutter-m-l",
-      "value": "clamp(1.5rem, -0.125rem + 8.125vw, 8rem)"
+      "value": "clamp(1.5rem, -0.125rem + 8.125vw, 8rem)",
+      "variable": "--spacing_fluid-gutter-space-gutter-m-l: clamp(1.5rem, -0.125rem + 8.125vw, 8rem);"
     },
     "column@s": {
-      "variable": "--spacing_fluid-column-space-column-s: clamp(1.25rem, 0.6875rem + 2.8125vw, 3.5rem);",
       "key": "--spacing_fluid-column-space-column-s",
-      "value": "clamp(1.25rem, 0.6875rem + 2.8125vw, 3.5rem)"
+      "value": "clamp(1.25rem, 0.6875rem + 2.8125vw, 3.5rem)",
+      "variable": "--spacing_fluid-column-space-column-s: clamp(1.25rem, 0.6875rem + 2.8125vw, 3.5rem);"
     },
     "column@m": {
-      "variable": "--spacing_fluid-column-space-column-m: clamp(1.875rem, 1.0313rem + 4.2188vw, 5.25rem);",
       "key": "--spacing_fluid-column-space-column-m",
-      "value": "clamp(1.875rem, 1.0313rem + 4.2188vw, 5.25rem)"
+      "value": "clamp(1.875rem, 1.0313rem + 4.2188vw, 5.25rem)",
+      "variable": "--spacing_fluid-column-space-column-m: clamp(1.875rem, 1.0313rem + 4.2188vw, 5.25rem);"
     },
     "column@s-m": {
-      "variable": "--spacing_fluid-column-space-column-s-m: clamp(1.25rem, 0.25rem + 5vw, 5.25rem);",
       "key": "--spacing_fluid-column-space-column-s-m",
-      "value": "clamp(1.25rem, 0.25rem + 5vw, 5.25rem)"
+      "value": "clamp(1.25rem, 0.25rem + 5vw, 5.25rem)",
+      "variable": "--spacing_fluid-column-space-column-s-m: clamp(1.25rem, 0.25rem + 5vw, 5.25rem);"
     }
   },
   "spacing": {
     "custom": {
       "size": {
         "none": {
-          "variable": "--spacing-size-none: 0;",
           "key": "--spacing-size-none",
-          "value": "0"
+          "value": "0",
+          "variable": "--spacing-size-none: 0;"
         },
         "hairline": {
-          "variable": "--spacing-size-hairline: 0.0625rem;",
           "key": "--spacing-size-hairline",
-          "value": "0.0625rem"
+          "value": "0.0625rem",
+          "variable": "--spacing-size-hairline: 0.0625rem;"
         },
         "rule": {
-          "variable": "--spacing-size-rule: 0.1875rem;",
           "key": "--spacing-size-rule",
-          "value": "0.1875rem"
+          "value": "0.1875rem",
+          "variable": "--spacing-size-rule: 0.1875rem;"
         }
       }
     }
   },
   "typography_fluid": {
     "micro@l": {
-      "variable": "--typography_fluid-micro-font-size-micro-l: clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem);",
       "key": "--typography_fluid-micro-font-size-micro-l",
-      "value": "clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem)"
+      "value": "clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem)",
+      "variable": "--typography_fluid-micro-font-size-micro-l: clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem);"
     },
     "micro@m": {
-      "variable": "--typography_fluid-micro-font-size-micro-m: clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem);",
       "key": "--typography_fluid-micro-font-size-micro-m",
-      "value": "clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem)"
+      "value": "clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem)",
+      "variable": "--typography_fluid-micro-font-size-micro-m: clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem);"
     },
     "micro@s": {
-      "variable": "--typography_fluid-micro-font-size-micro-s: clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem);",
       "key": "--typography_fluid-micro-font-size-micro-s",
-      "value": "clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem)"
+      "value": "clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem)",
+      "variable": "--typography_fluid-micro-font-size-micro-s: clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem);"
+    },
+    "micro": {
+      "pow": {
+        "min-width": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-min-width",
+          "value": "20",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-min-width: 20;"
+        },
+        "max-width": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-max-width",
+          "value": "90",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-max-width: 90;"
+        },
+        "min-font-size": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-min-font-size",
+          "value": "0.75",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-min-font-size: 0.75;"
+        },
+        "max-font-size": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-max-font-size",
+          "value": "0.875",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-max-font-size: 0.875;"
+        },
+        "min-type-scale": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-min-type-scale",
+          "value": "1.2",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-min-type-scale: 1.2;"
+        },
+        "max-type-scale": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-max-type-scale",
+          "value": "1.2",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-max-type-scale: 1.2;"
+        },
+        "progress": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-progress",
+          "value": "clamp(0rem, (100vw - var(--typography_fluid-micro-font-size-micro-pow-min-width) * 1rem) / (var(--typography_fluid-micro-font-size-micro-pow-max-width) - var(--typography_fluid-micro-font-size-micro-pow-min-width)), 1rem)",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-progress: clamp(0rem, (100vw - var(--typography_fluid-micro-font-size-micro-pow-min-width) * 1rem) / (var(--typography_fluid-micro-font-size-micro-pow-max-width) - var(--typography_fluid-micro-font-size-micro-pow-min-width)), 1rem);"
+        },
+        "at-min": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-at-min",
+          "value": "calc(var(--typography_fluid-micro-font-size-micro-pow-min-font-size) * (1rem - var(--typography_fluid-micro-font-size-micro-pow-progress)))",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-at-min: calc(var(--typography_fluid-micro-font-size-micro-pow-min-font-size) * (1rem - var(--typography_fluid-micro-font-size-micro-pow-progress)));"
+        },
+        "at-max": {
+          "key": "--typography_fluid-micro-font-size-micro-pow-at-max",
+          "value": "calc(var(--typography_fluid-micro-font-size-micro-pow-max-font-size) * var(--typography_fluid-micro-font-size-micro-pow-progress))",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-at-max: calc(var(--typography_fluid-micro-font-size-micro-pow-max-font-size) * var(--typography_fluid-micro-font-size-micro-pow-progress));"
+        }
+      },
+      "pow@l": {
+        "key": "--typography_fluid-micro-font-size-micro-pow-l",
+        "value": "calc(var(--typography_fluid-micro-font-size-micro-pow-at-min) * var(--typography_fluid-micro-font-size-micro-pow-min-type-scale) + var(--typography_fluid-micro-font-size-micro-pow-at-max) * var(--typography_fluid-micro-font-size-micro-pow-max-type-scale))",
+        "variable": "--typography_fluid-micro-font-size-micro-pow-l: calc(var(--typography_fluid-micro-font-size-micro-pow-at-min) * var(--typography_fluid-micro-font-size-micro-pow-min-type-scale) + var(--typography_fluid-micro-font-size-micro-pow-at-max) * var(--typography_fluid-micro-font-size-micro-pow-max-type-scale));"
+      },
+      "pow@m": {
+        "key": "--typography_fluid-micro-font-size-micro-pow-m",
+        "value": "calc(var(--typography_fluid-micro-font-size-micro-pow-at-min) + var(--typography_fluid-micro-font-size-micro-pow-at-max))",
+        "variable": "--typography_fluid-micro-font-size-micro-pow-m: calc(var(--typography_fluid-micro-font-size-micro-pow-at-min) + var(--typography_fluid-micro-font-size-micro-pow-at-max));"
+      },
+      "pow@s": {
+        "key": "--typography_fluid-micro-font-size-micro-pow-s",
+        "value": "calc(var(--typography_fluid-micro-font-size-micro-pow-m) / var(--typography_fluid-micro-font-size-micro-pow-min-type-scale))",
+        "variable": "--typography_fluid-micro-font-size-micro-pow-s: calc(var(--typography_fluid-micro-font-size-micro-pow-m) / var(--typography_fluid-micro-font-size-micro-pow-min-type-scale));"
+      }
     },
     "content@2xl": {
-      "variable": "--typography_fluid-content-font-size-2xl: clamp(1.728rem, 1.559rem + 0.8448vw, 2.3193rem);",
       "key": "--typography_fluid-content-font-size-2xl",
-      "value": "clamp(1.728rem, 1.559rem + 0.8448vw, 2.3193rem)"
+      "value": "clamp(1.728rem, 1.559rem + 0.8448vw, 2.3193rem)",
+      "variable": "--typography_fluid-content-font-size-2xl: clamp(1.728rem, 1.559rem + 0.8448vw, 2.3193rem);"
     },
     "content@xl": {
-      "variable": "--typography_fluid-content-font-size-xl: clamp(1.44rem, 1.3213rem + 0.5935vw, 1.8555rem);",
       "key": "--typography_fluid-content-font-size-xl",
-      "value": "clamp(1.44rem, 1.3213rem + 0.5935vw, 1.8555rem)"
+      "value": "clamp(1.44rem, 1.3213rem + 0.5935vw, 1.8555rem)",
+      "variable": "--typography_fluid-content-font-size-xl: clamp(1.44rem, 1.3213rem + 0.5935vw, 1.8555rem);"
     },
     "content@l": {
-      "variable": "--typography_fluid-content-font-size-l: clamp(1.2rem, 1.1188rem + 0.4063vw, 1.4844rem);",
       "key": "--typography_fluid-content-font-size-l",
-      "value": "clamp(1.2rem, 1.1188rem + 0.4063vw, 1.4844rem)"
+      "value": "clamp(1.2rem, 1.1188rem + 0.4063vw, 1.4844rem)",
+      "variable": "--typography_fluid-content-font-size-l: clamp(1.2rem, 1.1188rem + 0.4063vw, 1.4844rem);"
     },
     "content@m": {
-      "variable": "--typography_fluid-content-font-size-m: clamp(1rem, 0.9464rem + 0.2679vw, 1.1875rem);",
       "key": "--typography_fluid-content-font-size-m",
-      "value": "clamp(1rem, 0.9464rem + 0.2679vw, 1.1875rem)"
+      "value": "clamp(1rem, 0.9464rem + 0.2679vw, 1.1875rem)",
+      "variable": "--typography_fluid-content-font-size-m: clamp(1rem, 0.9464rem + 0.2679vw, 1.1875rem);"
     },
     "content@s": {
-      "variable": "--typography_fluid-content-font-size-s: clamp(0.8333rem, 0.8rem + 0.1667vw, 0.95rem);",
       "key": "--typography_fluid-content-font-size-s",
-      "value": "clamp(0.8333rem, 0.8rem + 0.1667vw, 0.95rem)"
+      "value": "clamp(0.8333rem, 0.7887rem + 0.2232vw, 0.9896rem)",
+      "variable": "--typography_fluid-content-font-size-s: clamp(0.8333rem, 0.7887rem + 0.2232vw, 0.9896rem);"
+    },
+    "content": {
+      "pow": {
+        "min-width": {
+          "key": "--typography_fluid-content-font-size-pow-min-width",
+          "value": "20",
+          "variable": "--typography_fluid-content-font-size-pow-min-width: 20;"
+        },
+        "max-width": {
+          "key": "--typography_fluid-content-font-size-pow-max-width",
+          "value": "90",
+          "variable": "--typography_fluid-content-font-size-pow-max-width: 90;"
+        },
+        "min-font-size": {
+          "key": "--typography_fluid-content-font-size-pow-min-font-size",
+          "value": "1",
+          "variable": "--typography_fluid-content-font-size-pow-min-font-size: 1;"
+        },
+        "max-font-size": {
+          "key": "--typography_fluid-content-font-size-pow-max-font-size",
+          "value": "1.1875",
+          "variable": "--typography_fluid-content-font-size-pow-max-font-size: 1.1875;"
+        },
+        "min-type-scale": {
+          "key": "--typography_fluid-content-font-size-pow-min-type-scale",
+          "value": "1.2",
+          "variable": "--typography_fluid-content-font-size-pow-min-type-scale: 1.2;"
+        },
+        "max-type-scale": {
+          "key": "--typography_fluid-content-font-size-pow-max-type-scale",
+          "value": "1.25",
+          "variable": "--typography_fluid-content-font-size-pow-max-type-scale: 1.25;"
+        },
+        "progress": {
+          "key": "--typography_fluid-content-font-size-pow-progress",
+          "value": "clamp(0rem, (100vw - var(--typography_fluid-content-font-size-pow-min-width) * 1rem) / (var(--typography_fluid-content-font-size-pow-max-width) - var(--typography_fluid-content-font-size-pow-min-width)), 1rem)",
+          "variable": "--typography_fluid-content-font-size-pow-progress: clamp(0rem, (100vw - var(--typography_fluid-content-font-size-pow-min-width) * 1rem) / (var(--typography_fluid-content-font-size-pow-max-width) - var(--typography_fluid-content-font-size-pow-min-width)), 1rem);"
+        },
+        "at-min": {
+          "key": "--typography_fluid-content-font-size-pow-at-min",
+          "value": "calc(var(--typography_fluid-content-font-size-pow-min-font-size) * (1rem - var(--typography_fluid-content-font-size-pow-progress)))",
+          "variable": "--typography_fluid-content-font-size-pow-at-min: calc(var(--typography_fluid-content-font-size-pow-min-font-size) * (1rem - var(--typography_fluid-content-font-size-pow-progress)));"
+        },
+        "at-max": {
+          "key": "--typography_fluid-content-font-size-pow-at-max",
+          "value": "calc(var(--typography_fluid-content-font-size-pow-max-font-size) * var(--typography_fluid-content-font-size-pow-progress))",
+          "variable": "--typography_fluid-content-font-size-pow-at-max: calc(var(--typography_fluid-content-font-size-pow-max-font-size) * var(--typography_fluid-content-font-size-pow-progress));"
+        }
+      },
+      "pow@2xl": {
+        "key": "--typography_fluid-content-font-size-pow-2xl",
+        "value": "calc(var(--typography_fluid-content-font-size-pow-at-min) * pow(var(--typography_fluid-content-font-size-pow-min-type-scale), 3) + var(--typography_fluid-content-font-size-pow-at-max) * pow(var(--typography_fluid-content-font-size-pow-max-type-scale), 3))",
+        "variable": "--typography_fluid-content-font-size-pow-2xl: calc(var(--typography_fluid-content-font-size-pow-at-min) * pow(var(--typography_fluid-content-font-size-pow-min-type-scale), 3) + var(--typography_fluid-content-font-size-pow-at-max) * pow(var(--typography_fluid-content-font-size-pow-max-type-scale), 3));"
+      },
+      "pow@xl": {
+        "key": "--typography_fluid-content-font-size-pow-xl",
+        "value": "calc(var(--typography_fluid-content-font-size-pow-at-min) * pow(var(--typography_fluid-content-font-size-pow-min-type-scale), 2) + var(--typography_fluid-content-font-size-pow-at-max) * pow(var(--typography_fluid-content-font-size-pow-max-type-scale), 2))",
+        "variable": "--typography_fluid-content-font-size-pow-xl: calc(var(--typography_fluid-content-font-size-pow-at-min) * pow(var(--typography_fluid-content-font-size-pow-min-type-scale), 2) + var(--typography_fluid-content-font-size-pow-at-max) * pow(var(--typography_fluid-content-font-size-pow-max-type-scale), 2));"
+      },
+      "pow@l": {
+        "key": "--typography_fluid-content-font-size-pow-l",
+        "value": "calc(var(--typography_fluid-content-font-size-pow-at-min) * var(--typography_fluid-content-font-size-pow-min-type-scale) + var(--typography_fluid-content-font-size-pow-at-max) * var(--typography_fluid-content-font-size-pow-max-type-scale))",
+        "variable": "--typography_fluid-content-font-size-pow-l: calc(var(--typography_fluid-content-font-size-pow-at-min) * var(--typography_fluid-content-font-size-pow-min-type-scale) + var(--typography_fluid-content-font-size-pow-at-max) * var(--typography_fluid-content-font-size-pow-max-type-scale));"
+      },
+      "pow@m": {
+        "key": "--typography_fluid-content-font-size-pow-m",
+        "value": "calc(var(--typography_fluid-content-font-size-pow-at-min) + var(--typography_fluid-content-font-size-pow-at-max))",
+        "variable": "--typography_fluid-content-font-size-pow-m: calc(var(--typography_fluid-content-font-size-pow-at-min) + var(--typography_fluid-content-font-size-pow-at-max));"
+      },
+      "pow@s": {
+        "key": "--typography_fluid-content-font-size-pow-s",
+        "value": "calc(var(--typography_fluid-content-font-size-pow-m) / var(--typography_fluid-content-font-size-pow-min-type-scale))",
+        "variable": "--typography_fluid-content-font-size-pow-s: calc(var(--typography_fluid-content-font-size-pow-m) / var(--typography_fluid-content-font-size-pow-min-type-scale));"
+      }
     },
     "display@xl": {
-      "variable": "--typography_fluid-display-font-size-display-xl: clamp(2.5391rem, 1.7914rem + 3.7383vw, 5.997rem);",
       "key": "--typography_fluid-display-font-size-display-xl",
-      "value": "clamp(2.5391rem, 1.7914rem + 3.7383vw, 5.997rem)"
+      "value": "clamp(2.5391rem, 1.7914rem + 3.7383vw, 5.997rem)",
+      "variable": "--typography_fluid-display-font-size-display-xl: clamp(2.5391rem, 1.7914rem + 3.7383vw, 5.997rem);"
     },
     "display@l": {
-      "variable": "--typography_fluid-display-font-size-display-l: clamp(2.0313rem, 1.4977rem + 2.6677vw, 4.4989rem);",
       "key": "--typography_fluid-display-font-size-display-l",
-      "value": "clamp(2.0313rem, 1.4977rem + 2.6677vw, 4.4989rem)"
+      "value": "clamp(2.0313rem, 1.4977rem + 2.6677vw, 4.4989rem)",
+      "variable": "--typography_fluid-display-font-size-display-l: clamp(2.0313rem, 1.4977rem + 2.6677vw, 4.4989rem);"
     },
     "display@m": {
-      "variable": "--typography_fluid-display-font-size-display-m: clamp(1.625rem, 1.2466rem + 1.8919vw, 3.375rem);",
       "key": "--typography_fluid-display-font-size-display-m",
-      "value": "clamp(1.625rem, 1.2466rem + 1.8919vw, 3.375rem)"
+      "value": "clamp(1.625rem, 1.2466rem + 1.8919vw, 3.375rem)",
+      "variable": "--typography_fluid-display-font-size-display-m: clamp(1.625rem, 1.2466rem + 1.8919vw, 3.375rem);"
     },
     "display@s": {
-      "variable": "--typography_fluid-display-font-size-display-s: clamp(1.3rem, 1.0336rem + 1.3318vw, 2.5319rem);",
       "key": "--typography_fluid-display-font-size-display-s",
-      "value": "clamp(1.3rem, 1.0336rem + 1.3318vw, 2.5319rem)"
+      "value": "clamp(1.3rem, 0.9973rem + 1.5135vw, 2.7rem)",
+      "variable": "--typography_fluid-display-font-size-display-s: clamp(1.3rem, 0.9973rem + 1.5135vw, 2.7rem);"
+    },
+    "display": {
+      "pow": {
+        "min-width": {
+          "key": "--typography_fluid-display-font-size-display-pow-min-width",
+          "value": "20",
+          "variable": "--typography_fluid-display-font-size-display-pow-min-width: 20;"
+        },
+        "max-width": {
+          "key": "--typography_fluid-display-font-size-display-pow-max-width",
+          "value": "112.5",
+          "variable": "--typography_fluid-display-font-size-display-pow-max-width: 112.5;"
+        },
+        "min-font-size": {
+          "key": "--typography_fluid-display-font-size-display-pow-min-font-size",
+          "value": "1.625",
+          "variable": "--typography_fluid-display-font-size-display-pow-min-font-size: 1.625;"
+        },
+        "max-font-size": {
+          "key": "--typography_fluid-display-font-size-display-pow-max-font-size",
+          "value": "3.375",
+          "variable": "--typography_fluid-display-font-size-display-pow-max-font-size: 3.375;"
+        },
+        "min-type-scale": {
+          "key": "--typography_fluid-display-font-size-display-pow-min-type-scale",
+          "value": "1.25",
+          "variable": "--typography_fluid-display-font-size-display-pow-min-type-scale: 1.25;"
+        },
+        "max-type-scale": {
+          "key": "--typography_fluid-display-font-size-display-pow-max-type-scale",
+          "value": "1.333",
+          "variable": "--typography_fluid-display-font-size-display-pow-max-type-scale: 1.333;"
+        },
+        "progress": {
+          "key": "--typography_fluid-display-font-size-display-pow-progress",
+          "value": "clamp(0rem, (100vw - var(--typography_fluid-display-font-size-display-pow-min-width) * 1rem) / (var(--typography_fluid-display-font-size-display-pow-max-width) - var(--typography_fluid-display-font-size-display-pow-min-width)), 1rem)",
+          "variable": "--typography_fluid-display-font-size-display-pow-progress: clamp(0rem, (100vw - var(--typography_fluid-display-font-size-display-pow-min-width) * 1rem) / (var(--typography_fluid-display-font-size-display-pow-max-width) - var(--typography_fluid-display-font-size-display-pow-min-width)), 1rem);"
+        },
+        "at-min": {
+          "key": "--typography_fluid-display-font-size-display-pow-at-min",
+          "value": "calc(var(--typography_fluid-display-font-size-display-pow-min-font-size) * (1rem - var(--typography_fluid-display-font-size-display-pow-progress)))",
+          "variable": "--typography_fluid-display-font-size-display-pow-at-min: calc(var(--typography_fluid-display-font-size-display-pow-min-font-size) * (1rem - var(--typography_fluid-display-font-size-display-pow-progress)));"
+        },
+        "at-max": {
+          "key": "--typography_fluid-display-font-size-display-pow-at-max",
+          "value": "calc(var(--typography_fluid-display-font-size-display-pow-max-font-size) * var(--typography_fluid-display-font-size-display-pow-progress))",
+          "variable": "--typography_fluid-display-font-size-display-pow-at-max: calc(var(--typography_fluid-display-font-size-display-pow-max-font-size) * var(--typography_fluid-display-font-size-display-pow-progress));"
+        }
+      },
+      "pow@xl": {
+        "key": "--typography_fluid-display-font-size-display-pow-xl",
+        "value": "calc(var(--typography_fluid-display-font-size-display-pow-at-min) * pow(var(--typography_fluid-display-font-size-display-pow-min-type-scale), 2) + var(--typography_fluid-display-font-size-display-pow-at-max) * pow(var(--typography_fluid-display-font-size-display-pow-max-type-scale), 2))",
+        "variable": "--typography_fluid-display-font-size-display-pow-xl: calc(var(--typography_fluid-display-font-size-display-pow-at-min) * pow(var(--typography_fluid-display-font-size-display-pow-min-type-scale), 2) + var(--typography_fluid-display-font-size-display-pow-at-max) * pow(var(--typography_fluid-display-font-size-display-pow-max-type-scale), 2));"
+      },
+      "pow@l": {
+        "key": "--typography_fluid-display-font-size-display-pow-l",
+        "value": "calc(var(--typography_fluid-display-font-size-display-pow-at-min) * var(--typography_fluid-display-font-size-display-pow-min-type-scale) + var(--typography_fluid-display-font-size-display-pow-at-max) * var(--typography_fluid-display-font-size-display-pow-max-type-scale))",
+        "variable": "--typography_fluid-display-font-size-display-pow-l: calc(var(--typography_fluid-display-font-size-display-pow-at-min) * var(--typography_fluid-display-font-size-display-pow-min-type-scale) + var(--typography_fluid-display-font-size-display-pow-at-max) * var(--typography_fluid-display-font-size-display-pow-max-type-scale));"
+      },
+      "pow@m": {
+        "key": "--typography_fluid-display-font-size-display-pow-m",
+        "value": "calc(var(--typography_fluid-display-font-size-display-pow-at-min) + var(--typography_fluid-display-font-size-display-pow-at-max))",
+        "variable": "--typography_fluid-display-font-size-display-pow-m: calc(var(--typography_fluid-display-font-size-display-pow-at-min) + var(--typography_fluid-display-font-size-display-pow-at-max));"
+      },
+      "pow@s": {
+        "key": "--typography_fluid-display-font-size-display-pow-s",
+        "value": "calc(var(--typography_fluid-display-font-size-display-pow-m) / var(--typography_fluid-display-font-size-display-pow-min-type-scale))",
+        "variable": "--typography_fluid-display-font-size-display-pow-s: calc(var(--typography_fluid-display-font-size-display-pow-m) / var(--typography_fluid-display-font-size-display-pow-min-type-scale));"
+      }
     }
   },
   "typography": {
     "weight": {
       "body": {
         "regular": {
-          "variable": "--typography-weight-body-regular: 400;",
           "key": "--typography-weight-body-regular",
-          "value": "400"
+          "value": "400",
+          "variable": "--typography-weight-body-regular: 400;"
         },
         "medium": {
-          "variable": "--typography-weight-body-medium: 500;",
           "key": "--typography-weight-body-medium",
-          "value": "500"
+          "value": "500",
+          "variable": "--typography-weight-body-medium: 500;"
         },
         "bold": {
-          "variable": "--typography-weight-body-bold: 700;",
           "key": "--typography-weight-body-bold",
-          "value": "700"
+          "value": "700",
+          "variable": "--typography-weight-body-bold: 700;"
         }
       }
     }

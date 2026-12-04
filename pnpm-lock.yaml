@@ -89,8 +89,8 @@ importers:
         specifier: workspace:*
         version: link:../../vendor/flamme/vue
       '@hebilicious/cssforge':
-        specifier: jsr:0.4.1
-        version: '@jsr/hebilicious__cssforge@0.4.1'
+        specifier: 0.11.2
+        version: 0.11.2
       '@vueuse/core':
         specifier: 15.0.0
         version: 15.0.0(vue@3.5.42(typescript@6.0.3))
@@ -362,6 +362,22 @@ importers:
         version: 3.5.42(typescript@6.0.3)
 
 packages:
+
+  '@acid-cat/catalog@0.13.0':
+    resolution: {integrity: sha512-KD67iK20urO4DMES5GaMDdd+KPzFQASiiEijfKyKWCM7JxmWm54Q9b5en2j57TgrnxXZ5cQAACRT5BTDM8WZjw==}
+    engines: {node: '>=24'}
+
+  '@acid-cat/core-ts@0.13.0':
+    resolution: {integrity: sha512-Vg7yHQQc9I+0oKSSAvScdgQLXCzYBDeiWZB77xrzN+AeD3w+cwvNFYtC7eON1umgmMCbV0pwCEa9g8QbQvvs+w==}
+    engines: {node: '>=24'}
+
+  '@acid-cat/mcp-handshake@0.13.0':
+    resolution: {integrity: sha512-F9ddrvktaJPNFK5MmLfilcn0RZYeronzrgw9FEzj99QBGJlT/zGr7T+oDAk1uPvbJso7nklAF07lRalh3xpuQQ==}
+    engines: {node: '>=24'}
+
+  '@acid-cat/spec-ts@0.13.0':
+    resolution: {integrity: sha512-4N2eDx+3YIR4L3gpjHLeNsmrcvO3uwgLNBTSNteuualoAq+Z/TBFKnbpweUgZZAqqDHEYYrrblIdut+mzQSBJw==}
+    engines: {node: '>=24'}
 
   '@asamuzakjp/css-color@7.0.0':
     resolution: {integrity: sha512-IxddtGnnoidVSO6O/aiTueptbTThHvi2qGHu9/AWuD1J7i86Ox+jl+Y5SXcDH1RixzQlP2cjH/PjnlImZiAurQ==}
@@ -958,6 +974,11 @@ packages:
       '@noble/hashes':
         optional: true
 
+  '@hebilicious/cssforge@0.11.2':
+    resolution: {integrity: sha512-g0unWBxx2sLB8PamXMNo7ERLT9M5j3E2Yd5hY3dW9YePbj13q9QCm4zthuSpUR94qjiAX2x0LAQchUudCK8aTQ==}
+    engines: {node: '>=24.0.0'}
+    hasBin: true
+
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
     engines: {node: '>=18'}
@@ -1141,12 +1162,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
-
-  '@jsr/hebilicious__cssforge@0.4.1':
-    resolution: {integrity: sha512-olLnuet+blfm6VSUgojj9cz31c0xtH2V973S/jCOtWd1rV0w9I2Oq2484Us/UwXcXNLDXztFd1BhOuzABeXdlA==, tarball: https://npm.jsr.io/~/11/@jsr/hebilicious__cssforge/0.4.1.tgz}
-
-  '@jsr/std__collections@1.3.0':
-    resolution: {integrity: sha512-oJ5V5ZvsWyO5VLdGk3TaRHaVibfVKHvDC8KJdgmxIucHN2QzAXlMt36ApyTUBncfrhXdN/5Q3yMNvloAKym8RA==, tarball: https://npm.jsr.io/~/11/@jsr/std__collections/1.3.0.tgz}
 
   '@moonrepo/cli@2.5.5':
     resolution: {integrity: sha512-nMNFfyAmJGMYWJczuJpl0vMwRaalOnCcha06kQt5b+y7uInklQ3lQ0kSdzhqev71Fn73m2zcNd4THhTv9m/QMg==}
@@ -2316,9 +2331,6 @@ packages:
     resolution: {integrity: sha512-rNjApaLzuwaOTjCiT8lSDdGN1APCiqkChLMJxJPWLunPAt5fy8xgU9/jNOchV84wfIxrA0lRQB7oCT8jrn/wrQ==}
     engines: {node: '>=6.0'}
 
-  citty@0.1.6:
-    resolution: {integrity: sha512-tskPPKEs8D2KPafUypv2gxwJP8h/OaJmC82QQGGDQcHvXX43xF2VDACcJVmZ0EuSxkpO9Kc4MlrA3q0+FG58AQ==}
-
   colorjs.io@0.5.2:
     resolution: {integrity: sha512-twmVoizEW7ylZSN32OgKdXRmo1qg+wT5/6C3xu5b9QsWzSFAhHLn2xd8ro0diCsKfCj1RdaTP/nrcW+vAoQPIw==}
 
@@ -2346,10 +2358,6 @@ packages:
 
   config-chain@1.1.13:
     resolution: {integrity: sha512-qj+f8APARXHrM0hraqXYb2/bOVSV4PvJQlNZ/DVj0QrmNM2q2euizkeuVckQ57J+W0mRH6Hvi+k50M4Jul2VRQ==}
-
-  consola@3.4.2:
-    resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
-    engines: {node: ^14.18.0 || >=16.10.0}
 
   cookie@1.1.1:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
@@ -3625,10 +3633,27 @@ packages:
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
 snapshots:
+
+  '@acid-cat/catalog@0.13.0': {}
+
+  '@acid-cat/core-ts@0.13.0':
+    dependencies:
+      '@acid-cat/catalog': 0.13.0
+      '@acid-cat/mcp-handshake': 0.13.0
+      '@acid-cat/spec-ts': 0.13.0
+
+  '@acid-cat/mcp-handshake@0.13.0':
+    dependencies:
+      '@acid-cat/spec-ts': 0.13.0
+
+  '@acid-cat/spec-ts@0.13.0': {}
 
   '@asamuzakjp/css-color@7.0.0':
     dependencies:
@@ -3993,6 +4018,14 @@ snapshots:
       '@noble/hashes': 2.4.0
     optional: true
 
+  '@hebilicious/cssforge@0.11.2':
+    dependencies:
+      '@acid-cat/core-ts': 0.13.0
+      chokidar: 4.0.3
+      colorjs.io: 0.5.2
+      utopia-core: 1.6.0
+      zod: 4.6.7
+
   '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.5':
@@ -4128,16 +4161,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
-
-  '@jsr/hebilicious__cssforge@0.4.1':
-    dependencies:
-      '@jsr/std__collections': 1.3.0
-      chokidar: 4.0.3
-      citty: 0.1.6
-      colorjs.io: 0.5.2
-      utopia-core: 1.6.0
-
-  '@jsr/std__collections@1.3.0': {}
 
   '@moonrepo/cli@2.5.5':
     dependencies:
@@ -5005,10 +5028,6 @@ snapshots:
   chrome-trace-event@1.0.4:
     optional: true
 
-  citty@0.1.6:
-    dependencies:
-      consola: 3.4.2
-
   colorjs.io@0.5.2: {}
 
   colorjs.io@0.7.1: {}
@@ -5030,8 +5049,6 @@ snapshots:
     dependencies:
       ini: 1.3.8
       proto-list: 1.2.4
-
-  consola@3.4.2: {}
 
   cookie@1.1.1: {}
 
@@ -6766,5 +6783,7 @@ snapshots:
       youch-core: 0.3.3
 
   zod@4.6.6: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}
