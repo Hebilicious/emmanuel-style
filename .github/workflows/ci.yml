@@ -25,7 +25,10 @@ jobs:
     env:
       CF_SEND_TELEMETRY: "false"
     steps:
+      # moon compares a pull request with its base branch, so it needs the history.
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
 
