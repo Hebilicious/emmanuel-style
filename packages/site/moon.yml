@@ -27,8 +27,10 @@ tasks:
     command: flamme generate
     options:
       cache: false
+  # TypeScript checks the single-file components itself, through Vize's content mapper (`contentMappers` in
+  # `tsconfig.json`), which runs only with `--runExternalCode`.
   typecheck:
-    command: vue-tsc -p tsconfig.json
+    command: tsc --runExternalCode --noEmit -p tsconfig.json
     deps: [codegen]
     options:
       cache: false

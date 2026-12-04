@@ -30,6 +30,7 @@
 			"@emmanuel/schema": ["../schema/src/index.ts"]
 		}
 	},
+	"contentMappers": [{ "package": "vize", "extensions": [".vue"] }],
 	/*
 	 * The generated files are listed by name, not by `".flamme/**\/*.ts"`.
 	 * TypeScript does not descend into a dot-directory with a wildcard, so the glob
