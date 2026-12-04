@@ -34,17 +34,20 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          # `cf` loads `cloudflare.config.ts` with Node 22.18 or later.
-          node-version: 24
+          # The same Node as moon's toolchain (`.moon/toolchains.yml`), which runs the tasks.
+          node-version: 26.14.0
           cache: pnpm
 
       # The vendored Flamme packages are sources: their builds are not committed, and
       # the `flamme` command is one of them. So they are installed and built first,
       # and the rest is installed after, which is when the command can be linked.
+      # One at a time and unsorted: `@flamme/local` and `@flamme/vue` depend on each
+      # other, which pnpm 12 refuses to sort, and each `tsc -b` builds the packages
+      # it references first, so any order works.
       - name: Install and build the vendored Flamme packages
         run: |
           pnpm install --frozen-lockfile --filter "./vendor/flamme/*"
-          pnpm -r --filter "./vendor/flamme/*" build
+          pnpm -r --filter "./vendor/flamme/*" --no-sort --workspace-concurrency=1 build
 
       # Every step after this one runs a moon task, and moon runs each with the
       # workspace's binaries, so `node_modules/.bin` goes on the path once here.

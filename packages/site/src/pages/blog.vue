@@ -441,7 +441,7 @@ const secondary = { label: "Browse every dispatch", to: { query: { page: 2 } } }
 	text-transform: uppercase;
 }
 
-:global(.mouse-enabled) .Plate:hover img {
+.mouse-enabled .Plate:hover img {
 	filter: none;
 }
 

@@ -221,11 +221,11 @@ const shortDate = computed(() =>
 	color: var(--accent);
 }
 
-:global(.mouse-enabled) .Section:hover {
+.mouse-enabled .Section:hover {
 	color: var(--ink);
 }
 
-:global(.mouse-enabled) .Section:hover .Keys {
+.mouse-enabled .Section:hover .Keys {
 	color: var(--accent);
 }
 

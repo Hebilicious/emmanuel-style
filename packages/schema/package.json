@@ -15,12 +15,12 @@
 		}
 	},
 	"dependencies": {
-		"@pothos/core": "4.15.1",
-		"graphql": "16.14.2"
+		"@pothos/core": "4.18.1",
+		"graphql": "17.1.0"
 	},
 	"devDependencies": {
-		"@types/node": "24.13.5",
-		"tsx": "4.20.0",
-		"typescript": "6.0.3"
+		"@types/node": "26.6.11",
+		"tsx": "4.23.15",
+		"typescript": "7.0.2"
 	}
 }

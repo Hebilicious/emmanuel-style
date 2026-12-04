@@ -240,7 +240,7 @@ const items = computed<Item[]>(() => {
 	text-underline-offset: 0.25em;
 }
 
-:global(.mouse-enabled) .Wire .Link:hover {
+.mouse-enabled .Wire .Link:hover {
 	color: var(--ink);
 	text-decoration-color: var(--accent);
 }
