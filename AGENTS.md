@@ -31,6 +31,8 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
 - Every command is a moon task, declared in the `moon.yml` of its package (`moon query tasks` lists them). The
   `package.json` files hold no scripts. A task names its tool directly (`vite`, `cf`), without `pnpm exec`: moon puts
   the workspace's binaries on the path.
+- Every dependency version lives in the `catalog` of `pnpm-workspace.yaml`. A `package.json` names `catalog:` (or
+  `workspace:*` for a package of this workspace), never a version.
 - Before you hand off a pull request, run the checks by hand, so a failure is found before the push. CI
   ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs them on every pull request too:
   - `moon run site:typecheck api:typecheck`
