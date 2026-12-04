@@ -1,15 +1,14 @@
 # yaml-language-server: $schema=./cache/schemas/toolchains.json
 
+# The versions of Node and pnpm come from `.prototools`.
 javascript:
   packageManager: pnpm
   syncPackageManagerField: true
   dedupeOnLockfileChange: false
 
-node:
-  version: 26.14.0
+node: {}
 
-pnpm:
-  version: 12.26.0
+pnpm: {}
 
 proto:
   version: 0.64.2

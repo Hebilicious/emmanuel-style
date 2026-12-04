@@ -3,7 +3,6 @@
 	"private": true,
 	"type": "module",
 	"devDependencies": {
-		"@moonrepo/cli": "catalog:",
 		"colorjs.io": "catalog:",
 		"lefthook": "catalog:",
 		"oxfmt": "catalog:",
