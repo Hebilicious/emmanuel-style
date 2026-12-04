@@ -6,10 +6,10 @@ javascript:
   dedupeOnLockfileChange: false
 
 node:
-  version: 25.9.0
+  version: 26.14.0
 
 pnpm:
-  version: 11.7.0
+  version: 12.26.0
 
 proto:
-  version: 0.62.0
+  version: 0.64.2

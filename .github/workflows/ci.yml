@@ -34,8 +34,8 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          # `cf` loads `cloudflare.config.ts` with Node 22.18 or later.
-          node-version: 24
+          # The same Node as moon's toolchain (`.moon/toolchains.yml`), which runs the tasks.
+          node-version: 26.14.0
           cache: pnpm
 
       # The vendored Flamme packages are sources: their builds are not committed, and
