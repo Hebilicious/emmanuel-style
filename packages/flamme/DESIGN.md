@@ -42,9 +42,9 @@ measures each block off screen and splits a block between two lines when it does
 foot. Footnotes sit under the column that cites them. Two columns at 60rem and up, one below. `n`/`p`, the arrows,
 Space, the dock's buttons, a swipe on touch, and the wheel once the mouse is on all turn the page.
 
-**The shell.** ``src/shell/`` holds the shared state (``shell.ts``, provided by the layout), the keyboard layer
-(``keyboard.ts``: ``g`` sequences, ``t``, ``j``/``k``, ``G``, ``gg``, Enter, ``/``, ``:``, ``?``, Ctrl+``), the mouse gate (``pointer.ts``),
-the cursor, the footnote jumps, the prompt's commands (``terminal.ts``) and the WebMCP tools (``webmcp.ts`).
+**The shell.** `src/shell/` holds the shared state (`shell.ts`, provided by the layout), the keyboard layer
+(`keyboard.ts`: `g` sequences, `t`, `j`/`k`, `G`, `gg`, Enter, `/`, `:`, `?`, Ctrl+`), the mouse gate (`pointer.ts`),
+the cursor, the footnote jumps, the prompt's commands (`terminal.ts`) and the WebMCP tools (`webmcp.ts`).
 
 **Data.** Stars and favourites go to the worker through the GraphQL documents in `src/documents/`. The transport sends
 them to `VITE_API_BASE` if it is set, to the local worker in dev, and otherwise to the site's own origin. Favourites are
@@ -95,8 +95,6 @@ Each of these cost hours. Read them before you debug something that looks new.
 - **WebKit on Linux ignores Nabla's palettes** while `CSS.supports` says they apply. `index.html` sets `NoPalette` from
   `navigator.platform`, and `global.css` falls back to a filter correction there.
 - **Safari does not draw COLRv1**, so Nabla falls back to Monaspace there by design (the `tech(color-COLRv1)` hint).
-- **`dprint` treats its arguments as globs.** Escape the brackets in `src/pages/blog/[slug].vue` when you pass it by
-  name.
 
 ## Not yet done
 
