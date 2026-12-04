@@ -25,11 +25,11 @@
 		"@flamme/router": "workspace:*",
 		"@flamme/runtime": "workspace:*",
 		"@flamme/vue": "workspace:*",
-		"@hebilicious/cssforge": "catalog:astro",
-		"@vueuse/core": "catalog:astro",
+		"@hebilicious/cssforge": "jsr:0.4.1",
+		"@vueuse/core": "15.0.0",
 		"graphql": "16.14.2",
 		"three": "0.187.0",
-		"vue": "catalog:astro",
+		"vue": "3.5.42",
 		"vue-router": "5.3.1"
 	},
 	"devDependencies": {

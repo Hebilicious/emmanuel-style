@@ -9,7 +9,7 @@
  * routes and `POST /api/graphql`, which serves the server-owned part of the
  * shared schema.
  *
- * The Astro site stays static and keeps working offline; every route here is
+ * The site stays static and keeps working offline; every route here is
  * additive, and the client treats a missing answer as "no data" rather than an
  * error.
  */

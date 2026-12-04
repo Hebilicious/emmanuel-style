@@ -2,8 +2,8 @@
 
 emmanuel.style is a personal site in a pnpm monorepo. `packages/flamme` is the site (Flamme, Vize, Vue),
 `packages/api` the Cloudflare Worker behind it (favourites and star counts), `packages/schema` the GraphQL schema the
-two share, `packages/site` the site's build as a Cloudflare Worker, and `packages/astro` the previous build, kept as a reference. `packages/nuxt` is older still and not part of
-the current work.
+two share, and `packages/site` the site's build as a Cloudflare Worker. The previous builds live on their own
+branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
 
 ## Branches and pull requests
 

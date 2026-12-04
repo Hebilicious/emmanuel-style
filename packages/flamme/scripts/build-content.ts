@@ -1,7 +1,7 @@
 /**
  * The content pipeline.
  *
- * Reads the Astro package's markdown and data modules and writes
+ * Reads the articles' markdown and the site's data modules and writes
  * `.content/content.ts`, the typed bundle `@emmanuel/schema` describes: the
  * rendered blocks of every article, each block carrying the footnotes it cites,
  * plus the shelves, projects, roles and schools the Library and the Experience page read.
@@ -51,11 +51,8 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url))
 const flamme = relativeTo(here, "..")
-const repo = relativeTo(flamme, "..", "..")
-const astro = join(repo, "packages", "astro")
-
-const BLOG_DIR = join(astro, "src", "content", "blog")
-const ASTRO_IMAGES = join(astro, "src", "assets", "images")
+const BLOG_DIR = join(flamme, "content", "blog")
+const IMAGE_SOURCES = join(flamme, "assets", "images")
 const FLAMME_IMAGES = join(flamme, "public", "images")
 const OUTPUT = join(flamme, ".content", "content.ts")
 
@@ -78,8 +75,8 @@ const warn = (message: string) => {
  * The GFM extension is what makes `[^1]` a footnote: the reference becomes a
  * superscript anchor to `#user-content-fn-1` and the definitions become an ordered
  * list in a `<section data-footnotes>`. `remark-rehype` and `rehype-stringify` are
- * the plain unified pair the Astro build wraps, so the two sites render the same
- * markdown the same way without this package depending on Astro.
+ * the plain unified pair the Astro build wrapped, so the markdown renders as it
+ * did there without this package depending on Astro.
  *
  * Parsing, transforming and stringifying are separate processors on purpose. The
  * article is transformed once and then walked, because the splitter reads the
@@ -348,7 +345,7 @@ const main = async () => {
 	} else {
 		console.log("no warnings")
 	}
-	console.log(`images served from ${FLAMME_IMAGES}, copied from ${ASTRO_IMAGES}`)
+	console.log(`images served from ${FLAMME_IMAGES}, encoded from ${IMAGE_SOURCES}`)
 }
 
 await main()

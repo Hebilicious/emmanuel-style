@@ -17,7 +17,7 @@ export const neutrals = {
 } as const
 
 export const accents = {
-	"aqua": {
+	aqua: {
 		"100": "#87ffff",
 		"200": "#6ce8e8",
 		"300": "#59cccc",
@@ -29,7 +29,7 @@ export const accents = {
 		"900": "#011d1d",
 		"950": "#010a0a"
 	},
-	"frost": {
+	frost: {
 		"100": "#bff2ff",
 		"200": "#90dff2",
 		"300": "#7ac5d6",
@@ -41,7 +41,7 @@ export const accents = {
 		"900": "#001c23",
 		"950": "#00090d"
 	},
-	"peri": {
+	peri: {
 		"100": "#e6e5fe",
 		"200": "#cfcafe",
 		"300": "#b5b0e6",
@@ -53,7 +53,7 @@ export const accents = {
 		"900": "#18142c",
 		"950": "#070416"
 	},
-	"pink": {
+	pink: {
 		"100": "#ffdded",
 		"200": "#fabcda",
 		"300": "#e1a1c1",
@@ -65,7 +65,7 @@ export const accents = {
 		"900": "#290c1d",
 		"950": "#14010a"
 	},
-	"rose": {
+	rose: {
 		"100": "#fedfe2",
 		"200": "#febdc5",
 		"300": "#f09ca8",

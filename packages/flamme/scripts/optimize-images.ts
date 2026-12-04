@@ -1,7 +1,7 @@
 /**
  * The article images, re-encoded for the screen.
  *
- * The sources in `packages/astro/src/assets/images` are print scans of up to five
+ * The sources in `assets/images` are print scans of up to five
  * megabytes each, and the service worker precaches every image so an article reads
  * offline: served as they are, the precache was over fifteen megabytes. Each one is
  * written to `public/images` as a WebP no longer than `MAX_EDGE` on its long side,
@@ -20,9 +20,9 @@ import { basename, extname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const here = fileURLToPath(new URL(".", import.meta.url))
-const SOURCES = join(here, "..", "..", "astro", "src", "assets", "images")
-/** The portrait has no copy in the Astro assets; its source is kept beside this package, unserved. */
-const PORTRAIT = join(here, "..", "assets", "images", "Profile.png")
+const SOURCES = join(here, "..", "assets", "images")
+/** The front-page portrait, which gets its own smaller edge below. */
+const PORTRAIT = "Profile.png"
 const TARGET = join(here, "..", "public", "images")
 
 /** The long edge, in pixels. */
@@ -50,10 +50,10 @@ const encode = (source: string, target: string, edge: number) => {
 }
 
 for (const name of readdirSync(SOURCES).sort()) {
-	if (!/\.(jpe?g|png|webp)$/i.test(name)) continue
+	if (!/\.(jpe?g|png|webp)$/i.test(name) || name === PORTRAIT) continue
 	const stem = basename(name, extname(name))
 	encode(join(SOURCES, name), join(TARGET, `${stem}.webp`), MAX_EDGE)
 }
 
 // The front-page portrait is shown at a few hundred pixels at most.
-encode(PORTRAIT, join(TARGET, "Profile.webp"), 480)
+encode(join(SOURCES, PORTRAIT), join(TARGET, "Profile.webp"), 480)
