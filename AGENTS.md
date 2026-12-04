@@ -5,6 +5,9 @@ emmanuel.style is a personal site in a pnpm monorepo. `packages/site` is the sit
 two share, and `packages/site-worker` the site's build as a Cloudflare Worker. The previous builds live on their own
 branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
 
+Read [packages/site/DESIGN.md](packages/site/DESIGN.md) before you change the site: it holds the owner's requirements,
+how the site works, and the traps found while building it.
+
 ## Branches and pull requests
 
 - Never work directly on `main`. Changes go in through a pull request that is merged with a squash merge.
