@@ -16,7 +16,7 @@
 		"**/generated/*.d.ts",
 		"**/worker-configuration.d.ts",
 		"packages/schema/schema.graphql",
-		"packages/flamme/scripts/data/contributions.ts",
+		"packages/site/scripts/data/contributions.ts",
 		".agents/skills/gh-stack/**",
 		"pnpm-lock.yaml",
 		"pnpm-workspace.yaml"

@@ -20,6 +20,6 @@
 		"**/.cloudflare/**",
 		"**/dist/**",
 		"**/worker-configuration.d.ts",
-		"packages/flamme/scripts/data/contributions.ts"
+		"packages/site/scripts/data/contributions.ts"
 	]
 }

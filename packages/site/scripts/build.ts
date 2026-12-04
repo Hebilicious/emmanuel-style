@@ -8,7 +8,7 @@
  * Routes are prerendered as a directory each so any static host serves them, which is
  * also what lets the worker answer a navigation from the cache by path.
  *
- * Run with `pnpm --filter @emmanuel/flamme run build`.
+ * Run with `pnpm --filter @emmanuel/site run build`.
  */
 
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises"

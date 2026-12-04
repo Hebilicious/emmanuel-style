@@ -1,8 +1,8 @@
 # Agent instructions
 
-emmanuel.style is a personal site in a pnpm monorepo. `packages/flamme` is the site (Flamme, Vize, Vue),
+emmanuel.style is a personal site in a pnpm monorepo. `packages/site` is the site (Flamme, Vize, Vue),
 `packages/api` the Cloudflare Worker behind it (favourites and star counts), `packages/schema` the GraphQL schema the
-two share, and `packages/site` the site's build as a Cloudflare Worker. The previous builds live on their own
+two share, and `packages/site-worker` the site's build as a Cloudflare Worker. The previous builds live on their own
 branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
 
 ## Branches and pull requests
@@ -30,10 +30,10 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
   `main` that holds the commits of another open pull request.
 - Before you hand off a pull request, run the checks by hand, so a failure is found before the push. CI
   ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs them on every pull request too:
-  - `pnpm --filter @emmanuel/flamme run typecheck`
-  - `pnpm --filter @emmanuel/flamme exec vitest run`
-  - `pnpm --filter @emmanuel/flamme run content:check`
-  - `pnpm --filter @emmanuel/flamme run build`
+  - `pnpm --filter @emmanuel/site run typecheck`
+  - `pnpm --filter @emmanuel/site exec vitest run`
+  - `pnpm --filter @emmanuel/site run content:check`
+  - `pnpm --filter @emmanuel/site run build`
   - `pnpm --filter api-worker test` (the worker's package is `api-worker`; a filter that matches no package exits
     0 without running anything, so check that the output lists the tests)
   - `pnpm exec oxfmt --check`
@@ -41,20 +41,20 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
 - Every handoff includes the clickable URL of the pull request, or of every pull request in its stack, each time,
   including handoffs after a review correction. Copy it from `gh pr view --json url` or `gh stack view`.
 - Every handoff also includes the URL of one dev server, the site's, started from the task's worktree with
-  `pnpm exec vite dev --port <port>` in `packages/flamme` and serving the commit being handed off, each time. That URL
+  `pnpm exec vite dev --port <port>` in `packages/site` and serving the commit being handed off, each time. That URL
   is the only server a handoff names: the worker (`pnpm dev --port 8787` in `packages/api`, from the same worktree)
   runs behind it when the change reads favourites or stars, and no built preview is needed. A server started from the
   main checkout or from another worktree does not count. Use port 4399 unless another worktree holds it, then the next
   free one. Restart the servers after a rebase or any other history rewrite in the worktree: they reload the
   intermediate states the rewrite passes through and can keep an old one. Open the dev server and check the change there
   before handing off; a handoff without it is incomplete.
-- Restart the dev server after a file under `packages/flamme/src/pages` changes, by an edit or by the pre-commit hook's
+- Restart the dev server after a file under `packages/site/src/pages` changes, by an edit or by the pre-commit hook's
   formatting: until Hebilicious/flamme#28 is fixed, such a change empties `.flamme/records/` and drops every route's
   loader. `ls .flamme/records` lists one module per page when the tree is whole.
 - A human reviews each pull request. Hand off the pull request URL. Merge only after the human accepts the work, or
   when the human explicitly says to merge without review.
 - One exception: a pull request that only carries an export from the career repository (the `.generated.ts` files under
-  `packages/flamme/scripts/data/` and the rebuilt `packages/flamme/.content/content.ts`) is merged by the agent that
+  `packages/site/scripts/data/` and the rebuilt `packages/site/.content/content.ts`) is merged by the agent that
   opened it, once its CI passes, at Emmanuel's instruction.
 - Each session owns its own branch. Do not push to, rebase or merge a branch that another session owns.
 - The session that merges a branch makes CI pass on it. Rebase on `main`, fix what fails, and merge only when every
@@ -63,8 +63,8 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
   `gh pr update-branch`: it adds a merge commit. Push only when `git status` shows no rebase in progress.
 - Merge a stack with `gh stack merge <top pull request> --yes --squash`.
 - Merging to `main` publishes: the same workflow deploys the API worker and then the site to emmanuel.style with `cf`
-  (`packages/api/cloudflare.config.ts`, `packages/site/cloudflare.config.ts`). Do not deploy by hand from a branch;
-  `pnpm --filter @emmanuel/site run deploy-pr` uploads a preview instead. The workflow needs the repository secret
+  (`packages/api/cloudflare.config.ts`, `packages/site-worker/cloudflare.config.ts`). Do not deploy by hand from a branch;
+  `pnpm --filter @emmanuel/site-worker run deploy-pr` uploads a preview instead. The workflow needs the repository secret
   `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`.
 - "Merge" means the work is on `main` both locally and on `origin`: merge the pull request and pull `main`. It is one
   step: never stop halfway, and never ask whether to do the second half. `main` and `origin/main` are always the same
