@@ -1,7 +1,5 @@
 import { defineConfig } from "@hebilicious/cssforge"
-// The palette is generated for the Astro package, which is still the reference
-// build while the two are compared; importing it keeps one source of truth.
-import { accents, neutrals } from "../astro/palette.generated"
+import { accents, neutrals } from "./palette.generated"
 
 /**
  * Design tokens for emmanuel.style.

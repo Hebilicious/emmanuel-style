@@ -1,14 +1,6 @@
 {
     "folders": [
         {
-            "name": "🏘️ Nuxt",
-            "path": "../packages/nuxt",
-        },
-        {
-            "name": "🏘️ Astro",
-            "path": "../packages/astro",
-        },
-        {
             "path": "..",
             "name": "#root"
         },

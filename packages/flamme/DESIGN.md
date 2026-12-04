@@ -32,7 +32,7 @@ These are the owner's standing requirements. A change must keep every one of the
   of the site, with `/api/health` and `/api/graphql`. Its `/` returns 404, which is correct.
 - `packages/schema`: the GraphQL schema the two share, written with Pothos.
 - `packages/site`: the site's build, packed as a Cloudflare Worker of static files.
-- `packages/astro`: the previous build, kept as the reference implementation.
+- The previous builds live on the `legacy/astro` and `legacy/nuxt` branches.
 - `vendor/flamme`: Flamme itself, vendored because it is not published. `AGENTS.md` says how to get its builds.
 
 ## How it works
@@ -84,8 +84,6 @@ Each of these cost hours. Read them before you debug something that looks new.
   injection keys then differ. `resolve.dedupe: ["vue", "vue-router"]` in `vite.config.ts` fixes it. Keep it.
 - **Pothos fields are nullable unless you say otherwise.** Every content field is `{ nullable: false }` in
   `packages/schema/src/index.ts`; a nullable field makes every result type `T | null`.
-- **`packages/astro/src/data/*` must not be imported by the Flamme build.** It pulls the Astro sources into this
-  program, where they fail under the stricter config. `scripts/data/` holds copies.
 - **The measuring layer stays `opacity: 0`.** A descendant with `visibility: visible` paints through
   `visibility: hidden`.
 - **The pager reads the lead gap from `.Measure`'s computed `column-gap`.** Reading `--lead-gap` returns the unresolved
@@ -111,4 +109,3 @@ Each of these cost hours. Read them before you debug something that looks new.
 
 - The favourite's shape. The worker implements a per-reader toggle, which a local-first queue replays safely. A counter
   is a different schema.
-- Whether `packages/astro` is deleted once the Flamme build reaches parity.
