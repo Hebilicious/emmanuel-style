@@ -27,7 +27,6 @@ tasks:
     deps: [build]
     options:
       cache: false
-      runInCI: false
   deploy-check:
     command: cf deploy --prebuilt --dry-run
     deps: [build]
