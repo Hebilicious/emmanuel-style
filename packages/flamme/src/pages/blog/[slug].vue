@@ -30,9 +30,7 @@ const post = computed(() => data.value?.post ?? null)
  * pipeline only emits the kinds `BlockShape` names, and this is the one place the
  * narrowing is applied.
  */
-const blocks = computed(
-	() => (post.value?.blocks ?? []) as unknown as BlockShape[]
-)
+const blocks = computed(() => (post.value?.blocks ?? []) as unknown as BlockShape[])
 const notes = computed(() => post.value?.notes ?? [])
 
 interface ArticleItem extends PagerItem {
@@ -42,14 +40,11 @@ interface ArticleItem extends PagerItem {
 }
 
 /** A short paragraph standing under a heading, as a chapter's dates do. */
-const isDateline = (block: BlockShape) =>
-	block.kind === "paragraph" && block.text.length <= 48
+const isDateline = (block: BlockShape) => block.kind === "paragraph" && block.text.length <= 48
 
 const items = computed<ArticleItem[]>(() => {
 	let figures = 0
-	const firstParagraph = blocks.value.findIndex(
-		(block) => block.kind === "paragraph"
-	)
+	const firstParagraph = blocks.value.findIndex((block) => block.kind === "paragraph")
 	return blocks.value.map((block, index) => ({
 		id: block.id,
 		block,
@@ -65,9 +60,7 @@ const items = computed<ArticleItem[]>(() => {
 	}))
 })
 
-const minutes = computed(() =>
-	readingTime(blocks.value.map((block) => block.text))
-)
+const minutes = computed(() => readingTime(blocks.value.map((block) => block.text)))
 
 watch(
 	post,
@@ -90,9 +83,7 @@ const figureStyle = (item: ArticleItem) =>
  * looked at. The open plate is in the address, `?figure=2`: a link opens the article
  * with it open, and the back button closes it, the way it closes any page.
  */
-const figures = computed(() =>
-	blocks.value.filter((block) => block.kind === "figure")
-)
+const figures = computed(() => blocks.value.filter((block) => block.kind === "figure"))
 /** Whether this visit pushed the open figure, so closing it can step back rather than add an entry. */
 let pushed = false
 
@@ -105,9 +96,7 @@ watch(
 	() => [route.query["figure"], figures.value] as const,
 	([value]) => {
 		const number = Number(value)
-		const block = Number.isInteger(number)
-			? figures.value[number - 1]
-			: undefined
+		const block = Number.isInteger(number) ? figures.value[number - 1] : undefined
 		if (block?.image) {
 			shell.dialog = {
 				kind: "zoom",
@@ -124,12 +113,7 @@ watch(
 watch(
 	() => shell.dialog,
 	(dialog, previous) => {
-		if (
-			dialog !== null ||
-			previous?.kind !== "zoom" ||
-			route.query["figure"] === undefined
-		)
-			return
+		if (dialog !== null || previous?.kind !== "zoom" || route.query["figure"] === undefined) return
 		if (pushed) {
 			pushed = false
 			router.back()
@@ -141,56 +125,47 @@ watch(
 </script>
 
 <template>
-  <article v-if="post" class="Article">
-    <Pager :items :notes label="Article">
-      <template #lead>
-        <header class="Head">
-          <p class="Kicker">
-            <RouterLink
-              class="Back"
-              to="/blog"
-              data-row
-              data-label="back to the blog">← blog</RouterLink>
-            <span class="Dot" aria-hidden="true">·</span>
-            <time :datetime="post.date">{{ formatDate(post.date) }}</time>
-            <span class="Dot" aria-hidden="true">·</span>
-            <span>{{ minutes }} min read</span>
-            <span class="Tags">
-              <span v-for="tag of post.tags" :key="tag" class="Tag">#{{
-                  tag
-                }}</span>
-            </span>
-            <FavouriteButton :slug="post.slug" />
-          </p>
-          <h2 class="Title display">{{ post.title }}</h2>
-          <p class="Standfirst">{{ post.description }}</p>
-        </header>
-      </template>
+	<article v-if="post" class="Article">
+		<Pager :items :notes label="Article">
+			<template #lead>
+				<header class="Head">
+					<p class="Kicker">
+						<RouterLink class="Back" to="/blog" data-row data-label="back to the blog"
+							>← blog</RouterLink
+						>
+						<span class="Dot" aria-hidden="true">·</span>
+						<time :datetime="post.date">{{ formatDate(post.date) }}</time>
+						<span class="Dot" aria-hidden="true">·</span>
+						<span>{{ minutes }} min read</span>
+						<span class="Tags">
+							<span v-for="tag of post.tags" :key="tag" class="Tag">#{{ tag }}</span>
+						</span>
+						<FavouriteButton :slug="post.slug" />
+					</p>
+					<h2 class="Title display">{{ post.title }}</h2>
+					<p class="Standfirst">{{ post.description }}</p>
+				</header>
+			</template>
 
-      <template #item="{ item }">
-        <div
-          class="Prose"
-          :class='[
-          	`is-${item.block.kind}`,
-          	`depth-${item.block.depth}`,
-          	{ "is-lede": item.lede }
-          ]'
-          :style="figureStyle(item)"
-          :data-figure="item.figure ?? undefined"
-          @click="item.figure !== null ? zoom(item.figure) : undefined"
-          v-html="item.block.html">
-        </div>
-      </template>
-    </Pager>
-  </article>
+			<template #item="{ item }">
+				<div
+					class="Prose"
+					:class="[`is-${item.block.kind}`, `depth-${item.block.depth}`, { 'is-lede': item.lede }]"
+					:style="figureStyle(item)"
+					:data-figure="item.figure ?? undefined"
+					@click="item.figure !== null ? zoom(item.figure) : undefined"
+					v-html="item.block.html"></div>
+			</template>
+		</Pager>
+	</article>
 </template>
 
 <style scoped>
 .Article {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
 }
 
 /*
@@ -199,92 +174,90 @@ watch(
  * newspaper starts the text.
  */
 .Head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  grid-template-areas:
-    "kicker kicker"
-    "title standfirst";
-  align-items: end;
-  gap: var(--spacing_fluid-tight-space-tight-m)
-    var(--spacing_fluid-column-space-column-s);
-  padding-bottom: var(--spacing_fluid-tight-space-tight-l);
-  border-bottom: var(--spacing-size-rule) double var(--rule-strong);
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+	grid-template-areas:
+		"kicker kicker"
+		"title standfirst";
+	align-items: end;
+	gap: var(--spacing_fluid-tight-space-tight-m) var(--spacing_fluid-column-space-column-s);
+	padding-bottom: var(--spacing_fluid-tight-space-tight-l);
+	border-bottom: var(--spacing-size-rule) double var(--rule-strong);
 }
 
 .Kicker {
-  grid-area: kicker;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing_fluid-tight-space-tight-xs)
-    var(--spacing_fluid-tight-space-tight-s);
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+	grid-area: kicker;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spacing_fluid-tight-space-tight-xs) var(--spacing_fluid-tight-space-tight-s);
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 }
 
 .Back {
-  color: var(--accent);
+	color: var(--accent);
 }
 
 .Dot {
-  color: var(--faint);
+	color: var(--faint);
 }
 
 .Tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing_fluid-tight-space-tight-s);
-  margin-left: auto;
-  color: var(--faint);
-  letter-spacing: 0.04em;
-  text-transform: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing_fluid-tight-space-tight-s);
+	margin-left: auto;
+	color: var(--faint);
+	letter-spacing: 0.04em;
+	text-transform: none;
 }
 
 .Title {
-  grid-area: title;
-  font-size: var(--typography_fluid-display-font-size-display-m);
-  line-height: 1.08;
-  text-wrap: balance;
+	grid-area: title;
+	font-size: var(--typography_fluid-display-font-size-display-m);
+	line-height: 1.08;
+	text-wrap: balance;
 }
 
 .Standfirst {
-  grid-area: standfirst;
-  padding-left: var(--spacing_fluid-tight-space-tight-l);
-  border-left: var(--spacing-size-hairline) solid var(--rule);
-  color: var(--muted);
-  font-size: var(--typography_fluid-content-font-size-m);
-  line-height: 1.5;
-  text-wrap: pretty;
+	grid-area: standfirst;
+	padding-left: var(--spacing_fluid-tight-space-tight-l);
+	border-left: var(--spacing-size-hairline) solid var(--rule);
+	color: var(--muted);
+	font-size: var(--typography_fluid-content-font-size-m);
+	line-height: 1.5;
+	text-wrap: pretty;
 }
 
 @media (max-width: 60rem) {
-  .Head {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
+	.Head {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+	}
 
-  .Standfirst {
-    padding-left: 0;
-    border-left: 0;
-  }
+	.Standfirst {
+		padding-left: 0;
+		border-left: 0;
+	}
 
-  .Tags {
-    display: none;
-  }
+	.Tags {
+		display: none;
+	}
 
-  .Kicker :deep(.Favourite) {
-    margin-left: auto;
-  }
+	.Kicker :deep(.Favourite) {
+		margin-left: auto;
+	}
 
-  .Title {
-    font-size: var(--typography_fluid-display-font-size-display-s);
-  }
+	.Title {
+		font-size: var(--typography_fluid-display-font-size-display-s);
+	}
 
-  .Standfirst {
-    font-size: var(--typography_fluid-content-font-size-s);
-  }
+	.Standfirst {
+		font-size: var(--typography_fluid-content-font-size-s);
+	}
 }
 </style>

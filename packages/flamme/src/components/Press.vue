@@ -69,26 +69,17 @@ const readColours = () => {
 /* --------------------------------------------------------------- the page */
 
 const boxOf = (rect: DOMRect | null): Box | null =>
-	rect === null
-		? null
-		: { x: rect.left, y: rect.top, w: rect.width, h: rect.height }
+	rect === null ? null : { x: rect.left, y: rect.top, w: rect.width, h: rect.height }
 
 /** The portrait's plate: the copy of it that shows, on the leaf it is on. */
 const reliefOf = (): PressFrame["relief"] => {
 	// A dialog or the prompt over the page covers the plate.
 	if (shell.dialog !== null) return null
-	for (const element of document.querySelectorAll<HTMLElement>(
-		".Page [data-relief]"
-	)) {
+	for (const element of document.querySelectorAll<HTMLElement>(".Page [data-relief]")) {
 		const rect = shown(element)
 		const whole = element.getBoundingClientRect()
 		// A plate cut by the spine or the edge of a page is left flat.
-		if (
-			rect === null ||
-			rect.width < whole.width - 1 ||
-			rect.height < whole.height - 1
-		)
-			continue
+		if (rect === null || rect.width < whole.width - 1 || rect.height < whole.height - 1) continue
 		return {
 			x: rect.left,
 			y: rect.top,
@@ -103,9 +94,7 @@ const reliefOf = (): PressFrame["relief"] => {
 
 /** The print head's first pass across the edition, when the press starts. */
 const introOf = (now: number): PressFrame["sweep"] =>
-	now - startedAt < INTRO
-		? { forward: false, progress: (now - startedAt) / INTRO }
-		: null
+	now - startedAt < INTRO ? { forward: false, progress: (now - startedAt) / INTRO } : null
 
 /*
  * Where the pager is. Asking an element for its box makes the browser bring the
@@ -162,8 +151,7 @@ const measure = (now: number): PressFrame => {
 		dark: shell.theme === "dark",
 		ink,
 		accent,
-		pointer:
-			pointer.over && shell.mouse ? { x: pointer.x, y: pointer.y } : null,
+		pointer: pointer.over && shell.mouse ? { x: pointer.x, y: pointer.y } : null,
 		// A touch screen has no reading cursor to light.
 		lamp: page.lamp,
 		pane,
@@ -229,9 +217,7 @@ const start = async () => {
 	probe = document.createElement("span")
 	probe.style.display = "none"
 	document.body.append(probe)
-	pixel = document
-		.createElement("canvas")
-		.getContext("2d", { willReadFrequently: true })
+	pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true })
 	document.documentElement.dataset["press"] = ""
 	window.addEventListener("pointermove", onPointerMove, { passive: true })
 	window.addEventListener("resize", onResize, { passive: true })
@@ -256,9 +242,7 @@ const start = async () => {
 
 onMounted(() => {
 	// After the first paint and the first layout of the pager: the page comes first.
-	const idle =
-		window.requestIdleCallback ??
-		((run: () => void) => window.setTimeout(run, 200))
+	const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200))
 	idle(() => void start())
 })
 
@@ -280,8 +264,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <canvas ref="inkCanvas" class="Press Ink" aria-hidden="true"></canvas>
-  <canvas ref="canvas" class="Press" aria-hidden="true"></canvas>
+	<canvas ref="inkCanvas" class="Press Ink" aria-hidden="true"></canvas>
+	<canvas ref="canvas" class="Press" aria-hidden="true"></canvas>
 </template>
 
 <style scoped>
@@ -291,18 +275,18 @@ onBeforeUnmount(() => {
  * keeps drawing while the leaf turns.
  */
 .Press {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  width: 100vw;
-  height: 100dvh;
-  pointer-events: none;
-  view-transition-name: press;
+	position: fixed;
+	inset: 0;
+	z-index: 90;
+	width: 100vw;
+	height: 100dvh;
+	pointer-events: none;
+	view-transition-name: press;
 }
 
 /* The ink's own canvas, under the press's: a canvas has one context, and this one is WebGPU. */
 .Ink {
-  z-index: 89;
-  view-transition-name: press-ink;
+	z-index: 89;
+	view-transition-name: press-ink;
 }
 </style>

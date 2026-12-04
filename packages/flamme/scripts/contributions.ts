@@ -78,7 +78,6 @@ export interface Pull {
 	readonly date: string
 }
 
-// dprint-ignore
 export const pulls: readonly Pull[] = [
 ${lines.join(",\n")}
 ]

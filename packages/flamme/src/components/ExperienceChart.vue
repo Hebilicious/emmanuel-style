@@ -45,8 +45,7 @@ const axis = computed(() => {
 	return { from, to, span: Math.max(12, to - from) }
 })
 
-const at = (month: number) =>
-	((month - axis.value.from) / axis.value.span) * 100
+const at = (month: number) => ((month - axis.value.from) / axis.value.span) * 100
 
 /**
  * One tick per January. The last one closes the axis and carries no label: the
@@ -85,226 +84,223 @@ const rows = computed(() =>
 </script>
 
 <template>
-  <figure class="Chart" :class="{ Dense: roles.length > DENSE_FROM }">
-    <figcaption class="Caption">
-      <span class="Title label">
-        <span class="Mark" aria-hidden="true">▚</span>
-        experience over time
-      </span>
-      <span class="Legend label">
-        <span class="Swatch" aria-hidden="true"></span>
-        current role
-      </span>
-    </figcaption>
+	<figure class="Chart" :class="{ Dense: roles.length > DENSE_FROM }">
+		<figcaption class="Caption">
+			<span class="Title label">
+				<span class="Mark" aria-hidden="true">▚</span>
+				experience over time
+			</span>
+			<span class="Legend label">
+				<span class="Swatch" aria-hidden="true"></span>
+				current role
+			</span>
+		</figcaption>
 
-    <div
-      class="Plot"
-      role="img"
-      :aria-label="`Timeline of ${roles.length} roles, newest first`">
-      <div class="Axis" aria-hidden="true">
-        <span
-          v-for="(year, index) of years"
-          :key="year.left"
-          class="Year"
-          :class="{ Odd: index % 2 === 1 }"
-          :style="{ left: `${year.left}%` }">
-          <span class="Full">{{ year.label }}</span>
-          <span class="Abbr">{{
-            year.label ? `’${year.label.slice(2)}` : ""
-          }}</span>
-        </span>
-      </div>
+		<div class="Plot" role="img" :aria-label="`Timeline of ${roles.length} roles, newest first`">
+			<div class="Axis" aria-hidden="true">
+				<span
+					v-for="(year, index) of years"
+					:key="year.left"
+					class="Year"
+					:class="{ Odd: index % 2 === 1 }"
+					:style="{ left: `${year.left}%` }">
+					<span class="Full">{{ year.label }}</span>
+					<span class="Abbr">{{ year.label ? `’${year.label.slice(2)}` : "" }}</span>
+				</span>
+			</div>
 
-      <div class="Rows">
-        <div v-for="row of rows" :key="row.role.id" class="Row">
-          <p class="Who">
-            <span class="Company">{{ row.role.company }}</span>
-            <span class="Role">{{ row.role.title }}</span>
-            <span class="When">{{ formatMonth(row.role.start) }} → {{
-                row.role.end ? formatMonth(row.role.end) : "now"
-              }}</span>
-          </p>
-          <div class="Track">
-            <span
-              v-for="year of years"
-              :key="year.left"
-              class="Grid"
-              :style="{ left: `${year.left}%` }"></span>
-            <span
-              class="Bar"
-              :class="{ Current: row.current }"
-              :style="{ left: `${row.left}%`, width: `${row.width}%` }"></span>
-            <span
-              class="Span"
-              :class="{ Before: !row.after }"
-              :style="row.after
-              ? { left: `calc(${row.left + row.width}% + 0.6rem)` }
-              : { right: `calc(${100 - row.left}% + 0.6rem)` }">
-              {{ row.duration }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </figure>
+			<div class="Rows">
+				<div v-for="row of rows" :key="row.role.id" class="Row">
+					<p class="Who">
+						<span class="Company">{{ row.role.company }}</span>
+						<span class="Role">{{ row.role.title }}</span>
+						<span class="When"
+							>{{ formatMonth(row.role.start) }} →
+							{{ row.role.end ? formatMonth(row.role.end) : "now" }}</span
+						>
+					</p>
+					<div class="Track">
+						<span
+							v-for="year of years"
+							:key="year.left"
+							class="Grid"
+							:style="{ left: `${year.left}%` }"></span>
+						<span
+							class="Bar"
+							:class="{ Current: row.current }"
+							:style="{ left: `${row.left}%`, width: `${row.width}%` }"></span>
+						<span
+							class="Span"
+							:class="{ Before: !row.after }"
+							:style="
+								row.after
+									? { left: `calc(${row.left + row.width}% + 0.6rem)` }
+									: { right: `calc(${100 - row.left}% + 0.6rem)` }
+							">
+							{{ row.duration }}
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</figure>
 </template>
 
 <style scoped>
 .Chart {
-  container: chart / inline-size;
-  /* Resolved where it is used, inside the chart, so `cqi` is the chart's width. */
-  --label-width: clamp(8rem, 28cqi, 15rem);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing_fluid-tight-space-tight-l);
-  margin: 0;
-  padding: var(--spacing_fluid-tight-space-tight-l)
-    var(--spacing_fluid-tight-space-tight-xl);
-  border: var(--spacing-size-hairline) solid var(--rule);
-  border-left: var(--spacing-size-rule) solid var(--accent);
-  background: var(--surface);
+	container: chart / inline-size;
+	/* Resolved where it is used, inside the chart, so `cqi` is the chart's width. */
+	--label-width: clamp(8rem, 28cqi, 15rem);
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing_fluid-tight-space-tight-l);
+	margin: 0;
+	padding: var(--spacing_fluid-tight-space-tight-l) var(--spacing_fluid-tight-space-tight-xl);
+	border: var(--spacing-size-hairline) solid var(--rule);
+	border-left: var(--spacing-size-rule) solid var(--accent);
+	background: var(--surface);
 }
 
 .Caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--spacing_fluid-tight-space-tight-m);
-  color: var(--muted);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--spacing_fluid-tight-space-tight-m);
+	color: var(--muted);
 }
 
 .Title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--spacing_fluid-tight-space-tight-s);
+	display: flex;
+	align-items: baseline;
+	gap: var(--spacing_fluid-tight-space-tight-s);
 }
 
 .Mark {
-  color: var(--accent);
+	color: var(--accent);
 }
 
 .Legend {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing_fluid-tight-space-tight-s);
-  color: var(--faint);
+	display: flex;
+	align-items: center;
+	gap: var(--spacing_fluid-tight-space-tight-s);
+	color: var(--faint);
 }
 
 .Swatch {
-  width: 1.1em;
-  height: 0.55em;
-  background: var(--accent);
+	width: 1.1em;
+	height: 0.55em;
+	background: var(--accent);
 }
 
 .Plot {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 0.4rem;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.4rem;
 }
 
 .Axis {
-  position: relative;
-  height: 1.4rem;
-  margin-left: var(--label-width);
-  color: var(--faint);
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+	position: relative;
+	height: 1.4rem;
+	margin-left: var(--label-width);
+	color: var(--faint);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.08em;
 }
 
 .Year {
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
 }
 
 .Year .Abbr {
-  display: none;
+	display: none;
 }
 
 .Rows {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: space-around;
-  gap: var(--spacing_fluid-tight-space-tight-m);
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: space-around;
+	gap: var(--spacing_fluid-tight-space-tight-m);
 }
 
 .Row {
-  display: grid;
-  grid-template-columns: var(--label-width) minmax(0, 1fr);
-  align-items: center;
+	display: grid;
+	grid-template-columns: var(--label-width) minmax(0, 1fr);
+	align-items: center;
 }
 
 .Who {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding-right: var(--spacing_fluid-tight-space-tight-m);
-  line-height: 1.3;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding-right: var(--spacing_fluid-tight-space-tight-m);
+	line-height: 1.3;
 }
 
 .Company {
-  color: var(--ink);
-  font-weight: var(--typography-weight-body-bold);
+	color: var(--ink);
+	font-weight: var(--typography-weight-body-bold);
 }
 
 .Role,
 .When {
-  overflow: hidden;
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+	overflow: hidden;
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .When {
-  color: var(--faint);
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+	color: var(--faint);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 }
 
 .Track {
-  position: relative;
-  height: 3.2rem;
+	position: relative;
+	height: 3.2rem;
 }
 
 .Grid {
-  position: absolute;
-  inset-block: -0.6rem;
-  border-left: var(--spacing-size-hairline) dashed var(--rule);
+	position: absolute;
+	inset-block: -0.6rem;
+	border-left: var(--spacing-size-hairline) dashed var(--rule);
 }
 
 .Bar {
-  position: absolute;
-  top: 50%;
-  height: 1.6rem;
-  transform: translateY(-50%);
-  border: var(--spacing-size-hairline) solid var(--rule-strong);
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--sunk) 0 0.3rem,
-    color-mix(in oklab, var(--sunk) 55%, var(--surface)) 0.3rem 0.6rem
-  );
+	position: absolute;
+	top: 50%;
+	height: 1.6rem;
+	transform: translateY(-50%);
+	border: var(--spacing-size-hairline) solid var(--rule-strong);
+	background: repeating-linear-gradient(
+		-45deg,
+		var(--sunk) 0 0.3rem,
+		color-mix(in oklab, var(--sunk) 55%, var(--surface)) 0.3rem 0.6rem
+	);
 }
 
 .Bar.Current {
-  border-color: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 1.25rem color-mix(in oklab, var(--accent) 35%, transparent);
+	border-color: var(--accent);
+	background: var(--accent);
+	box-shadow: 0 0 1.25rem color-mix(in oklab, var(--accent) 35%, transparent);
 }
 
 .Span {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
 /*
@@ -313,120 +309,120 @@ const rows = computed(() =>
  * own page.
  */
 .Dense .Rows {
-  gap: 0.2rem;
+	gap: 0.2rem;
 }
 
 .Dense .Who {
-  flex-direction: row;
-  align-items: baseline;
-  font-size: var(--typography_fluid-micro-font-size-micro-l);
+	flex-direction: row;
+	align-items: baseline;
+	font-size: var(--typography_fluid-micro-font-size-micro-l);
 }
 
 .Dense .Company {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .Dense .Role,
 .Dense .When {
-  display: none;
+	display: none;
 }
 
 .Dense .Track {
-  height: 1.35rem;
+	height: 1.35rem;
 }
 
 .Dense .Bar {
-  height: 0.75rem;
+	height: 0.75rem;
 }
 
 .Dense .Span {
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
 }
 
 /* A container query cannot style the container, so the chart's own padding follows the screen. */
 @media (max-width: 40rem) {
-  .Chart {
-    padding: var(--spacing_fluid-tight-space-tight-m);
-  }
+	.Chart {
+		padding: var(--spacing_fluid-tight-space-tight-m);
+	}
 }
 
 /* A chart of one page's width has room for the years in two digits. */
 @container chart (max-width: 56rem) {
-  .Year .Full {
-    display: none;
-  }
+	.Year .Full {
+		display: none;
+	}
 
-  .Year .Abbr {
-    display: inline;
-  }
+	.Year .Abbr {
+		display: inline;
+	}
 }
 
 @container chart (max-width: 34rem) {
-  .Chart {
-    --label-width: 0px;
-  }
+	.Chart {
+		--label-width: 0px;
+	}
 
-  /* A phone has room for a label every other year. */
-  .Year.Odd {
-    display: none;
-  }
+	/* A phone has room for a label every other year. */
+	.Year.Odd {
+		display: none;
+	}
 
-  .Row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-  }
+	.Row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.25rem;
+	}
 
-  .Who {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.6em;
-  }
+	.Who {
+		flex-direction: row;
+		align-items: baseline;
+		gap: 0.6em;
+	}
 
-  .Who .When {
-    margin-left: auto;
-  }
+	.Who .When {
+		margin-left: auto;
+	}
 
-  .Who .Role {
-    display: none;
-  }
+	.Who .Role {
+		display: none;
+	}
 
-  .Dense .Who .When {
-    display: inline;
-  }
+	.Dense .Who .When {
+		display: inline;
+	}
 
-  .Track {
-    height: 1.8rem;
-  }
+	.Track {
+		height: 1.8rem;
+	}
 
-  /* Fifteen roles on a phone's page: each row is its name and dates, with its bar close under. */
-  .Dense .Rows {
-    gap: 0.15rem;
-  }
+	/* Fifteen roles on a phone's page: each row is its name and dates, with its bar close under. */
+	.Dense .Rows {
+		gap: 0.15rem;
+	}
 
-  .Dense .Row {
-    gap: 0;
-  }
+	.Dense .Row {
+		gap: 0;
+	}
 
-  .Dense .Who {
-    line-height: 1.15;
-  }
+	.Dense .Who {
+		line-height: 1.15;
+	}
 
-  .Dense .Track {
-    height: 0.85rem;
-  }
+	.Dense .Track {
+		height: 0.85rem;
+	}
 
-  .Dense .Bar {
-    height: 0.5rem;
-  }
+	.Dense .Bar {
+		height: 0.5rem;
+	}
 
-  .Dense .Span {
-    font-size: 0.62rem;
-  }
+	.Dense .Span {
+		font-size: 0.62rem;
+	}
 
-  .Bar {
-    height: 1rem;
-  }
+	.Bar {
+		height: 1rem;
+	}
 }
 </style>

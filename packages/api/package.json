@@ -12,14 +12,14 @@
 		"typecheck": "tsc --noEmit",
 		"types": "cf workers types"
 	},
+	"dependencies": {
+		"graphql": "16.14.2",
+		"hono": "catalog:api"
+	},
 	"devDependencies": {
 		"@types/node": "catalog:api",
 		"cf": "1.0.0-beta.29",
 		"typescript": "catalog:api",
 		"wrangler": "catalog:api"
-	},
-	"dependencies": {
-		"graphql": "16.14.2",
-		"hono": "catalog:api"
 	}
 }

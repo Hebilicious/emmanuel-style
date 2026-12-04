@@ -12,38 +12,38 @@
  */
 
 .Terminal {
-  --shell-gutter: var(--spacing_fluid-gutter-space-gutter-s);
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 120rem;
-  height: 100dvh;
-  margin-inline: auto;
-  overflow: hidden;
-  padding-inline: var(--shell-gutter);
-  padding-top: env(safe-area-inset-top);
+	--shell-gutter: var(--spacing_fluid-gutter-space-gutter-s);
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 120rem;
+	height: 100dvh;
+	margin-inline: auto;
+	overflow: hidden;
+	padding-inline: var(--shell-gutter);
+	padding-top: env(safe-area-inset-top);
 }
 
 @media (min-width: 121rem) {
-  .Terminal {
-    border-inline: var(--spacing-size-hairline) solid var(--rule);
-  }
+	.Terminal {
+		border-inline: var(--spacing-size-hairline) solid var(--rule);
+	}
 }
 
 /* The double rule under the bar, the way a newspaper sets one under its nameplate. */
 .Edge {
-  flex: none;
-  height: calc(var(--spacing-size-rule) + var(--spacing-size-hairline) * 2);
-  border-block: var(--spacing-size-hairline) solid var(--rule-strong);
+	flex: none;
+	height: calc(var(--spacing-size-rule) + var(--spacing-size-hairline) * 2);
+	border-block: var(--spacing-size-hairline) solid var(--rule-strong);
 }
 
 /* The pane and the sheet's margins around it, where the furniture is set. */
 .Desk {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
 }
 
 /*
@@ -52,32 +52,32 @@
  * same name, which aborts the transition.
  */
 .Page {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  padding-block: var(--spacing_fluid-flow-space-xs) var(--spacing_fluid-tight-space-tight-l);
-  outline: none;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+	padding-block: var(--spacing_fluid-flow-space-xs) var(--spacing_fluid-tight-space-tight-l);
+	outline: none;
 }
 
 .Skip {
-  position: absolute;
-  top: 0;
-  left: -9999px;
-  z-index: 50;
-  padding: var(--spacing_fluid-tight-space-tight-s) var(--spacing_fluid-tight-space-tight-m);
-  background: var(--accent);
-  color: var(--accent-ink);
+	position: absolute;
+	top: 0;
+	left: -9999px;
+	z-index: 50;
+	padding: var(--spacing_fluid-tight-space-tight-s) var(--spacing_fluid-tight-space-tight-m);
+	background: var(--accent);
+	color: var(--accent-ink);
 }
 
 .Skip:focus-visible {
-  left: var(--spacing_fluid-tight-space-tight-s);
+	left: var(--spacing_fluid-tight-space-tight-s);
 }
 
 @media (max-width: 60rem) {
-  .Page {
-    padding-block: var(--spacing_fluid-tight-space-tight-l) var(--spacing_fluid-tight-space-tight-m);
-  }
+	.Page {
+		padding-block: var(--spacing_fluid-tight-space-tight-l) var(--spacing_fluid-tight-space-tight-m);
+	}
 }

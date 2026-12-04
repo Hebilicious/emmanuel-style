@@ -2,8 +2,8 @@
 	"name": "@emmanuel/flamme",
 	"version": "0.0.0",
 	"private": true,
-	"type": "module",
 	"description": "emmanuel.style, built with Flamme, Vize and a Pothos GraphQL backend.",
+	"type": "module",
 	"scripts": {
 		"dev": "pnpm run cssforge && vite",
 		"build": "pnpm run cssforge && tsx ./scripts/build.ts",

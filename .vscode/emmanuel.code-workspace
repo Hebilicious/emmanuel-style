@@ -1,21 +1,16 @@
 {
-    "folders": [
-        {
-            "path": "..",
-            "name": "#root"
-        },
-    ],
-    "settings": {
-        "typescript.tsdk": "node_modules/typescript/lib",
-        "typescript.enablePromptUseWorkspaceTsdk": true,
-        "oxc.enable": false,
-        "biome.enabled": true
-    },
-    "extensions": {
-        "recommendations": [
-            "dprint.dprint",
-            "biomejs.biome",
-            "moonrepo.moon-console"
-        ]
-    }
+	"folders": [
+		{
+			"path": "..",
+			"name": "#root"
+		}
+	],
+	"settings": {
+		"typescript.tsdk": "node_modules/typescript/lib",
+		"typescript.enablePromptUseWorkspaceTsdk": true,
+		"oxc.enable": true
+	},
+	"extensions": {
+		"recommendations": ["oxc.oxc-vscode", "moonrepo.moon-console"]
+	}
 }

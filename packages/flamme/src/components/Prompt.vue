@@ -75,8 +75,7 @@ const onSubmit = () => {
 }
 
 const onInput = () => {
-	matches.value =
-		line.value.trim() === "" ? [] : complete(line.value, cwd.value, index.value)
+	matches.value = line.value.trim() === "" ? [] : complete(line.value, cwd.value, index.value)
 	active.value = 0
 }
 
@@ -100,9 +99,7 @@ const recall = (delta: number) => {
 	cursor = next
 	line.value = cursor === -1 ? draft : (history[cursor] ?? "")
 	matches.value = []
-	void nextTick(() =>
-		input.value?.setSelectionRange(line.value.length, line.value.length)
-	)
+	void nextTick(() => input.value?.setSelectionRange(line.value.length, line.value.length))
 }
 
 const onKeydown = (event: KeyboardEvent) => {
@@ -110,8 +107,7 @@ const onKeydown = (event: KeyboardEvent) => {
 		event.preventDefault()
 		if (matches.value.length === 0) onInput()
 		else if (event.shiftKey)
-			active.value =
-				(active.value - 1 + matches.value.length) % matches.value.length
+			active.value = (active.value - 1 + matches.value.length) % matches.value.length
 		else accept()
 		return
 	}
@@ -125,15 +121,10 @@ const onKeydown = (event: KeyboardEvent) => {
 		recall(-1)
 		return
 	}
-	if (
-		event.ctrlKey &&
-		(event.key === "n" || event.key === "p") &&
-		matches.value.length > 0
-	) {
+	if (event.ctrlKey && (event.key === "n" || event.key === "p") && matches.value.length > 0) {
 		event.preventDefault()
 		const step = event.key === "n" ? 1 : -1
-		active.value =
-			(active.value + step + matches.value.length) % matches.value.length
+		active.value = (active.value + step + matches.value.length) % matches.value.length
 		return
 	}
 	if (event.ctrlKey && event.key === "l") {
@@ -171,125 +162,115 @@ defineExpose({ open, close })
 </script>
 
 <template>
-  <div v-show="shell.prompt" class="Console" data-prompt>
-    <pre
-      v-if="output"
-      class="Out"
-      role="status"
-      aria-live="polite">{{ output }}</pre>
-    <ul v-if="matches.length > 0" class="Matches" aria-label="Completions">
-      <li
-        v-for="(match, i) of matches"
-        :key="match"
-        class="Match"
-        :data-active="i === active">
-        {{ match }}
-      </li>
-    </ul>
-    <form class="Line" @submit.prevent="onSubmit">
-      <label class="visually-hidden" for="prompt-input">Command</label>
-      <span class="Where" aria-hidden="true">{{ cwd }}</span>
-      <span class="Sign" aria-hidden="true">❯</span>
-      <input
-        id="prompt-input"
-        ref="input"
-        v-model="line"
-        class="Input"
-        type="text"
-        name="command"
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck="false"
-        enterkeyhint="go"
-        placeholder="help · ls · cd blog · cat cssforge · grep plato"
-        @input="onInput"
-        @keydown="onKeydown"
-      />
-      <kbd class="Esc">esc</kbd>
-    </form>
-  </div>
+	<div v-show="shell.prompt" class="Console" data-prompt>
+		<pre v-if="output" class="Out" role="status" aria-live="polite">{{ output }}</pre>
+		<ul v-if="matches.length > 0" class="Matches" aria-label="Completions">
+			<li v-for="(match, i) of matches" :key="match" class="Match" :data-active="i === active">
+				{{ match }}
+			</li>
+		</ul>
+		<form class="Line" @submit.prevent="onSubmit">
+			<label class="visually-hidden" for="prompt-input">Command</label>
+			<span class="Where" aria-hidden="true">{{ cwd }}</span>
+			<span class="Sign" aria-hidden="true">❯</span>
+			<input
+				id="prompt-input"
+				ref="input"
+				v-model="line"
+				class="Input"
+				type="text"
+				name="command"
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				enterkeyhint="go"
+				placeholder="help · ls · cd blog · cat cssforge · grep plato"
+				@input="onInput"
+				@keydown="onKeydown" />
+			<kbd class="Esc">esc</kbd>
+		</form>
+	</div>
 </template>
 
 <style scoped>
 .Console {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing_fluid-tight-space-tight-xs);
-  padding-top: var(--spacing_fluid-tight-space-tight-xs);
-  border-top: var(--spacing-size-hairline) solid var(--rule);
-  font-size: var(--typography_fluid-micro-font-size-micro-m);
-  text-transform: none;
-  letter-spacing: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing_fluid-tight-space-tight-xs);
+	padding-top: var(--spacing_fluid-tight-space-tight-xs);
+	border-top: var(--spacing-size-hairline) solid var(--rule);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	text-transform: none;
+	letter-spacing: 0;
 }
 
 .Out {
-  margin: 0;
-  max-width: 110ch;
-  color: var(--muted);
-  font: inherit;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  word-break: break-word;
+	margin: 0;
+	max-width: 110ch;
+	color: var(--muted);
+	font: inherit;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	word-break: break-word;
 }
 
 .Matches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing_fluid-tight-space-tight-xs)
-    var(--spacing_fluid-tight-space-tight-m);
-  color: var(--faint);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing_fluid-tight-space-tight-xs) var(--spacing_fluid-tight-space-tight-m);
+	color: var(--faint);
 }
 
 .Match {
-  padding: 0 0.35em;
+	padding: 0 0.35em;
 }
 
 .Match[data-active="true"] {
-  background: var(--sunk);
-  box-shadow: inset var(--spacing-size-rule) 0 0 0 var(--accent);
-  color: var(--ink);
+	background: var(--sunk);
+	box-shadow: inset var(--spacing-size-rule) 0 0 0 var(--accent);
+	color: var(--ink);
 }
 
 .Line {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing_fluid-tight-space-tight-s);
-  max-width: 110ch;
-  padding: 0.3rem var(--spacing_fluid-tight-space-tight-s);
-  border: var(--spacing-size-hairline) solid var(--rule-strong);
-  background: var(--paper);
+	display: flex;
+	align-items: center;
+	gap: var(--spacing_fluid-tight-space-tight-s);
+	max-width: 110ch;
+	padding: 0.3rem var(--spacing_fluid-tight-space-tight-s);
+	border: var(--spacing-size-hairline) solid var(--rule-strong);
+	background: var(--paper);
 }
 
 .Where {
-  color: var(--faint);
+	color: var(--faint);
 }
 
 .Sign {
-  color: var(--accent);
+	color: var(--accent);
 }
 
 .Input {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  outline: none;
-  caret-color: var(--accent);
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--ink);
+	font: inherit;
+	outline: none;
+	caret-color: var(--accent);
 }
 
 .Input::placeholder {
-  color: var(--faint);
+	color: var(--faint);
 }
 
 .Esc {
-  padding: 0 0.3em;
-  border: var(--spacing-size-hairline) solid var(--rule);
-  color: var(--faint);
-  font: inherit;
-  font-size: var(--typography_fluid-micro-font-size-micro-s);
-  text-transform: uppercase;
+	padding: 0 0.3em;
+	border: var(--spacing-size-hairline) solid var(--rule);
+	color: var(--faint);
+	font: inherit;
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	text-transform: uppercase;
 }
 </style>

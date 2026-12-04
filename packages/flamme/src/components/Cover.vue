@@ -36,8 +36,7 @@ const H = computed(() => Math.round(W / props.ratio))
 /** A small seeded generator (mulberry32), so a cover draws the same every time. */
 const random = computed(() => {
 	let state = 2166136261
-	for (const char of props.seed)
-		state = Math.imul(state ^ char.charCodeAt(0), 16777619)
+	for (const char of props.seed) state = Math.imul(state ^ char.charCodeAt(0), 16777619)
 	return () => {
 		state = (state + 0x6d2b79f5) | 0
 		let t = Math.imul(state ^ (state >>> 15), 1 | state)
@@ -112,9 +111,7 @@ const drawing = computed<Drawing>(() => {
 				})
 				if (line === 0) {
 					const upper = points.map(([x, y]) => [x, y - 7] as [number, number])
-					const lower = points
-						.map(([x, y]) => [x, y + 7] as [number, number])
-						.reverse()
+					const lower = points.map(([x, y]) => [x, y + 7] as [number, number]).reverse()
 					paths.push({
 						d: `${smooth(upper)} L${smooth(lower).slice(1)} Z`,
 						kind: "accent-fill"
@@ -162,10 +159,7 @@ const drawing = computed<Drawing>(() => {
 			const average: [number, number][] = []
 			for (let i = 0; i < count; i += 1) {
 				const open = price
-				price = Math.max(
-					top + 10,
-					Math.min(bottom - 10, price + (rnd() - 0.52) * 22)
-				)
+				price = Math.max(top + 10, Math.min(bottom - 10, price + (rnd() - 0.52) * 22))
 				const close = price
 				const high = Math.min(open, close) - rnd() * 10
 				const low = Math.max(open, close) + rnd() * 10
@@ -398,10 +392,7 @@ const drawing = computed<Drawing>(() => {
 					kind: "faint",
 					anchor: "end"
 				})
-				indent = Math.max(
-					0,
-					Math.min(3, indent + (rnd() < 0.4 ? 1 : rnd() < 0.5 ? -1 : 0))
-				)
+				indent = Math.max(0, Math.min(3, indent + (rnd() < 0.4 ? 1 : rnd() < 0.5 ? -1 : 0)))
 				y += 11
 			}
 			boxes.push({
@@ -822,8 +813,7 @@ const drawing = computed<Drawing>(() => {
 			const last = Math.max(first + 5, index(months.at(-1) as string))
 			const span = last - first + 1
 			const counts = new Map<number, number>()
-			for (const month of months)
-				counts.set(index(month), (counts.get(index(month)) ?? 0) + 1)
+			for (const month of months) counts.set(index(month), (counts.get(index(month)) ?? 0) + 1)
 			const peak = Math.max(...counts.values())
 			const baseline = bottom
 			const height = (bottom - top) * 0.55
@@ -938,92 +928,91 @@ const boxStroke = (kind: string | undefined) =>
 </script>
 
 <template>
-  <svg
-    class="Cover"
-    :viewBox="`0 0 ${W} ${H}`"
-    preserveAspectRatio="xMidYMid slice"
-    aria-hidden="true"
-    focusable="false">
-    <defs>
-      <!-- A halftone screen, the texture of a printed plate. -->
-      <pattern
-        :id="`${id}-screen`"
-        width="5"
-        height="5"
-        patternUnits="userSpaceOnUse"
-        patternTransform="rotate(45)">
-        <circle cx="2.5" cy="2.5" r="0.7" class="Screen"></circle>
-      </pattern>
-    </defs>
-    <rect :width="W" :height="H" class="Ground"></rect>
-    <rect :width="W" :height="H" :fill="`url(#${id}-screen)`"></rect>
-    <rect
-      v-for="(box, index) of drawing.boxes"
-      :key="`b${index}`"
-      :x="box.x"
-      :y="box.y"
-      :width="box.w"
-      :height="box.h"
-      :fill="fill(box.kind)"
-      :stroke="boxStroke(box.kind)"
-      stroke-width="1">
-    </rect>
-    <path
-      v-for="(path, index) of drawing.paths"
-      :key="`p${index}`"
-      :d="path.d"
-      :fill='path.kind === "accent-fill" || path.kind === "fill" ? fill(path.kind) : "none"'
-      :stroke='path.kind === "accent-fill" || path.kind === "fill" ? "none" : stroke(path.kind)'
-      :stroke-width="path.width ?? 1"
-      :stroke-dasharray="path.dash"
-      :pathLength="drawn(path) ? 1 : undefined"
-      :class='drawn(path) ? "Line" : "Wash"'
-      :style='{ "--order": index }'
-      stroke-linecap="round"
-      stroke-linejoin="round">
-    </path>
-    <circle
-      v-for="(dot, index) of drawing.dots"
-      :key="`d${index}`"
-      :cx="dot.x"
-      :cy="dot.y"
-      :r="dot.r"
-      class="Dot"
-      :fill='dot.kind === "accent" ? "var(--accent)" : "var(--muted)"'>
-    </circle>
-    <text
-      v-for="(label, index) of drawing.labels"
-      :key="`l${index}`"
-      :x="label.x"
-      :y="label.y"
-      :font-size="label.size ?? 10"
-      :text-anchor='label.anchor ?? "start"'
-      :class="{ Display: label.display }"
-      :fill='label.kind === "accent"
-      ? "var(--accent)"
-      : label.kind === "faint"
-      	? "var(--faint)"
-      	: "var(--ink)"'>
-      {{ label.text }}
-    </text>
-  </svg>
+	<svg
+		class="Cover"
+		:viewBox="`0 0 ${W} ${H}`"
+		preserveAspectRatio="xMidYMid slice"
+		aria-hidden="true"
+		focusable="false">
+		<defs>
+			<!-- A halftone screen, the texture of a printed plate. -->
+			<pattern
+				:id="`${id}-screen`"
+				width="5"
+				height="5"
+				patternUnits="userSpaceOnUse"
+				patternTransform="rotate(45)">
+				<circle cx="2.5" cy="2.5" r="0.7" class="Screen"></circle>
+			</pattern>
+		</defs>
+		<rect :width="W" :height="H" class="Ground"></rect>
+		<rect :width="W" :height="H" :fill="`url(#${id}-screen)`"></rect>
+		<rect
+			v-for="(box, index) of drawing.boxes"
+			:key="`b${index}`"
+			:x="box.x"
+			:y="box.y"
+			:width="box.w"
+			:height="box.h"
+			:fill="fill(box.kind)"
+			:stroke="boxStroke(box.kind)"
+			stroke-width="1"></rect>
+		<path
+			v-for="(path, index) of drawing.paths"
+			:key="`p${index}`"
+			:d="path.d"
+			:fill="path.kind === 'accent-fill' || path.kind === 'fill' ? fill(path.kind) : 'none'"
+			:stroke="path.kind === 'accent-fill' || path.kind === 'fill' ? 'none' : stroke(path.kind)"
+			:stroke-width="path.width ?? 1"
+			:stroke-dasharray="path.dash"
+			:pathLength="drawn(path) ? 1 : undefined"
+			:class="drawn(path) ? 'Line' : 'Wash'"
+			:style="{ '--order': index }"
+			stroke-linecap="round"
+			stroke-linejoin="round"></path>
+		<circle
+			v-for="(dot, index) of drawing.dots"
+			:key="`d${index}`"
+			:cx="dot.x"
+			:cy="dot.y"
+			:r="dot.r"
+			class="Dot"
+			:fill="dot.kind === 'accent' ? 'var(--accent)' : 'var(--muted)'"></circle>
+		<text
+			v-for="(label, index) of drawing.labels"
+			:key="`l${index}`"
+			:x="label.x"
+			:y="label.y"
+			:font-size="label.size ?? 10"
+			:text-anchor="label.anchor ?? 'start'"
+			:class="{ Display: label.display }"
+			:fill="
+				label.kind === 'accent'
+					? 'var(--accent)'
+					: label.kind === 'faint'
+						? 'var(--faint)'
+						: 'var(--ink)'
+			">
+			{{ label.text }}
+		</text>
+	</svg>
 </template>
 
 <style scoped>
 .Cover {
-  display: block;
-  width: 100%;
-  height: 100%;
-  font-family: var(--font-monaspace);
-  letter-spacing: 0.08em;
+	display: block;
+	width: 100%;
+	height: 100%;
+	font-family: var(--font-monaspace);
+	letter-spacing: 0.08em;
 }
 
 .Ground {
-  fill: var(--sunk);
+	fill: var(--sunk);
 }
 
 .Screen {
-  fill: color-mix(in oklab, var(--ink) 9%, transparent);
+	fill: color-mix(in oklab, var(--ink) 9%, transparent);
 }
 
 /*
@@ -1036,46 +1025,46 @@ const boxStroke = (kind: string | undefined) =>
  * every frame of it: the cost of turning a page was mostly this.
  */
 .Line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
 }
 
 :global([data-cursor="true"]) .Line {
-  animation: cover-draw 900ms cubic-bezier(0.3, 0.6, 0.2, 1) both;
-  animation-delay: calc(var(--order, 0) * 30ms);
+	animation: cover-draw 900ms cubic-bezier(0.3, 0.6, 0.2, 1) both;
+	animation-delay: calc(var(--order, 0) * 30ms);
 }
 
 :global([data-cursor="true"]) .Dot {
-  animation: cover-dot 900ms ease-out both;
+	animation: cover-dot 900ms ease-out both;
 }
 
 @keyframes cover-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
+	from {
+		stroke-dashoffset: 1;
+	}
 }
 
 @keyframes cover-dot {
-  0%,
-  60% {
-    opacity: 0;
-  }
+	0%,
+	60% {
+		opacity: 0;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .Line,
-  .Wash,
-  .Dot {
-    transition: none;
-    animation: none !important;
-  }
+	.Line,
+	.Wash,
+	.Dot {
+		transition: none;
+		animation: none !important;
+	}
 }
 
 /* Nabla, in the ink palette the nameplate uses, as `.display` sets it. */
 .Display {
-  font-family: var(--font-nabla);
-  font-palette: var(--nabla-ink);
-  font-weight: 700;
-  letter-spacing: 0;
+	font-family: var(--font-nabla);
+	font-palette: var(--nabla-ink);
+	font-weight: 700;
+	letter-spacing: 0;
 }
 </style>
