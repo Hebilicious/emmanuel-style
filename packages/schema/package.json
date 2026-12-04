@@ -14,10 +14,6 @@
 			"import": "./src/sdl.ts"
 		}
 	},
-	"scripts": {
-		"emit": "tsx src/emit.ts",
-		"typecheck": "tsc --noEmit"
-	},
 	"dependencies": {
 		"@pothos/core": "4.15.1",
 		"graphql": "16.14.2"

@@ -28,21 +28,21 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
   when the work splits into layers that a reviewer can read one at a time.
 - A branch that starts from another unmerged branch is a layer of a stack: use `gh stack`. Never open a pull request to
   `main` that holds the commits of another open pull request.
+- Every command is a moon task, declared in the `moon.yml` of its package (`moon query tasks` lists them). The
+  `package.json` files hold no scripts. A task names its tool directly (`vite`, `cf`), without `pnpm exec`: moon puts
+  the workspace's binaries on the path.
 - Before you hand off a pull request, run the checks by hand, so a failure is found before the push. CI
   ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs them on every pull request too:
-  - `pnpm --filter @emmanuel/site run typecheck`
-  - `pnpm --filter @emmanuel/site exec vitest run`
-  - `pnpm --filter @emmanuel/site run content:check`
-  - `pnpm --filter @emmanuel/site run build`
-  - `pnpm --filter api-worker test` (the worker's package is `api-worker`; a filter that matches no package exits
-    0 without running anything, so check that the output lists the tests)
-  - `pnpm exec oxfmt --check`
-  - `pnpm exec oxlint`
+  - `moon run site:typecheck api:typecheck`
+  - `moon run site:test api:test`
+  - `moon run site:content-check`
+  - `moon run site-worker:deploy-check` (builds the site, packs it and runs a dry deploy)
+  - `moon run root:format root:lint`
 - Every handoff includes the clickable URL of the pull request, or of every pull request in its stack, each time,
   including handoffs after a review correction. Copy it from `gh pr view --json url` or `gh stack view`.
 - Every handoff also includes the URL of one dev server, the site's, started from the task's worktree with
-  `pnpm exec vite dev --port <port>` in `packages/site` and serving the commit being handed off, each time. That URL
-  is the only server a handoff names: the worker (`pnpm dev --port 8787` in `packages/api`, from the same worktree)
+  `moon run site:dev -- --port <port>` and serving the commit being handed off, each time. That URL
+  is the only server a handoff names: the worker (`moon run api:dev -- --port 8787`, from the same worktree)
   runs behind it when the change reads favourites or stars, and no built preview is needed. A server started from the
   main checkout or from another worktree does not count. Use port 4399 unless another worktree holds it, then the next
   free one. Restart the servers after a rebase or any other history rewrite in the worktree: they reload the
@@ -64,7 +64,7 @@ branches: `legacy/astro` (Astro) and `legacy/nuxt` (Nuxt, older still).
 - Merge a stack with `gh stack merge <top pull request> --yes --squash`.
 - Merging to `main` publishes: the same workflow deploys the API worker and then the site to emmanuel.style with `cf`
   (`packages/api/cloudflare.config.ts`, `packages/site-worker/cloudflare.config.ts`). Do not deploy by hand from a branch;
-  `pnpm --filter @emmanuel/site-worker run deploy-pr` uploads a preview instead. The workflow needs the repository secret
+  `moon run site-worker:deploy-pr` uploads a preview instead. The workflow needs the repository secret
   `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`.
 - "Merge" means the work is on `main` both locally and on `origin`: merge the pull request and pull `main`. It is one
   step: never stop halfway, and never ask whether to do the second half. `main` and `origin/main` are always the same

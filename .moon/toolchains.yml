@@ -2,7 +2,6 @@
 
 javascript:
   packageManager: pnpm
-  inferTasksFromScripts: true
   syncPackageManagerField: true
   dedupeOnLockfileChange: false
 

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../.moon/cache/schemas/project.json
+
+# Each task builds the site first, then packs or ships what it built.
+tasks:
+  build:
+    command: cf build
+    deps: [site:build]
+    options:
+      cache: false
+  deploy:
+    command: cf deploy --prebuilt
+    deps: [build]
+    options:
+      cache: false
+      runInCI: false
+  deploy-check:
+    command: cf deploy --prebuilt --dry-run
+    deps: [build]
+    options:
+      cache: false
+  deploy-pr:
+    command: cf previews deploy --prebuilt
+    deps: [build]
+    options:
+      cache: false
+      runInCI: false

@@ -49,13 +49,13 @@ the cursor, the footnote jumps, the prompt's commands (`terminal.ts`) and the We
 **Data.** Stars and favourites go to the worker through the GraphQL documents in `src/documents/`. The transport sends
 them to `VITE_API_BASE` if it is set, to the local worker in dev, and otherwise to the site's own origin. Favourites are
 local first: a toggle made offline is queued and replayed on reconnect. The content comes from markdown, built into
-`.content/content.ts` by `pnpm --filter @emmanuel/site run content`. The experience data is exported from another
+`.content/content.ts` by `moon run site:content`. The experience data is exported from another
 repository into `scripts/data/experience.generated.ts`; never edit that file by hand.
 
 **Offline.** Every route loads with the network off and no console errors. `scripts/build.ts` versions the service
 worker per build, so a returning reader gets the new build, and a tab left open across a deploy recovers by loading the
-target page when a stale chunk fails. Article images are WebP (`pnpm run images`) and Nabla is a Latin subset
-(`pnpm run fonts`, sources in `assets/fonts`), to keep the precache small.
+target page when a stale chunk fails. Article images are WebP (`moon run site:images`) and Nabla is a Latin subset
+(`moon run site:fonts`, sources in `assets/fonts`), to keep the precache small.
 
 **Deploy.** A merge to `main` deploys the worker, then the site, as `AGENTS.md` describes.
 
