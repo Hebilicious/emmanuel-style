@@ -4,13 +4,13 @@
 	"private": true,
 	"type": "module",
 	"dependencies": {
-		"graphql": "17.1.0",
-		"hono": "catalog:api"
+		"graphql": "catalog:",
+		"hono": "catalog:"
 	},
 	"devDependencies": {
-		"@types/node": "catalog:api",
-		"cf": "1.0.0-rc.7",
-		"typescript": "catalog:api",
-		"wrangler": "catalog:api"
+		"@types/node": "catalog:",
+		"cf": "catalog:",
+		"typescript": "catalog:",
+		"wrangler": "catalog:"
 	}
 }
