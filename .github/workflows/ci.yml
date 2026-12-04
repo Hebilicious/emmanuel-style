@@ -10,10 +10,12 @@ on:
   push:
     branches: [main]
 
-# A newer push to a pull request replaces the run in progress; deploys to `main` queue.
+# GitHub can start two runs for one commit (a stack push changes a pull request's
+# base and head at once). A cancelled run of a required check stays on the commit
+# and blocks the merge of a stack, so no run cancels another; deploys to `main` queue.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -26,17 +28,14 @@ jobs:
       CF_SEND_TELEMETRY: "false"
     steps:
       # moon compares a pull request with its base branch, so it needs the history.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v6
+      # proto installs the tools `.prototools` pins (moon, Node, pnpm) and puts them on the path.
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
         with:
-          # The same Node as moon's toolchain (`.moon/toolchains.yml`), which runs the tasks.
-          node-version: 26.14.0
-          cache: pnpm
+          auto-install: true
 
       # The vendored Flamme packages are sources: their builds are not committed, and
       # the `flamme` command is one of them. So they are installed and built first,
@@ -49,12 +48,8 @@ jobs:
           pnpm install --frozen-lockfile --filter "./vendor/flamme/*"
           pnpm -r --filter "./vendor/flamme/*" --no-sort --workspace-concurrency=1 build
 
-      # Every step after this one runs a moon task, and moon runs each with the
-      # workspace's binaries, so `node_modules/.bin` goes on the path once here.
       - name: Install
-        run: |
-          pnpm install --frozen-lockfile
-          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+        run: pnpm install --frozen-lockfile
 
       - name: Format
         run: moon run root:format
