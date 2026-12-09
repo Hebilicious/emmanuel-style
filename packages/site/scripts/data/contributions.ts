@@ -1,7 +1,7 @@
 /**
  * Every pull request by Hebilicious merged into somebody else's public repository.
  *
- * Written by `scripts/contributions.ts` from GitHub's search on 2026-11-11; do not
+ * Written by `scripts/contributions.ts` from GitHub's search on 2026-12-09; do not
  * edit by hand. The Library groups these by repository (`portfolio.ts`) and lists
  * each one in its entry.
  */
@@ -15,8 +15,11 @@ export interface Pull {
 
 export const pulls: readonly Pull[] = [
 	{"repository":"baselime/edge-logger","number":5,"title":"chore: fix some typos in the readme","date":"2024-04-08"},
+	{"repository":"cloudflare/workers-sdk","number":17108,"title":"[vitest-plugin] Resolve the runner's vitest/worker import from the plugin","date":"2026-11-23"},
 	{"repository":"danielroe/firstcommit.is","number":17,"title":"fix: typo in server seo meta description/og description","date":"2023-09-01"},
+	{"repository":"dolthub/doltlite","number":5393,"title":"Find the lock sidecar of a Windows verbatim path","date":"2026-11-25"},
 	{"repository":"drizzle-team/drizzle-orm-docs","number":194,"title":"docs: document upsert with composite indexes","date":"2024-01-08"},
+	{"repository":"elysiajs/node","number":68,"title":"fix: set app.server in listen, so that app.stop() stops the server","date":"2026-11-29"},
 	{"repository":"graphql-hive/console","number":4328,"title":"chore: use node import specifier for crypto","date":"2024-03-25"},
 	{"repository":"h3js/h3","number":428,"title":"docs: split readme into subsection and document missing helpers","date":"2023-07-07"},
 	{"repository":"h3js/h3","number":429,"title":"feat: add `event.method` and `event.headers`","date":"2023-07-10"},
@@ -26,6 +29,7 @@ export const pulls: readonly Pull[] = [
 	{"repository":"h3js/h3","number":427,"title":"feat: add `removeResponseHeader` and `clearResponseHeaders` utils","date":"2023-07-26"},
 	{"repository":"h3js/h3","number":468,"title":"docs: improve nightly release usage section","date":"2023-07-28"},
 	{"repository":"HoudiniGraphql/houdini","number":1286,"title":"feat: add using keyword support","date":"2024-03-28"},
+	{"repository":"iDevelopThings/bdo-data-extractor","number":6,"title":"Decode clients 3464 and 3513, and give each quest its own conditions","date":"2026-12-03"},
 	{"repository":"jlengstorf/eslint-plugin-replyguy","number":6,"title":"feat: add no class rule","date":"2020-08-09"},
 	{"repository":"lucia-auth/lucia","number":662,"title":"feat: add unstorage adapter","date":"2023-07-16"},
 	{"repository":"lucia-auth/lucia","number":970,"title":"feat(unstorage): add ttl support","date":"2023-09-09"},
@@ -106,6 +110,7 @@ export const pulls: readonly Pull[] = [
 	{"repository":"Lumina-DEX/lumina","number":185,"title":"fix: validate CDN bundles before upload","date":"2026-03-30"},
 	{"repository":"Lumina-DEX/lumina","number":186,"title":"fix: preserve versioned CDN uploads","date":"2026-03-30"},
 	{"repository":"micahkendall/cardano-opensource-index","number":3,"title":"chore: formatting and readability","date":"2023-12-18"},
+	{"repository":"moonrepo/plugins","number":233,"title":"fix(rust): Count a toolchain as installed only when it has cargo","date":"2026-12-02"},
 	{"repository":"moonrepo/proto","number":976,"title":"feat: add ocaml plugin to registry","date":"2026-04-02"},
 	{"repository":"moonrepo/proto","number":1013,"title":"feat: add nu plugin to registry","date":"2026-05-15"},
 	{"repository":"moonrepo/proto","number":1022,"title":"Update proto plugin registry URLs","date":"2026-06-04"},
@@ -162,8 +167,11 @@ export const pulls: readonly Pull[] = [
 	{"repository":"simulationcraft/simc","number":3411,"title":"[Rogue] Updating Assasination and Outlaw gear in M and H Nighthold profiles","date":"2017-01-16"},
 	{"repository":"simulationcraft/simc","number":3471,"title":"Rogue APL tweaks","date":"2017-01-29"},
 	{"repository":"simulationcraft/simc","number":3478,"title":"[Rogue] Removing boots condition","date":"2017-01-30"},
+	{"repository":"statelyai/xstate","number":5838,"title":"fix(effect): build inspection events only while actor.inspect() has a subscriber","date":"2026-11-24"},
 	{"repository":"ubugeeei-prod/vize","number":8618,"title":"fix(vite-plugin): recognize optimized Vue under Vite's configured cacheDir","date":"2026-10-11"},
 	{"repository":"ubugeeei-prod/vize","number":11052,"title":"fix(canon): emit @vue-generic instantiation as valid TSX","date":"2026-10-28"},
+	{"repository":"ubugeeei-prod/vize","number":14250,"title":"fix(atelier-ssr): render a multi-root Vapor template as one hydration range","date":"2026-12-02"},
+	{"repository":"ubugeeei-prod/vize","number":14285,"title":"fix(vite-plugin): compile a Vapor server build as Vapor","date":"2026-12-02"},
 	{"repository":"unicape/use-wagmi","number":44,"title":"refactor: use @nuxt/module-builder","date":"2023-08-07"},
 	{"repository":"unicape/use-wagmi","number":51,"title":"feat(nuxt): add excludeImports","date":"2023-08-10"},
 	{"repository":"unjs/.github","number":1,"title":"add pull request template","date":"2023-07-03"},
@@ -175,6 +183,7 @@ export const pulls: readonly Pull[] = [
 	{"repository":"unjs/unstorage","number":272,"title":"fix(cloudflare-r2-binding): get binding for r2 `getMeta`","date":"2023-07-17"},
 	{"repository":"vercel/ai","number":295,"title":"feat: update nuxt example for proper streaming support","date":"2023-08-15"},
 	{"repository":"vikejs/vike","number":1157,"title":"feat: add defineVikeConfig helper","date":"2023-10-07"},
+	{"repository":"vuejs/core","number":16555,"title":"fix(server-renderer): call getSSRProps of a function directive","date":"2026-12-04"},
 	{"repository":"vuejs/v2.vuejs.org","number":137,"title":"Changing this with self","date":"2015-10-13"},
 	{"repository":"vueuse/vueuse","number":1541,"title":"fix(useElementBounding): call `update` on mounted (#626)","date":"2022-05-03"},
 	{"repository":"zeko-labs/zeko","number":245,"title":"fix: darwin dependencies","date":"2025-01-13"},
