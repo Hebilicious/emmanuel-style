@@ -79,7 +79,7 @@ const compact = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1)
 		<div
 			class="Plate"
 			data-project-plate
-			:style="fill ? undefined : { aspectRatio: String(ratio) }">
+			:style="fill || size === 'card' ? undefined : { aspectRatio: String(ratio) }">
 			<Cover
 				:motif="project.cover"
 				:seed="project.name"
@@ -126,7 +126,12 @@ const compact = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1)
 	text-decoration: none;
 }
 
+/*
+ * The drawing is out of the flow, so the plate is the size its box is given and
+ * the cover is drawn to that shape (`Cover` reads its own size).
+ */
 .Plate {
+	position: relative;
 	overflow: hidden;
 	border: var(--spacing-size-hairline) solid var(--rule);
 	background: var(--sunk);
@@ -220,8 +225,9 @@ const compact = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1)
 	padding-top: 0.45rem;
 }
 
+/* A shelf's card is sized by its row (`pages/library.vue`), which lines a row's cards up. */
 .Card.card .Plate {
-	max-height: clamp(5rem, calc(var(--page-height, 600px) * 0.165), 8rem);
+	min-height: 0;
 }
 
 .Card.card .Kicker {
@@ -245,18 +251,17 @@ const compact = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1)
 }
 
 /*
- * The drawing is taken out of the flow: drawn in the flow, it asks for its own
- * proportions, and the grid gives every cell that much before sharing the rest.
+ * Drawn in the flow, the cover would ask for its own proportions, and a grid would
+ * give every cell that much before sharing the rest.
  */
-.Fill .Plate {
-	position: relative;
-	flex: 1 1 0;
-	min-height: 4.5rem;
-}
-
-.Fill .Plate > :deep(svg) {
+.Plate > :deep(svg) {
 	position: absolute;
 	inset: 0;
+}
+
+.Fill .Plate {
+	flex: 1 1 0;
+	min-height: 4.5rem;
 }
 
 .Fill .Meta {

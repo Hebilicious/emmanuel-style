@@ -230,7 +230,7 @@ export const site = {
 					"repo": "emmanuel-style",
 					"started": 2020,
 					"ended": null,
-					"featured": null,
+					"featured": 7,
 					"contributions": null,
 					"activity": [],
 					"links": [],
@@ -5800,7 +5800,7 @@ export const skills = [
 ]
 
 /** A hash of everything above, so a cache written from older content can be told apart. */
-export const version = "f5ac33cb66b4"
+export const version = "8674dba5f03e"
 
 export const content = { site, shelves, posts, roles, schools, skills, version }
 

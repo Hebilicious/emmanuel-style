@@ -25,6 +25,17 @@ export interface PagerItem {
 	 */
 	readonly grow?: boolean
 	/**
+	 * The most a growing block stretches past the height it was measured at, as a
+	 * share of its column's width, so a block never grows out of its proportions.
+	 */
+	readonly growLimit?: number
+	/**
+	 * The same, on the page its section ends on, where the column stops short
+	 * because nothing is left to set: the last row of a shelf, alone in its column,
+	 * stops well short of the foot. `growLimit` where it is not given.
+	 */
+	readonly endGrowLimit?: number
+	/**
 	 * Is shown whole on one page, always. When it is taller than the page it is set
 	 * smaller until it fits (`zoom`, never below `MIN_FIT`), rather than being cut:
 	 * a role of the ledger, the Library's front page. Implies `atomic`.
