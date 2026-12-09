@@ -4,8 +4,9 @@
  *
  * Compares:
  *   1. Public non-fork repositories on Hebilicious vs `packages/site/scripts/data/portfolio.ts`
- *   2. Metadata drift (`homepage`, `archived`, missing repos) on existing entries
- *   3. Merged public pull requests outside Hebilicious vs `packages/site/scripts/data/contributions.ts`
+ *   2. Metadata drift (`homepage`, `archived`, missing/private repos) on existing entries
+ *   3. Current front-page `featured` lineup (slots 1–7)
+ *   4. Merged public pull requests outside Hebilicious vs `packages/site/scripts/data/contributions.ts`
  *      and `repositories` arrays in `portfolio.ts`
  *
  * Usage:
@@ -14,7 +15,8 @@
 
 import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
-import { resolve } from "node:path"
+import { dirname, resolve } from "node:path"
+import { fileURLToPath } from "node:url"
 
 const OWNER = "Hebilicious"
 const asJson = process.argv.includes("--json")
@@ -27,31 +29,40 @@ const ghJson = (args) =>
 		})
 	)
 
-const root = process.cwd()
+const here = dirname(fileURLToPath(import.meta.url))
+const root = resolve(here, "../../../..")
 const portfolioPath = resolve(root, "packages/site/scripts/data/portfolio.ts")
 const contributionsPath = resolve(root, "packages/site/scripts/data/contributions.ts")
 
 const portfolioSrc = readFileSync(portfolioPath, "utf8")
 const contributionsSrc = readFileSync(contributionsPath, "utf8")
 
-/** Parse repo entries and upstream repository coverage from `portfolio.ts`. */
+/** Parse repo entries, featured slots, and upstream repository coverage from `portfolio.ts`. */
 const parsePortfolio = (source) => {
 	const ownEntries = new Map()
+	const featured = []
 	const coveredExternalRepos = new Set()
 
 	const entryBlocks = source.split(/\n\t\{(?=\n\t\tname:)/).slice(1)
 	for (const rawBlock of entryBlocks) {
-		const block = rawBlock.slice(0, rawBlock.indexOf("\n\t}"))
+		const end = rawBlock.indexOf("\n\t}")
+		const block = end === -1 ? rawBlock : rawBlock.slice(0, end)
 		const name = /\bname:\s*"([^"]+)"/.exec(block)?.[1]
 		if (!name) continue
 
+		const title = /\btitle:\s*"([^"]+)"/.exec(block)?.[1] ?? name
 		const repo = /\brepo:\s*"([^"]+)"/.exec(block)?.[1]
 		const homepage = /\bhomepage:\s*"([^"]+)"/.exec(block)?.[1] ?? ""
 		const archived = /\barchived:\s*true\b/.test(block)
 		const shelf = /\bshelf:\s*"([^"]+)"/.exec(block)?.[1] ?? ""
+		const featuredMatch = /\bfeatured:\s*(\d+)/.exec(block)
+
+		if (featuredMatch) {
+			featured.push({ slot: Number(featuredMatch[1]), name, title, shelf })
+		}
 
 		if (repo) {
-			ownEntries.set(repo, { name, repo, homepage, archived, shelf })
+			ownEntries.set(repo, { name, title, repo, homepage, archived, shelf })
 		}
 
 		const reposMatch = /\brepositories:\s*\[([\s\S]*?)\]/.exec(block)
@@ -62,7 +73,8 @@ const parsePortfolio = (source) => {
 		}
 	}
 
-	return { ownEntries, coveredExternalRepos }
+	featured.sort((a, b) => a.slot - b.slot)
+	return { ownEntries, featured, coveredExternalRepos }
 }
 
 /** Parse committed pull requests from `contributions.ts`. */
@@ -89,7 +101,7 @@ const isLikelyNonProject = (repo) =>
 	SKIP_DESC_PATTERN.test(repo.description ?? "") ||
 	(repo.homepageUrl ?? "").includes("stackblitz.com")
 
-const { ownEntries, coveredExternalRepos } = parsePortfolio(portfolioSrc)
+const { ownEntries, featured, coveredExternalRepos } = parsePortfolio(portfolioSrc)
 const committedContribs = parseContributions(contributionsSrc)
 
 const publicRepos = ghJson([
@@ -171,6 +183,7 @@ const report = {
 	counts: {
 		publicSourceRepos: publicRepos.length,
 		trackedOwnProjects: ownEntries.size,
+		featuredSlots: featured.length,
 		candidateProjects: candidateProjects.length,
 		likelyExcluded: likelyExcluded.length,
 		missingFromGitHub: missingFromGitHub.length,
@@ -180,6 +193,7 @@ const report = {
 		newExternalPrs: newExternalPrs.length,
 		uncoveredExternalRepos: uncoveredExternalRepos.length
 	},
+	featured,
 	candidateProjects: candidateProjects.map((repo) => ({
 		name: repo.name,
 		created: repo.createdAt.slice(0, 10),
@@ -209,6 +223,9 @@ if (asJson) {
 console.log(`Library audit for ${OWNER}`)
 console.log(
 	`  Public source repos: ${report.counts.publicSourceRepos} (${report.counts.trackedOwnProjects} in portfolio.ts)`
+)
+console.log(
+	`  Front-page featured (${report.counts.featuredSlots}): ${report.featured.map((f) => `${f.slot}:${f.name}`).join(", ")}`
 )
 console.log(
 	`  Merged external PRs: ${report.counts.liveExternalPrs} live (${report.counts.committedExternalPrs} in contributions.ts)`

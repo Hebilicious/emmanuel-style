@@ -250,7 +250,6 @@ export const portfolio: readonly PortfolioEntry[] = [
 		homepage: "https://emmanuel.style",
 		repo: "emmanuel-style",
 		started: 2020,
-		featured: 7,
 		cover: "paper"
 	},
 	{
@@ -558,6 +557,7 @@ export const portfolio: readonly PortfolioEntry[] = [
 		url: `${GH}/kazix`,
 		repo: "kazix",
 		started: 2026,
+		featured: 7,
 		cover: "box"
 	},
 	{
