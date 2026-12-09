@@ -1082,8 +1082,35 @@ defineExpose({ turn: step, go, total, current, screenOf })
 
 /* ------------------------------------------------------------------ rendering */
 
-const sliceStyle = (slice: Slice) =>
-	isWhole(slice) ? undefined : { height: `${slice.to - slice.from}px` }
+/** The blocks that end a section: the last before a block that opens a page, and the last of all. */
+const sectionEnds = computed(
+	() =>
+		new Set(
+			props.items
+				.filter((_, index) => {
+					const next = props.items[index + 1]
+					return next === undefined || next.opens === true
+				})
+				.map((item) => item.id)
+		)
+)
+
+/*
+ * A growing block is held to its limit (`growLimit`), and to a tighter one
+ * (`endGrowLimit`) on a page its section ends on, where the column stops short
+ * because there is nothing left to set. A page that ended because the next block
+ * did not fit has less room left than that block, so it can take more of it.
+ */
+const sliceStyle = (slice: Slice, page: Page) => {
+	if (!isWhole(slice)) return { height: `${slice.to - slice.from}px` }
+	const item = byId.value.get(slice.id)
+	const last = page.slices.at(-1)
+	const end = last !== undefined && sectionEnds.value.has(last.id)
+	const limit = end ? (item?.endGrowLimit ?? item?.growLimit) : item?.growLimit
+	return limit === undefined
+		? undefined
+		: { maxHeight: `${slice.height + limit * columnWidth.value}px` }
+}
 
 /** A column is exactly the height its page was packed for, so its notes sit at the foot. */
 const pageStyle = (index: number) => {
@@ -1237,7 +1264,7 @@ const vars = computed(() => ({
 											:class="{ Grow: isWhole(slice) && byId.get(slice.id)?.grow === true }"
 											:data-fit="fillsPage(byId.get(slice.id)) ? slice.id : undefined"
 											:data-clip="isWhole(slice) ? undefined : true"
-											:style="sliceStyle(slice)">
+											:style="sliceStyle(slice, page)">
 											<div
 												class="SliceBody"
 												:style="slice.from > 0 ? { marginTop: `${-slice.from}px` } : undefined">

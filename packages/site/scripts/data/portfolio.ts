@@ -141,10 +141,33 @@ export const portfolio: readonly PortfolioEntry[] = [
 		language: "TypeScript",
 		stack: ["TypeScript", "Python", "Go", "Rust", "Pkl", "JSON Schema", "MCP"],
 		url: `${GH}/acidcat`,
+		homepage: "https://acidcat.hebilicious.workers.dev/",
 		repo: "acidcat",
 		started: 2026,
 		featured: 2,
 		cover: "catalog"
+	},
+	{
+		name: "quadratique",
+		title: "Quadratique",
+		tagline: "A local issue tracker for one human and many AI agents in the same git repository.",
+		body: [
+			"Built for running several coding agents on one machine, each in its own git worktree, without a hosted service. Agents find ready work, claim an issue atomically, record notes and mark it ready for review; the person follows the board in a local web app; and git moves issues to merged and done once the merge lands and its GitHub checks pass.",
+			"Everything stays on `127.0.0.1` in a single Rust binary with the Vue web app embedded, backed by DoltLite for version-controlled SQLite storage and AcidCat for its CLI, MCP and HTTP surfaces."
+		],
+		points: [
+			"Published on npm (`quadratique`), crates.io and as prebuilt binaries with the web app inside",
+			"Atomic issue claims, DoltLite versioned storage, and automatic status transitions from git merges and CI",
+			"Runs behind systemd on Linux or launchd on macOS"
+		],
+		shelf: "projects",
+		language: "Rust",
+		stack: ["Rust", "Vue", "DoltLite", "AcidCat", "MCP", "moon"],
+		url: `${GH}/quadratique`,
+		repo: "quadratique",
+		started: 2026,
+		featured: 4,
+		cover: "list"
 	},
 	{
 		name: "agris",
@@ -251,6 +274,28 @@ export const portfolio: readonly PortfolioEntry[] = [
 		cover: "signal"
 	},
 	{
+		name: "kodi-dual-subtitles",
+		title: "Kodi Dual Subtitles",
+		tagline:
+			"A Kodi add-on that shows two subtitle tracks at once, each with its own style, position and timing.",
+		body: [
+			"Built for watching with two languages on screen together, such as Thai above English, without transcoding on the server. It reads prepared SRT, ASS or WebVTT tracks from Jellyfin or from subtitle files beside the video, merges them into one styled ASS file in about 30 ms, and hands it to Kodi's own libass renderer.",
+			"Every setting — track selection, swapping, three layouts and live ±0.1 s or ±1 s timing nudges per track — updates during playback without restarting the video, from a remote's D-pad or from scripts and agents over Kodi's JSON-RPC."
+		],
+		points: [
+			"Pure Python for Kodi 21+, one zip across CoreELEC, LibreELEC, Android TV, webOS and desktops",
+			"Includes Thai and Japanese fonts with word-aware line wrapping and HDR-friendly default grey",
+			"Remembers the chosen pair per show or film"
+		],
+		shelf: "projects",
+		language: "Python",
+		stack: ["Python", "Kodi", "Jellyfin", "libass", "JSON-RPC"],
+		url: `${GH}/kodi-dual-subtitles`,
+		repo: "kodi-dual-subtitles",
+		started: 2026,
+		cover: "snapshot"
+	},
+	{
 		name: "bot-drop",
 		title: "bot-drop",
 		tagline: "A private drop box for the reports bots write, on one Worker and one R2 bucket.",
@@ -268,6 +313,51 @@ export const portfolio: readonly PortfolioEntry[] = [
 	},
 
 	/* ------------------------------------------------------------- nuxt & vue */
+	{
+		name: "vaporpress",
+		title: "VaporPress",
+		tagline: "A documentation site framework on Vue 3.6 Vapor, Sätteri Markdown and AcidCat.",
+		body: [
+			"A framework for documentation sites where every component runs in Vue 3.6 Vapor mode and Markdown pages are compiled by Sätteri. Routes come from files through Vue Router 5, each page builds to static HTML that hydrates in the browser, and page changes stay client-side without loading a new document.",
+			"A site owns its layout, homepage, components and styles and imports only what it needs. Built-in plugins generate sitemaps, `robots.txt`, `llms.txt`, social cards and AcidCat agent surfaces, with an adapter for deploying to Cloudflare Workers."
+		],
+		points: [
+			"Published on npm as `vaporpress`, `@vaporpress/core`, `@vaporpress/acidcat` and `@vaporpress/cloudflare`",
+			"Ships an agent skill installable with `gh skill install Hebilicious/vaporpress vaporpress`",
+			"A documentation site built with itself"
+		],
+		shelf: "nuxt",
+		language: "TypeScript",
+		stack: ["Vue Vapor", "Vue Router", "Sätteri", "AcidCat", "Cloudflare Workers", "TypeScript"],
+		url: `${GH}/vaporpress`,
+		homepage: "https://vaporpress-docs.hebilicious.workers.dev",
+		repo: "vaporpress",
+		started: 2026,
+		featured: 5,
+		cover: "pages"
+	},
+	{
+		name: "joki-ui",
+		title: "joki-ui",
+		tagline:
+			"Accessible, unstyled components for Vue Vapor, with every popup in the browser's top layer.",
+		body: [
+			"A Vapor-native component library for Vue 3.6 with no virtual DOM. Each component follows its WAI-ARIA pattern for roles, attributes, keyboard navigation and focus, drives its state through XState, and exposes `data-` attributes so the application owns every style.",
+			"Popups open in the browser's top layer so no parent `overflow`, `z-index` or `transform` can clip them. Components render on the server, hydrate in the browser, and tree-shake down to roughly 7 kB gzipped."
+		],
+		points: [
+			"Published on npm as `joki-ui`",
+			"Dialog, Popover, Menu, Select, Command, Collapsible and Tabs",
+			"SSR and hydration support with XState state machines underneath"
+		],
+		shelf: "nuxt",
+		language: "TypeScript",
+		stack: ["Vue Vapor", "XState", "TypeScript", "WAI-ARIA", "moon"],
+		url: `${GH}/joki-ui`,
+		repo: "joki-ui",
+		started: 2026,
+		cover: "switch"
+	},
 	{
 		name: "authjs-nuxt",
 		title: "Auth.js for Nuxt",
@@ -290,7 +380,6 @@ export const portfolio: readonly PortfolioEntry[] = [
 		repo: "authjs-nuxt",
 		started: 2023,
 		ended: 2025,
-		featured: 4,
 		cover: "lock"
 	},
 	{
@@ -309,7 +398,6 @@ export const portfolio: readonly PortfolioEntry[] = [
 		homepage: "https://form-actions-nuxt.pages.dev/",
 		repo: "form-actions-nuxt",
 		started: 2023,
-		featured: 5,
 		cover: "form"
 	},
 	{
@@ -450,6 +538,29 @@ export const portfolio: readonly PortfolioEntry[] = [
 		cover: "palette"
 	},
 	{
+		name: "kazix",
+		title: "Kazix",
+		tagline:
+			"Release notes, semantic versions, changelogs and CI release automation for single repos and monorepos.",
+		body: [
+			"Kazix stores package changes as structured JSON notes under `.kazix/notes/`, computes semantic bumps and internal dependency cascades, syncs versions in place across `package.json`, `Cargo.toml`, `Cargo.lock` and source constants without disturbing formatting, and publishes GitHub Releases.",
+			"Configured once with typed Pkl presets (`kazix.pkl`) or plain `kazix.json`, it ships as a single static Rust binary, a Composite GitHub Action, and an optional zero-secret Cloudflare Worker GitHub App gated on repo-committed configuration."
+		],
+		points: [
+			"Authored narrative releases with media and translations, or deterministic `CHANGELOG.md` rendering",
+			"Single static Rust binary with shell installer, proto plugin and `Hebilicious/kazix@v1` Action",
+			"Internal work folds into the next real release instead of triggering phantom versions"
+		],
+		shelf: "tools",
+		language: "Rust",
+		stack: ["Rust", "Pkl", "GitHub Actions", "Cloudflare Workers", "proto"],
+		url: `${GH}/kazix`,
+		repo: "kazix",
+		started: 2026,
+		featured: 7,
+		cover: "box"
+	},
+	{
 		name: "gommage",
 		title: "Gommage",
 		tagline: "Authorship policy for git history: keep AI co-authors out of it, in CI and in hooks.",
@@ -496,6 +607,26 @@ export const portfolio: readonly PortfolioEntry[] = [
 		repo: "proto-plugins",
 		started: 2026,
 		cover: "plug"
+	},
+	{
+		name: "talos-rpi5-radio",
+		title: "talos-rpi5-radio",
+		tagline:
+			"Talos Linux for the Raspberry Pi 5 with Wi-Fi, Bluetooth and Active Cooler fan control.",
+		body: [
+			"The stock arm64 Talos Linux kernel omits the Wi-Fi and Bluetooth stack. This repository builds Sidero's official kernel with the radio modules and Raspberry Pi's RP1 PWM fan driver enabled, packages the kernel modules, firmware and `wpa_supplicant` as a system extension, and publishes custom imager and installer images to GHCR for each Talos release."
+		],
+		points: [
+			"Publishes `installer`, `imager`, `installer-base` and `rpi5-radio` arm64 OCI images on GHCR",
+			"Adds Raspberry Pi's RP1 PWM driver so the Active Cooler tracks temperature and reports RPM"
+		],
+		shelf: "tools",
+		language: "Shell",
+		stack: ["Talos Linux", "Linux kernel", "Raspberry Pi 5", "Docker", "GitHub Actions"],
+		url: `${GH}/talos-rpi5-radio`,
+		repo: "talos-rpi5-radio",
+		started: 2026,
+		cover: "signal"
 	},
 	{
 		name: "nats-ml",
@@ -837,19 +968,37 @@ export const portfolio: readonly PortfolioEntry[] = [
 	{
 		name: "proto",
 		title: "proto",
-		tagline: "The toolchain manager: the OCaml and Nushell plugins in its registry.",
+		tagline:
+			"The toolchain manager and its official plugins: registry entries and a Rust install fix.",
 		body: [
-			"The plugins on the Tools shelf, entered in proto's registry so that `proto install ocaml` works out of the box, and their locators kept current as they moved to the TOML format."
+			"The plugins on the Tools shelf, entered in proto's registry so that `proto install ocaml` works out of the box and kept current as they moved to TOML, plus a fix in `moonrepo/plugins` so a Rust toolchain counts as installed only when `cargo` is present."
 		],
 		points: [],
 		shelf: "upstream",
 		language: "Rust",
 		stack: ["proto", "moon"],
-		url: pulls("moonrepo/proto"),
+		url: "https://github.com/search?q=org%3Amoonrepo+author%3AHebilicious+is%3Apr+is%3Amerged&type=pullrequests",
 		homepage: "https://moonrepo.dev/proto",
 		started: 2026,
-		repositories: ["moonrepo/proto"],
+		repositories: ["moonrepo/proto", "moonrepo/plugins"],
 		cover: "timeline"
+	},
+	{
+		name: "vize",
+		title: "Vize",
+		tagline: "The Rust toolchain for Vue that compiles this site: four fixes, including Vapor SSR.",
+		body: [
+			"The Vite plugin finds optimised Vue under Vite's configured cache directory and compiles Vapor server builds as Vapor; the type checker emits the instantiation of a generic component as valid TSX; and the SSR compiler renders multi-root Vapor templates as one hydration range. Found while building this paper and VaporPress."
+		],
+		points: [],
+		shelf: "upstream",
+		language: "Rust",
+		stack: ["Vize", "Vite", "Vue"],
+		url: pulls("ubugeeei-prod/vize"),
+		homepage: "https://vizejs.dev",
+		started: 2026,
+		repositories: ["ubugeeei-prod/vize"],
+		cover: "merge"
 	},
 	{
 		name: "lucia",
@@ -866,22 +1015,6 @@ export const portfolio: readonly PortfolioEntry[] = [
 		started: 2023,
 		ended: 2023,
 		repositories: ["lucia-auth/lucia"],
-		cover: "merge"
-	},
-	{
-		name: "vize",
-		title: "Vize",
-		tagline: "The Rust toolchain for Vue that compiles this site: two fixes.",
-		body: [
-			"The Vite plugin finds optimised Vue under Vite's configured cache directory, and the type checker emits the instantiation of a generic component as valid TSX. Both were found building this paper."
-		],
-		points: [],
-		shelf: "upstream",
-		language: "Rust",
-		stack: ["Vize", "Vite", "Vue"],
-		url: pulls("ubugeeei-prod/vize"),
-		started: 2026,
-		repositories: ["ubugeeei-prod/vize"],
 		cover: "merge"
 	},
 	{
@@ -915,6 +1048,113 @@ export const portfolio: readonly PortfolioEntry[] = [
 		url: pulls("ocaml/opam-repository"),
 		started: 2026,
 		repositories: ["ocaml/opam-repository"],
+		cover: "merge"
+	},
+	{
+		name: "vue-core",
+		title: "Vue",
+		tagline: "The framework itself: function directives in server rendering.",
+		body: [
+			"`getSSRProps` called for function directives in `@vue/server-renderer`, found while building VaporPress."
+		],
+		points: [],
+		shelf: "upstream",
+		language: "TypeScript",
+		stack: ["Vue", "SSR"],
+		url: pulls("vuejs/core"),
+		homepage: "https://vuejs.org",
+		started: 2026,
+		ended: 2026,
+		repositories: ["vuejs/core"],
+		cover: "merge"
+	},
+	{
+		name: "workers-sdk",
+		title: "Cloudflare Workers SDK",
+		tagline: "The Vitest plugin for Workers: resolving `vitest/worker` from the plugin itself.",
+		body: [
+			"`@cloudflare/vitest-plugin` resolves its runner's `vitest/worker` import from the plugin rather than the project root, fixing strict package-manager setups."
+		],
+		points: [],
+		shelf: "upstream",
+		language: "TypeScript",
+		stack: ["Cloudflare Workers", "Vitest"],
+		url: pulls("cloudflare/workers-sdk"),
+		homepage: "https://developers.cloudflare.com/workers/",
+		started: 2026,
+		ended: 2026,
+		repositories: ["cloudflare/workers-sdk"],
+		cover: "merge"
+	},
+	{
+		name: "xstate",
+		title: "XState",
+		tagline: "The state-machine library: lazy inspection events in `@xstate/effect`.",
+		body: [
+			"`@xstate/effect` builds inspection events only while `actor.inspect()` has a subscriber, avoiding unnecessary work on hot paths."
+		],
+		points: [],
+		shelf: "upstream",
+		language: "TypeScript",
+		stack: ["XState", "Effect"],
+		url: pulls("statelyai/xstate"),
+		homepage: "https://stately.ai/docs",
+		started: 2026,
+		ended: 2026,
+		repositories: ["statelyai/xstate"],
+		cover: "merge"
+	},
+	{
+		name: "doltlite",
+		title: "DoltLite",
+		tagline: "Version-controlled SQLite: lock sidecar lookup on Windows verbatim paths.",
+		body: [
+			"Fixed lock sidecar path resolution when DoltLite opens a store through a Windows verbatim path, found while porting Quadratique to Windows."
+		],
+		points: [],
+		shelf: "upstream",
+		language: "C",
+		stack: ["C", "SQLite", "DoltLite"],
+		url: pulls("dolthub/doltlite"),
+		homepage: "https://www.dolthub.com",
+		started: 2026,
+		ended: 2026,
+		repositories: ["dolthub/doltlite"],
+		cover: "merge"
+	},
+	{
+		name: "elysia-node",
+		title: "Elysia Node",
+		tagline: "The Node.js adapter for Elysia: storing `app.server` so `app.stop()` works.",
+		body: [
+			"`@elysiajs/node` assigns `app.server` in `listen`, so calling `app.stop()` cleanly shuts down the HTTP server instead of throwing."
+		],
+		points: [],
+		shelf: "upstream",
+		language: "TypeScript",
+		stack: ["Elysia", "Node.js"],
+		url: pulls("elysiajs/node"),
+		started: 2026,
+		ended: 2026,
+		repositories: ["elysiajs/node"],
+		cover: "merge"
+	},
+	{
+		name: "bdo-data-extractor",
+		title: "BDO Data Extractor",
+		tagline:
+			"A Go CLI for Black Desert client data: newer client versions and per-quest conditions.",
+		body: [
+			"Added decoding for Black Desert client versions 3464 and 3513 and attached each quest's own conditions cleanly in the extracted output."
+		],
+		points: [],
+		shelf: "upstream",
+		language: "Go",
+		stack: ["Go"],
+		url: pulls("iDevelopThings/bdo-data-extractor"),
+		started: 2026,
+		ended: 2026,
+		repositories: ["iDevelopThings/bdo-data-extractor"],
 		cover: "merge"
 	},
 	{

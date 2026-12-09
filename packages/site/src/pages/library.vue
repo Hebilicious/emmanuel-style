@@ -3,12 +3,12 @@
  * The Library: the work, as a paper's front page and then its sections.
  *
  * The first spread is the section's landing: what the Library is, its figures,
- * and the way on, a call to action the cursor starts on; beside it, the featured
- * work in miniature and the index of the shelves. The second is the front page:
- * the lead story takes the left-hand page, the forecaster with its plate and the
- * opening of its text, and the other featured work is set beside it. Each is one
- * composition across the spread, shown whole (`fit`), never cut between pages. On
- * a phone the stories run one after another instead.
+ * and the way on, a call to action the cursor starts on; beside it, six projects
+ * from the shelves turning in place, and the index of the shelves. The second is
+ * the front page: the lead story takes the left-hand page, the forecaster with its
+ * plate and the opening of its text, and the six other featured stories are set
+ * beside it. Each is one composition across the spread, shown whole (`fit`), never
+ * cut between pages. On a phone the stories run one after another instead.
  *
  * Then the shelves, each opening a spread of its own: projects, Nuxt and Vue,
  * tools, the work merged upstream, and the work done for clients. Every entry is a
@@ -18,21 +18,21 @@
  * site's own, answered from the durable cache first and refreshed from the
  * network, so the counts are there offline too, as last seen.
  */
-import { computed, ref } from "vue"
-import { useRouter } from "vue-router"
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { useQuery } from "@flamme/vue"
 import { Stars } from "$flamme"
 import { usePageQuery } from "$flamme/records/library"
-import Cover from "../components/Cover.vue"
+import HighlightReel, { type Turn } from "../components/HighlightReel.vue"
 import Pager from "../components/Pager.vue"
 import ProjectCard from "../components/ProjectCard.vue"
 import SectionLanding from "../components/SectionLanding.vue"
 import ShelfIndex from "../components/ShelfIndex.vue"
 import type { PagerHandle, PagerItem } from "../components/pager.js"
-import { openProject, projectHref } from "../shell/project.js"
+import { useShell } from "../shell/shell.js"
 import { useWide } from "../shell/wide.js"
 
 const { data } = usePageQuery()
+const shell = useShell()
 const wide = useWide()
 const pager = ref<PagerHandle | null>(null)
 
@@ -73,7 +73,107 @@ const starsOf = (project: Project) =>
 const merged = computed(() =>
 	all.value.reduce((sum, project) => sum + (project.contributions ?? 0), 0)
 )
-const own = computed(() => all.value.filter((project) => project.kind === "project").length)
+const ownProjects = computed(() => all.value.filter((project) => project.kind === "project"))
+const own = computed(() => ownProjects.value.length)
+
+/*
+ * Random highlights for the landing page: every three seconds one slot, picked at
+ * random, turns like a face of a cube to show another project, while the reader is
+ * not hovering, focusing or holding the cursor on them. Kept at page scope so both
+ * leaves of the pager render the exact same six projects, turning the same way.
+ */
+const HIGHLIGHT_SLOTS = 6
+const HIGHLIGHT_INTERVAL_MS = 3000
+/** The quarter turns, taken in this order so the axis alternates like a cube being worked. */
+const TURNS: readonly Turn[] = ["up", "left", "down", "right"]
+const highlightNames = ref<string[]>([])
+const highlightTurns = ref<Turn[]>([])
+let turnAt = 0
+const highlightsPaused = ref(false)
+let highlightTimer = 0
+let slotOrder: number[] = []
+
+const shuffled = <T>(list: readonly T[]): T[] => {
+	const copy = [...list]
+	for (let i = copy.length - 1; i > 0; i -= 1) {
+		const j = Math.floor(Math.random() * (i + 1))
+		const temp = copy[i] as T
+		copy[i] = copy[j] as T
+		copy[j] = temp
+	}
+	return copy
+}
+
+const seedHighlights = () => {
+	const pool = ownProjects.value.length >= HIGHLIGHT_SLOTS ? ownProjects.value : all.value
+	highlightNames.value = shuffled(pool)
+		.slice(0, HIGHLIGHT_SLOTS)
+		.map((project) => project.name)
+	slotOrder = shuffled(Array.from({ length: highlightNames.value.length }, (_, index) => index))
+}
+
+const shiftHighlight = () => {
+	if (
+		highlightsPaused.value ||
+		shell.dialog !== null ||
+		(shell.position?.current ?? 1) !== 1 ||
+		document.hidden
+	)
+		return
+	if (document.querySelector('.Highlights [data-cursor="true"]') !== null) return
+	const pool = ownProjects.value.length >= HIGHLIGHT_SLOTS ? ownProjects.value : all.value
+	if (pool.length <= HIGHLIGHT_SLOTS) return
+	if (highlightNames.value.length < HIGHLIGHT_SLOTS) {
+		seedHighlights()
+		return
+	}
+	if (slotOrder.length === 0) {
+		slotOrder = shuffled(Array.from({ length: HIGHLIGHT_SLOTS }, (_, index) => index))
+	}
+	const slot = slotOrder.pop() ?? 0
+	const shown = new Set(highlightNames.value)
+	const candidates = pool.filter((project) => !shown.has(project.name))
+	if (candidates.length === 0) return
+	const next = candidates[Math.floor(Math.random() * candidates.length)]
+	if (next === undefined) return
+	const turns = [...highlightTurns.value]
+	turns[slot] = TURNS[turnAt % TURNS.length] ?? "up"
+	turnAt += 1 + Math.floor(Math.random() * 2) * 2
+	highlightTurns.value = turns
+	const updated = [...highlightNames.value]
+	updated[slot] = next.name
+	highlightNames.value = updated
+}
+
+const projectByName = computed(() => new Map(all.value.map((project) => [project.name, project])))
+const highlights = computed<Project[]>(() => {
+	const pool = ownProjects.value.length >= HIGHLIGHT_SLOTS ? ownProjects.value : all.value
+	if (highlightNames.value.length === 0) return pool.slice(0, HIGHLIGHT_SLOTS)
+	return highlightNames.value
+		.map((name) => projectByName.value.get(name))
+		.filter((project): project is Project => project !== undefined)
+})
+
+watch(
+	() => ownProjects.value.length,
+	(count) => {
+		if (count > 0 && highlightNames.value.length === 0 && typeof window !== "undefined") {
+			seedHighlights()
+		}
+	}
+)
+
+onMounted(() => {
+	if (ownProjects.value.length > 0) seedHighlights()
+	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		highlightTimer = window.setInterval(shiftHighlight, HIGHLIGHT_INTERVAL_MS)
+	}
+})
+
+onBeforeUnmount(() => {
+	window.clearInterval(highlightTimer)
+})
+
 const index = computed(() =>
 	shelves.value.map((shelf) => ({
 		slug: shelf.slug,
@@ -141,7 +241,12 @@ const items = computed<LibraryItem[]>(() => {
 				id: `row-${shelf.slug}-${at}`,
 				kind: "row",
 				projects: projects.slice(at, at + perRow.value),
-				atomic: true
+				atomic: true,
+				// The rows of a column share what is left at its foot: their plates take it,
+				// from the 16:6 they were measured at up to 16:12, or 16:10 on a shelf's last page.
+				grow: true,
+				growLimit: 6 / 16 / perRow.value,
+				endGrowLimit: 4 / 16 / perRow.value
 			})
 		}
 		return [
@@ -168,7 +273,6 @@ const items = computed<LibraryItem[]>(() => {
 	return [landing, ...front, ...sections]
 })
 
-const router = useRouter()
 const starTotal = computed(() =>
 	[...stars.value.values()].reduce<number>((sum, count) => sum + (count ?? 0), 0)
 )
@@ -193,7 +297,10 @@ const secondary = computed(() => {
 		? undefined
 		: { label: "Straight to the shelves", to: toPage(pageOf(first.slug)) }
 })
-const open = (name: string) => void openProject(router, name)
+const frontPage = computed(() => ({
+	page: pageOfItem("front") ?? 2,
+	count: featured.value.length
+}))
 
 /** The page an item starts on, counted from one, once the pager has laid out. */
 const pageOfItem = (id: string): number | null => {
@@ -224,40 +331,26 @@ const pageOf = (slug: string): number | null => {
 				:secondary
 				emblem="/images/emblems/library.png"
 				:wide>
-				<section v-if="wide" class="Featured" aria-label="On the front page">
-					<p class="Flag"><span class="Mark" aria-hidden="true">§</span> On the front page</p>
-					<div class="Thumbs">
-						<a
-							v-for="project of featured"
-							:key="project.name"
-							class="Thumb"
-							:href="projectHref(router, project.name)"
-							data-row
-							:data-label="project.title"
-							:data-project="project.name"
-							@click.exact.prevent="open(project.name)">
-							<span class="ThumbPlate" data-project-plate>
-								<Cover
-									:motif="project.cover"
-									:seed="project.name"
-									:activity="project.activity"
-									:count="project.contributions"
-									:ratio="16 / 9" />
-							</span>
-							<span class="ThumbNumber"
-								>No.&nbsp;{{ String(numbers.get(project.name) ?? 0).padStart(2, "0") }}</span
-							>
-							<span class="ThumbTitle">{{ project.title }}</span>
-						</a>
-					</div>
-				</section>
-				<ShelfIndex :shelves="index" :page-of="pageOf" :projects="own" :merged boxed />
+				<HighlightReel
+					v-if="wide"
+					:projects="highlights"
+					:numbers
+					:turns="highlightTurns"
+					@pause="highlightsPaused = $event" />
+				<ShelfIndex
+					:shelves="index"
+					:page-of="pageOf"
+					:front-page="frontPage"
+					:projects="own"
+					:merged
+					boxed />
 			</SectionLanding>
 
 			<!--
-        The front page: on a spread, the lead story on the left page and the index
-        and the other stories on the right, one composition split at the spine. On a
-        phone, only the index, after the lead story; the stories are items of their own.
+        The front page: on a spread, the lead story on the left page and the six
+        other featured stories on the right, one composition split at the spine; the
+        index of the shelves is on the landing. On a phone the stories are items of
+        their own.
       -->
 			<div v-else-if="item.kind === 'front'" class="Front" :class="{ Spread: wide }">
 				<section v-if="wide && lead" class="LeftPage" aria-label="The lead story">
@@ -271,7 +364,7 @@ const pageOf = (slug: string): number | null => {
 						fill />
 				</section>
 
-				<section class="RightPage" aria-label="Featured work and the index">
+				<section class="RightPage" aria-label="Featured work">
 					<div v-if="wide" class="Features">
 						<ProjectCard
 							v-for="project of others"
@@ -282,7 +375,6 @@ const pageOf = (slug: string): number | null => {
 							:shelf="labelOf(project.shelf)"
 							size="feature"
 							fill />
-						<ShelfIndex :shelves="index" :page-of="pageOf" :projects="own" :merged boxed />
 					</div>
 					<ShelfIndex v-else :shelves="index" :page-of="pageOf" :projects="own" :merged />
 				</section>
@@ -373,59 +465,6 @@ const pageOf = (slug: string): number | null => {
 	min-height: 0;
 }
 
-/* The landing's right-hand page: the featured work in miniature, then the index. */
-.Featured {
-	display: flex;
-	flex-direction: column;
-	gap: var(--spacing_fluid-tight-space-tight-s);
-}
-
-.Thumbs {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--spacing_fluid-tight-space-tight-m);
-}
-
-.Thumb {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-	min-width: 0;
-	padding: 0.3rem;
-	margin: -0.3rem;
-	color: var(--ink);
-	text-decoration: none;
-}
-
-.ThumbPlate {
-	display: block;
-	aspect-ratio: 16 / 9;
-	overflow: hidden;
-	border: var(--spacing-size-hairline) solid var(--rule);
-}
-
-.ThumbNumber {
-	color: var(--accent);
-	font-size: var(--typography_fluid-micro-font-size-micro-s);
-	letter-spacing: 0.12em;
-}
-
-.ThumbTitle {
-	overflow: hidden;
-	font-size: var(--typography_fluid-micro-font-size-micro-l);
-	font-weight: var(--typography-weight-body-bold);
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.Thumb[data-cursor="true"] .ThumbPlate {
-	border-color: var(--accent);
-}
-
-.Thumb[data-cursor="true"] .ThumbTitle {
-	color: var(--accent);
-}
-
 /* A shelf's opening: its number, its title in the display face, and its line. */
 .ShelfHead {
 	display: flex;
@@ -447,10 +486,52 @@ const pageOf = (slug: string): number | null => {
 	line-height: 1.5;
 }
 
+/*
+ * A row of a shelf: its cards share one grid, each card a subgrid of five tracks
+ * (plate, kicker, title, line, meta), so the plates, titles and feet of a row line
+ * up whatever the length of each card's line.
+ *
+ * Measured, the plate track is the plate's own height: 16:6 of the card, never
+ * taller than a sixth of the page. Laid out, a row is a block that grows (`grow`),
+ * so the rows of a column share what the packing left at its foot, and that height
+ * goes to the plates, up to about 4:3 of the card (`growLimit`). On the page a
+ * shelf ends on, the pager stops a row at about 16:10 (`endGrowLimit`), so its
+ * last row does not stretch to the foot.
+ *
+ * The plate track is `1fr` rather than `minmax(…, limit)`: a grid's intrinsic
+ * height takes a bounded track at its limit, so the rows would ask for the limit
+ * before the pager shared anything out, and run past the foot.
+ */
 .Row {
+	--row-gap: var(--spacing_fluid-tight-space-tight-l);
+	--card-width: calc(
+		(var(--column-width, 100%) - (var(--per-row) - 1) * var(--row-gap)) / var(--per-row)
+	);
+	--plate-min: min(
+		calc(var(--card-width) * 6 / 16),
+		clamp(5rem, calc(var(--page-height, 600px) * 0.165), 8rem)
+	);
 	display: grid;
 	grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
-	gap: var(--spacing_fluid-tight-space-tight-l);
+	grid-template-rows: var(--plate-min) repeat(4, auto);
+	align-content: start;
+	gap: 0.3rem var(--row-gap);
+}
+
+/*
+ * Under the pager's root, which carries this page's scope. (`:global(.Slice.Grow) .Row`
+ * compiles to `.Slice.Grow` alone.)
+ */
+:deep(.Slice.Grow .Row) {
+	grid-template-rows: minmax(var(--plate-min), 1fr) repeat(4, auto);
+}
+
+.Row > .Card {
+	display: grid;
+	grid-row: span 5;
+	grid-template-rows: subgrid;
+	gap: inherit;
+	row-gap: 0.3rem;
 }
 
 @media (max-width: 60rem) {
