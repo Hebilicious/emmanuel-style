@@ -215,6 +215,29 @@ const compact = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1)
 	transition: color 160ms linear;
 }
 
+.Card.card {
+	gap: 0.3rem;
+	padding-top: 0.45rem;
+}
+
+.Card.card .Plate {
+	max-height: clamp(5rem, calc(var(--page-height, 600px) * 0.165), 8rem);
+}
+
+.Card.card .Kicker {
+	margin-top: 0.1rem;
+	line-height: 1.25;
+}
+
+.Card.card .Tagline {
+	line-height: 1.35;
+}
+
+.Card.card .Meta {
+	padding-top: 0.1rem;
+	line-height: 1.25;
+}
+
 /* Filling its cell: the plate takes the height the text leaves. */
 .Fill {
 	height: 100%;

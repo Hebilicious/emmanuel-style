@@ -120,7 +120,7 @@ export const site = {
 					"repo": "quadratique",
 					"started": 2026,
 					"ended": null,
-					"featured": null,
+					"featured": 4,
 					"contributions": null,
 					"activity": [],
 					"links": [],
@@ -270,43 +270,6 @@ export const site = {
 					"cover": "signal"
 				},
 				{
-					"name": "shelfkit",
-					"title": "ShelfKit",
-					"tagline": "A registry and curation layer for AI agent context, built on APM and OpenAPM.",
-					"body": [
-						"A shelf is a Git repository of curated agent context: skills, prompts, instructions, agents, hooks, plugins and MCP definitions. A profile is a named selection compiled into an `apm.yml`. ShelfKit serves an OpenAPM-conformant registry so APM can install directly from it, alongside a self-hosted Cloudflare Worker with a Vue web UI and an MCP endpoint.",
-						"The core lives in Rust crates compiled natively for the `shelfkit` CLI and to WebAssembly for the Worker, so the browser preview and the command line always agree on what a profile compiles to."
-					],
-					"points": [
-						"Rust core compiled native for the CLI and to WebAssembly for Cloudflare Workers",
-						"Self-hosted on one Worker with Durable Objects, R2 archive locking and Queues",
-						"Serves MCP server definitions and an OpenAPM HTTP registry"
-					],
-					"kind": "project",
-					"shelf": "projects",
-					"language": "Rust",
-					"stack": [
-						"Rust",
-						"WebAssembly",
-						"TypeScript",
-						"Vue",
-						"Cloudflare Workers",
-						"MCP",
-						"moon"
-					],
-					"url": "https://github.com/Hebilicious/shelfkit",
-					"homepage": null,
-					"archived": false,
-					"repo": "shelfkit",
-					"started": 2026,
-					"ended": null,
-					"featured": null,
-					"contributions": null,
-					"activity": [],
-					"links": [],
-					"cover": "cache"
-				},
-				{
 					"name": "kodi-dual-subtitles",
 					"title": "Kodi Dual Subtitles",
 					"tagline": "A Kodi add-on that shows two subtitle tracks at once, each with its own style, position and timing.",
@@ -408,7 +371,7 @@ export const site = {
 					"repo": "vaporpress",
 					"started": 2026,
 					"ended": null,
-					"featured": null,
+					"featured": 5,
 					"contributions": null,
 					"activity": [],
 					"links": [],
@@ -477,7 +440,7 @@ export const site = {
 					"repo": "authjs-nuxt",
 					"started": 2023,
 					"ended": 2025,
-					"featured": 4,
+					"featured": null,
 					"contributions": null,
 					"activity": [],
 					"links": [],
@@ -509,7 +472,7 @@ export const site = {
 					"repo": "form-actions-nuxt",
 					"started": 2023,
 					"ended": null,
-					"featured": 5,
+					"featured": null,
 					"contributions": null,
 					"activity": [],
 					"links": [],
@@ -5837,7 +5800,7 @@ export const skills = [
 ]
 
 /** A hash of everything above, so a cache written from older content can be told apart. */
-export const version = "cbc1b25c0253"
+export const version = "f5ac33cb66b4"
 
 export const content = { site, shelves, posts, roles, schools, skills, version }
 

@@ -166,6 +166,7 @@ export const portfolio: readonly PortfolioEntry[] = [
 		url: `${GH}/quadratique`,
 		repo: "quadratique",
 		started: 2026,
+		featured: 4,
 		cover: "list"
 	},
 	{
@@ -273,27 +274,6 @@ export const portfolio: readonly PortfolioEntry[] = [
 		cover: "signal"
 	},
 	{
-		name: "shelfkit",
-		title: "ShelfKit",
-		tagline: "A registry and curation layer for AI agent context, built on APM and OpenAPM.",
-		body: [
-			"A shelf is a Git repository of curated agent context: skills, prompts, instructions, agents, hooks, plugins and MCP definitions. A profile is a named selection compiled into an `apm.yml`. ShelfKit serves an OpenAPM-conformant registry so APM can install directly from it, alongside a self-hosted Cloudflare Worker with a Vue web UI and an MCP endpoint.",
-			"The core lives in Rust crates compiled natively for the `shelfkit` CLI and to WebAssembly for the Worker, so the browser preview and the command line always agree on what a profile compiles to."
-		],
-		points: [
-			"Rust core compiled native for the CLI and to WebAssembly for Cloudflare Workers",
-			"Self-hosted on one Worker with Durable Objects, R2 archive locking and Queues",
-			"Serves MCP server definitions and an OpenAPM HTTP registry"
-		],
-		shelf: "projects",
-		language: "Rust",
-		stack: ["Rust", "WebAssembly", "TypeScript", "Vue", "Cloudflare Workers", "MCP", "moon"],
-		url: `${GH}/shelfkit`,
-		repo: "shelfkit",
-		started: 2026,
-		cover: "cache"
-	},
-	{
 		name: "kodi-dual-subtitles",
 		title: "Kodi Dual Subtitles",
 		tagline:
@@ -353,6 +333,7 @@ export const portfolio: readonly PortfolioEntry[] = [
 		homepage: "https://vaporpress-docs.hebilicious.workers.dev",
 		repo: "vaporpress",
 		started: 2026,
+		featured: 5,
 		cover: "pages"
 	},
 	{
@@ -399,7 +380,6 @@ export const portfolio: readonly PortfolioEntry[] = [
 		repo: "authjs-nuxt",
 		started: 2023,
 		ended: 2025,
-		featured: 4,
 		cover: "lock"
 	},
 	{
@@ -418,7 +398,6 @@ export const portfolio: readonly PortfolioEntry[] = [
 		homepage: "https://form-actions-nuxt.pages.dev/",
 		repo: "form-actions-nuxt",
 		started: 2023,
-		featured: 5,
 		cover: "form"
 	},
 	{

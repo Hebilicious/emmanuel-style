@@ -12,6 +12,8 @@ defineProps<{
 	shelves: readonly { slug: string; label: string; count: number }[]
 	/** The page a shelf opens on, counted from one, once the pager has laid out. */
 	pageOf: (slug: string) => number | null
+	/** Optional link to the Library's front page, shown at the head of the index on the landing. */
+	frontPage?: { page: number | null; count: number } | undefined
 	projects: number
 	merged: number
 	boxed?: boolean
@@ -25,6 +27,19 @@ defineProps<{
 			{{ projects }} projects, and {{ merged }} pull requests merged into other people's.
 		</p>
 		<ol class="Shelves">
+			<li v-if="frontPage">
+				<RouterLink
+					class="Row"
+					:to="{ query: { page: frontPage.page ?? undefined } }"
+					data-row
+					data-label="Front page">
+					<span class="Number">00</span>
+					<span class="Name">Front page</span>
+					<span class="Leader" aria-hidden="true"></span>
+					<span class="Count">{{ frontPage.count }}</span>
+					<span class="At">{{ frontPage.page ? `p. ${frontPage.page}` : "" }}</span>
+				</RouterLink>
+			</li>
 			<li v-for="(shelf, index) of shelves" :key="shelf.slug">
 				<RouterLink
 					class="Row"
