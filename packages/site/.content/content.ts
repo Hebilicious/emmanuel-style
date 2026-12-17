@@ -5079,7 +5079,7 @@ export const roles = [
 		"highlights": [
 			"Built the web apps, backends and APIs end to end.",
 			"Wrote and published the SDKs and CLIs developers use to bridge to and build on Zeko.",
-			"Designed the infrastructure as code across Terraform, NixOS, Wrangler and Northflank, and migrated it to Cloudflare.",
+			"Managed infrastructure as code across multiple providers (Terraform, NixOS, Wrangler and Northflank), and migrated the web platform to Cloudflare.",
 			"Led the team's move to agentic development: Linear-based workflows from issue to merged PR, shared agent context, evals, verification and review.",
 			"Set up Sentry error reporting and the bug triage loop.",
 			"Worked on OCaml protocol code, smart contracts and ZK circuits."
@@ -5804,7 +5804,7 @@ export const skills = [
 ]
 
 /** A hash of everything above, so a cache written from older content can be told apart. */
-export const version = "a8dd81e94768"
+export const version = "bad9b3ac0306"
 
 export const content = { site, shelves, posts, roles, schools, skills, version }
 
