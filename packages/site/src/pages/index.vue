@@ -773,12 +773,8 @@ const blurbOf = (section: (typeof sections)[number]) =>
 	color: var(--accent);
 }
 
-/* Two lines at most, so a long headline does not push the page onto a second spread. */
 .Blurb {
-	display: -webkit-box;
-	overflow: hidden;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
+	text-wrap: pretty;
 	color: var(--ink);
 	line-height: 1.5;
 }

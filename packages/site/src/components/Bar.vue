@@ -265,7 +265,7 @@ const shortDate = computed(() =>
  * is short rather than narrow, so the height counts too: three rows there left a
  * page of a few lines.
  */
-@media (max-width: 110rem), (max-height: 32rem) {
+@media (max-width: 115rem), (max-height: 32rem) {
 	.Bar {
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		grid-template-areas:
@@ -318,7 +318,7 @@ const shortDate = computed(() =>
  * switch share the top row, the plate takes the middle, and the sections are
  * spread across the bottom so each is an easy target for a thumb.
  */
-@media (max-width: 40rem) and (min-height: 32rem) {
+@media (max-width: 50rem) and (min-height: 32rem) {
 	.Bar {
 		grid-template-columns: minmax(0, 1fr) auto;
 		grid-template-areas:
@@ -347,6 +347,19 @@ const shortDate = computed(() =>
 	.Section {
 		padding-block: 0.35rem;
 		letter-spacing: 0.05em;
+	}
+}
+
+@media (max-width: 25rem) {
+	.Section {
+		font-size: clamp(0.66rem, 3.3vw, 0.8rem);
+		letter-spacing: 0;
+	}
+}
+
+@media (max-width: 50rem) and (max-height: 32rem) {
+	.Dateline span {
+		display: none;
 	}
 }
 

@@ -114,7 +114,7 @@ const to = (segment: Segment) => ({
 	gap: 0.5em;
 	min-width: 0;
 	padding: 0.3rem 0.45rem 0.25rem;
-	border-top: var(--spacing-size-rule) solid var(--rule);
+	border-top: var(--spacing-size-rule) solid var(--rule-strong);
 	color: var(--faint);
 	font-size: var(--typography_fluid-micro-font-size-micro-s);
 	letter-spacing: 0.1em;
@@ -127,7 +127,7 @@ const to = (segment: Segment) => ({
 }
 
 .Segment.Done {
-	border-top-color: color-mix(in oklab, var(--accent) 45%, var(--rule));
+	border-top-color: color-mix(in oklab, var(--accent) 55%, var(--rule-strong));
 	color: var(--muted);
 }
 

@@ -150,7 +150,7 @@ const rows = computed(() =>
 .Chart {
 	container: chart / inline-size;
 	/* Resolved where it is used, inside the chart, so `cqi` is the chart's width. */
-	--label-width: clamp(8rem, 28cqi, 15rem);
+	--label-width: min(13rem, 37cqi);
 	display: flex;
 	flex-direction: column;
 	gap: var(--spacing_fluid-tight-space-tight-l);
@@ -360,8 +360,8 @@ const rows = computed(() =>
 }
 
 @container chart (max-width: 34rem) {
-	.Chart {
-		--label-width: 0px;
+	.Axis {
+		margin-left: 0;
 	}
 
 	/* A phone has room for a label every other year. */

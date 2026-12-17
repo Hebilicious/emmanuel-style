@@ -273,11 +273,15 @@ body:not(.mouse-enabled) figure.Plate {
 
 body:not(.mouse-enabled) [role="dialog"],
 body:not(.mouse-enabled) [role="dialog"] *,
+body:not(.mouse-enabled) dialog,
+body:not(.mouse-enabled) dialog *,
 body:not(.mouse-enabled) .Overlay {
 	cursor: default;
 }
 
-body:not(.mouse-enabled) [role="dialog"] button {
+body:not(.mouse-enabled) [role="dialog"] button,
+body:not(.mouse-enabled) dialog button,
+body:not(.mouse-enabled) [data-prompt-trigger] {
 	cursor: pointer;
 }
 

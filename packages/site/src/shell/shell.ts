@@ -15,6 +15,7 @@ import { turn } from "./turns.js"
 /** The one dialog that can be open at a time. */
 export type Dialog =
 	| { readonly kind: "gate" }
+	| { readonly kind: "prompt"; readonly help?: boolean }
 	| { readonly kind: "zoom"; readonly src: string; readonly caption: string }
 	| { readonly kind: "project"; readonly name: string }
 
@@ -39,8 +40,6 @@ export interface Shell {
 	turnLabel: "pages" | "quotes"
 	/** The name of the element the cursor is on, for the status row. */
 	focus: string
-	/** Whether the prompt is open. */
-	prompt: boolean
 	/** Whether the reader asked for the mouse back. */
 	mouse: boolean
 	/** Whether the browser reports a network. */
@@ -99,7 +98,6 @@ export const createShell = (): Shell =>
 		position: null,
 		turnLabel: "pages",
 		focus: "",
-		prompt: false,
 		mouse: readMouse(),
 		online: typeof navigator === "undefined" ? true : navigator.onLine,
 		theme: readTheme(),

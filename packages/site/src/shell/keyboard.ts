@@ -67,8 +67,6 @@ const typing = (target: EventTarget | null): boolean =>
 export interface Keyboard {
 	/** Put the cursor on the screen just shown: where a turn said to land, or the first row. */
 	home(): void
-	/** Open the prompt, optionally with a command already run. */
-	openPrompt(command?: string): void
 }
 
 /** Where the cursor goes on the screen a turn brings in. */
@@ -91,11 +89,7 @@ const ARROWS: Readonly<Record<string, Heading>> = {
 	j: "down"
 }
 
-export const useKeyboard = (
-	shell: Shell,
-	router: Router,
-	prompt: { open(command?: string): void; close(): void }
-): Keyboard => {
+export const useKeyboard = (shell: Shell, router: Router): Keyboard => {
 	/** The place in reading order of the row last placed, for when it has gone. */
 	let index = 0
 	let landing: Landing | null = null
@@ -182,8 +176,8 @@ export const useKeyboard = (
 	}
 
 	const modeOf = (event: KeyboardEvent): KeyMode => {
-		if (typing(event.target)) return "typing"
 		const dialog = shell.dialog
+		if (dialog?.kind === "prompt" || typing(event.target)) return "typing"
 		if (dialog !== null) return dialog.kind === "zoom" ? "figure" : dialog.kind
 		return leader.is("armed") ? "leader" : "reading"
 	}
@@ -239,6 +233,12 @@ export const useKeyboard = (
 		},
 
 		reading: (key, event) => {
+			if (
+				(key === "Enter" || key === " ") &&
+				event.target instanceof HTMLElement &&
+				event.target.hasAttribute("data-prompt-trigger")
+			)
+				return false
 			const heading = ARROWS[key]
 			if (heading !== undefined) {
 				move(heading)
@@ -254,10 +254,10 @@ export const useKeyboard = (
 					return true
 				case "/":
 				case ":":
-					prompt.open()
+					shell.dialog = { kind: "prompt" }
 					return true
 				case "?":
-					prompt.open("help")
+					shell.dialog = { kind: "prompt", help: true }
 					return true
 				case "G":
 					placeAt(Number.MAX_SAFE_INTEGER)
@@ -282,9 +282,6 @@ export const useKeyboard = (
 				case "Enter":
 					follow()
 					return true
-				case "Escape":
-					if (shell.prompt) prompt.close()
-					return false
 				default:
 					return false
 			}
@@ -294,8 +291,8 @@ export const useKeyboard = (
 	const onKey = (event: KeyboardEvent) => {
 		if (event.key === "`" && event.ctrlKey) {
 			event.preventDefault()
-			if (shell.prompt) prompt.close()
-			else prompt.open()
+			if (shell.dialog?.kind === "prompt") shell.dialog = null
+			else if (shell.dialog === null) shell.dialog = { kind: "prompt" }
 			return
 		}
 		const mode = modeOf(event)
@@ -308,5 +305,5 @@ export const useKeyboard = (
 	onMounted(() => document.addEventListener("keydown", onKey))
 	onBeforeUnmount(() => document.removeEventListener("keydown", onKey))
 
-	return { home, openPrompt: (command?: string) => prompt.open(command) }
+	return { home }
 }

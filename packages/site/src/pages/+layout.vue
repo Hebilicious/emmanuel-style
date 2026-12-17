@@ -11,7 +11,7 @@
  * WebMCP tools. The theme class is applied by the inline script in `index.html`
  * before the first paint, so this only reacts to a later change.
  */
-import { onBeforeUnmount, onMounted, provide, ref, watch } from "vue"
+import { onBeforeUnmount, onMounted, provide, watch } from "vue"
 import { RouterView, useRoute, useRouter } from "vue-router"
 import Bar from "../components/Bar.vue"
 import Dock from "../components/Dock.vue"
@@ -19,6 +19,7 @@ import Furniture from "../components/Furniture.vue"
 import MouseGate from "../components/MouseGate.vue"
 import Press from "../components/Press.vue"
 import ProjectDialog from "../components/ProjectDialog.vue"
+import Prompt from "../components/Prompt.vue"
 import Wire from "../components/Wire.vue"
 import Zoom from "../components/Zoom.vue"
 import { useFootnotes } from "../shell/footnotes.js"
@@ -35,12 +36,8 @@ provide(SHELL, shell)
 
 const route = useRoute()
 const router = useRouter()
-const dock = ref<InstanceType<typeof Dock> | null>(null)
 
-const keyboard = useKeyboard(shell, router, {
-	open: (command) => dock.value?.open(command),
-	close: () => dock.value?.close()
-})
+const keyboard = useKeyboard(shell, router)
 usePointer(shell, router, useFootnotes(shell))
 const routeTurn = useRouteTurns(shell, router)
 
@@ -115,8 +112,9 @@ watch(
 			<Furniture />
 		</div>
 
-		<Dock ref="dock" />
+		<Dock />
 
+		<Prompt />
 		<MouseGate />
 		<ProjectDialog />
 		<Zoom />

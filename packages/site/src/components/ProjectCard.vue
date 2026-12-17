@@ -133,7 +133,7 @@ const compact = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1)
 .Plate {
 	position: relative;
 	overflow: hidden;
-	border: var(--spacing-size-hairline) solid var(--rule);
+	border: var(--spacing-size-hairline) solid var(--faint);
 	background: var(--sunk);
 	transition:
 		border-color 160ms linear,
@@ -141,11 +141,11 @@ const compact = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1)
 		box-shadow 320ms cubic-bezier(0.22, 0.6, 0.36, 1);
 }
 
-/* One line, always: on a narrow card the facts are cut rather than wrapped. */
+/* Keep each fact together on a narrow card. */
 .Kicker {
 	display: flex;
 	gap: 0 0.9em;
-	overflow: hidden;
+	flex-wrap: wrap;
 	white-space: nowrap;
 	margin-top: 0.2rem;
 	color: var(--muted);

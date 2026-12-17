@@ -152,7 +152,7 @@ const onFocusOut = (event: FocusEvent) => {
 	position: relative;
 	grid-area: 1 / 1;
 	overflow: hidden;
-	border: var(--spacing-size-hairline) solid var(--rule);
+	border: var(--spacing-size-hairline) solid var(--faint);
 	background: var(--sunk);
 	backface-visibility: hidden;
 }

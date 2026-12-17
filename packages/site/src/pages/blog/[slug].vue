@@ -248,6 +248,12 @@ watch(
 		display: none;
 	}
 
+	.Kicker {
+		letter-spacing: 0.04em;
+		column-gap: 0.4em;
+		font-size: var(--typography_fluid-micro-font-size-micro-s);
+	}
+
 	.Kicker :deep(.Favourite) {
 		margin-left: auto;
 	}

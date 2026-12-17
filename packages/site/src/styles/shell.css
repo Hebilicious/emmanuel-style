@@ -24,6 +24,13 @@
 	padding-top: env(safe-area-inset-top);
 }
 
+/* The pager uses integer clientWidth. A fractional gutter can clip its last hairline. */
+@supports (width: round(nearest, 1px, 1px)) {
+	.Terminal {
+		--shell-gutter: round(nearest, var(--spacing_fluid-gutter-space-gutter-s), 1px);
+	}
+}
+
 @media (min-width: 121rem) {
 	.Terminal {
 		border-inline: var(--spacing-size-hairline) solid var(--rule);

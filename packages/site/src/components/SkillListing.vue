@@ -80,7 +80,7 @@ const PROFILE = "https://www.linkedin.com/in/emmanuel-donnet"
 /* A row of the listing: its number, what the skill is, and the directory it is filed in. */
 .File {
 	display: grid;
-	grid-template-columns: auto minmax(0, auto) minmax(0, 1fr);
+	grid-template-columns: auto minmax(0, 1fr) minmax(0, 32%);
 	align-items: baseline;
 	gap: var(--spacing_fluid-tight-space-tight-m);
 	padding: 0.3rem 0.4rem;
@@ -96,19 +96,16 @@ const PROFILE = "https://www.linkedin.com/in/emmanuel-donnet"
 }
 
 .FileLine {
-	overflow: hidden;
-	color: var(--ink);
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	line-height: 1.35;
+	letter-spacing: normal;
 }
 
 .FileName {
-	overflow: hidden;
+	overflow-wrap: anywhere;
 	color: var(--faint);
 	font-size: var(--typography_fluid-micro-font-size-micro-m);
 	text-align: end;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	line-height: 1.35;
 }
 
 .Hire {

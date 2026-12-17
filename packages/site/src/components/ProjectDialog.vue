@@ -423,7 +423,9 @@ const fit = () => {
 	align-content: start;
 	gap: var(--spacing_fluid-tight-space-tight-l) var(--spacing_fluid-column-space-column-s);
 	min-height: 0;
-	overflow: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	overflow-wrap: anywhere;
 }
 
 .LeftPage,
@@ -522,7 +524,7 @@ const fit = () => {
 	padding: 0 0.45em;
 	border: var(--spacing-size-hairline) solid var(--rule-strong);
 	color: var(--muted);
-	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
 	letter-spacing: 0.08em;
 	line-height: 1.7;
 	text-transform: uppercase;
@@ -635,7 +637,7 @@ const fit = () => {
 
 .Links a {
 	display: grid;
-	grid-template-columns: 6.5em minmax(0, 1fr) auto;
+	grid-template-columns: 7em minmax(0, 1fr) auto;
 	align-items: baseline;
 	gap: var(--spacing_fluid-tight-space-tight-s);
 	padding-block: 0.3rem;
@@ -652,7 +654,7 @@ const fit = () => {
 
 .LinkDate {
 	color: var(--faint);
-	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
@@ -700,8 +702,6 @@ const fit = () => {
 
 	.Body {
 		grid-template-columns: minmax(0, 1fr);
-		overflow-y: auto;
-		overscroll-behavior: contain;
 	}
 
 	.Title {
@@ -717,7 +717,12 @@ const fit = () => {
 	}
 
 	.Facts > div {
-		grid-template-columns: 7em minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.15rem;
+	}
+
+	.LinkLabel {
+		white-space: normal;
 	}
 }
 

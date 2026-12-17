@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The dock: the status row, and the prompt under it.
+ * The dock: the status row and the button that opens the prompt.
  *
  * The status row is a terminal's mode line. It says where the reader is (the
  * page of the screen, the row the cursor is on), what the keys do, and whether
@@ -10,21 +10,14 @@
  * The page counter is also a control. Its arrows are buttons, so a reader with a
  * mouse or a phone can turn the page the keyboard turns with `n` and `p`.
  */
-import { computed, ref } from "vue"
+import { computed } from "vue"
 import { useShell } from "../shell/shell.js"
-import Prompt from "./Prompt.vue"
 
 const shell = useShell()
-const prompt = ref<InstanceType<typeof Prompt> | null>(null)
 const year = new Date().getFullYear()
 
 const pages = computed(() => shell.position)
 const many = computed(() => (pages.value?.total ?? 1) > 1)
-
-defineExpose({
-	open: (command?: string) => prompt.value?.open(command),
-	close: () => prompt.value?.close()
-})
 </script>
 
 <template>
@@ -45,14 +38,33 @@ defineExpose({
 				><span class="Word"> {{ shell.turnLabel }}</span>
 				<span class="Dot">·</span>
 				<span class="Key">↵</span><span class="Word"> open</span>
-				<span class="Dot">·</span>
-				<span class="Key">/</span><span class="Word"> prompt</span>
 			</span>
 
+			<button
+				type="button"
+				class="Search"
+				data-prompt-trigger
+				aria-label="Search and commands"
+				aria-haspopup="dialog"
+				aria-keyshortcuts="/"
+				@click="shell.dialog = { kind: 'prompt' }">
+				<svg
+					viewBox="0 0 16 16"
+					width="14"
+					height="14"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					aria-hidden="true">
+					<circle cx="6.5" cy="6.5" r="4.75" />
+					<path d="M10 10L15 15" />
+				</svg>
+				Search
+				<span class="Key" aria-hidden="true">/</span>
+			</button>
+
 			<span class="Cell End">
-				<span class="Focus" aria-live="polite">
-					<template v-if="shell.focus"><span class="Faint">focus</span> {{ shell.focus }}</template>
-				</span>
+				<span class="Focus" aria-live="polite" :title="shell.focus">{{ shell.focus }}</span>
 
 				<span v-if="many" class="Pages" role="group" aria-label="Pages">
 					<button
@@ -86,8 +98,6 @@ defineExpose({
 				</span>
 			</span>
 		</div>
-
-		<Prompt ref="prompt" />
 	</div>
 </template>
 
@@ -131,11 +141,35 @@ defineExpose({
 	color: var(--faint);
 }
 
+.Search {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	height: 1.75rem;
+	padding-inline: 0.65em;
+	border: var(--spacing-size-hairline) solid var(--faint);
+	color: var(--accent);
+}
+
+.Search:hover,
+.Search:focus-visible {
+	border-color: var(--accent);
+	background: var(--sunk);
+}
+
+.Search .Key {
+	border: 0;
+	border-left: var(--spacing-size-hairline) solid var(--faint);
+	padding: 0 0 0 0.5em;
+	min-width: 0;
+	line-height: 1;
+}
+
 .Key {
 	display: inline-block;
 	min-width: 1.5em;
 	padding: 0 0.3em;
-	border: var(--spacing-size-hairline) solid var(--rule);
+	border: var(--spacing-size-hairline) solid var(--faint);
 	border-bottom-width: 2px;
 	color: var(--muted);
 	text-align: center;
@@ -158,7 +192,7 @@ defineExpose({
 /* What Enter would follow. A fixed width keeps the row from shifting as it changes. */
 .Focus {
 	display: inline-block;
-	width: 26ch;
+	width: 34ch;
 	overflow: hidden;
 	color: var(--ink);
 	text-overflow: ellipsis;
@@ -190,14 +224,15 @@ defineExpose({
 	place-items: center;
 	width: 1.6rem;
 	height: 1.4rem;
-	border: var(--spacing-size-hairline) solid var(--rule);
+	border: var(--spacing-size-hairline) solid var(--faint);
 	color: var(--accent);
 	font-size: 1rem;
 	line-height: 1;
 }
 
 .Turn:disabled {
-	color: var(--rule);
+	color: var(--faint);
+	border-style: dashed;
 	cursor: default;
 }
 
@@ -228,28 +263,32 @@ defineExpose({
  * The legend shortens as the row narrows rather than being cut: first the words go,
  * leaving the keys. Below that it is for a keyboard, and a phone has none.
  */
-@media (max-width: 110rem) {
-	.Focus {
-		width: 20ch;
+@media (max-width: 89rem) {
+	.Count {
+		min-width: 6ch;
 	}
-}
 
-@media (max-width: 86rem) {
 	.Word {
 		display: none;
 	}
 }
 
-@media (max-width: 72rem) {
+@media (max-width: 74rem) {
 	.Hint {
-		visibility: hidden;
+		display: none;
 	}
 }
 
 @media (max-width: 60rem) {
-	.Hint,
-	.Focus,
-	.Word {
+	.Focus {
+		display: none;
+	}
+
+	.Search {
+		height: 1.9rem;
+	}
+
+	.Search .Key {
 		display: none;
 	}
 
@@ -270,11 +309,14 @@ defineExpose({
 	}
 }
 
-/* A narrow phone: the lamp says it, and the year goes, so the page count is never cut. */
-@media (max-width: 27rem) {
-	.NetWord,
-	.Brand .Dot,
-	.Brand .Dot + span {
+@media (max-width: 36rem) {
+	.Brand {
+		display: none;
+	}
+}
+
+@media (max-width: 24rem) {
+	.NetWord {
 		display: none;
 	}
 }

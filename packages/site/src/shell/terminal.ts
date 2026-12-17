@@ -107,15 +107,20 @@ export const COMMANDS = [
 ] as const
 
 export const HELP = [
-	"cd <dir>      open a section           ls [dir]       list a directory",
-	"cat <file>    print a file             grep <pat>     search everything",
-	"open [path]   open a page              pwd            print the directory",
-	"theme [l|d]   switch the theme         mouse [on|off] the mouse gate",
-	"help · clear · exit       Tab completes · ↑ ↓ history · Esc closes"
+	"cd <dir>     Open a section",
+	"ls [dir]     List a directory",
+	"cat <file>   Print a file",
+	"grep <pat>   Search the site",
+	"open [path]  Open a page",
+	"pwd          Show directory",
+	"theme [l|d]  Switch theme",
+	"mouse on|off Set mouse mode",
+	"clear        Clear output",
+	"exit         Close prompt",
+	"",
+	"Tab completes · ↑ ↓ history",
+	"PgUp/PgDn scroll · Esc closes"
 ].join("\n")
-
-/** The longest output the prompt shows; the rest is summarised rather than scrolled. */
-export const MAX_LINES = 14
 
 /** Normalise a path against the working directory, the way a shell would. */
 export const resolvePath = (cwd: string, target: string): string => {
@@ -127,12 +132,6 @@ export const resolvePath = (cwd: string, target: string): string => {
 		else parts.push(part)
 	}
 	return `/${parts.join("/")}`
-}
-
-const clip = (lines: readonly string[]): string => {
-	if (lines.length <= MAX_LINES) return lines.join("\n")
-	const shown = lines.slice(0, MAX_LINES - 1)
-	return [...shown, `… ${lines.length - shown.length} more lines`].join("\n")
 }
 
 const roleFile = (role: IndexRole) => `${role.id}.txt`
@@ -184,16 +183,16 @@ const cat = (index: TerminalIndex, cwd: string, target: string): string => {
 			return `cat: ${target}: is a directory`
 		case "article": {
 			const { article } = found
-			return clip([
+			return [
 				`# ${article.title}`,
 				`${article.date}  ${article.tags.map((tag) => `#${tag}`).join(" ")}`,
 				"",
 				article.description,
 				"",
-				...article.body.slice(0, 6),
+				...article.body,
 				"",
 				`open blog/${article.slug}.md to read it`
-			])
+			].join("\n")
 		}
 		case "project": {
 			const { project } = found
@@ -211,7 +210,7 @@ const cat = (index: TerminalIndex, cwd: string, target: string): string => {
 		}
 		case "skill": {
 			const { skill } = found
-			return clip([
+			return [
 				"---",
 				`name: ${skill.name}`,
 				`description: ${skill.description}`,
@@ -226,7 +225,7 @@ const cat = (index: TerminalIndex, cwd: string, target: string): string => {
 				"## For example",
 				skill.roles.join(" · "),
 				skill.evidence.map((name) => `library/${name}.txt`).join("  ")
-			])
+			].join("\n")
 		}
 		case "role": {
 			const { role } = found
@@ -263,7 +262,7 @@ const grep = (index: TerminalIndex, args: readonly string[]): string => {
 		const path = `blog/${article.slug}.md`
 		if (namesOnly) hits.push(path)
 		else {
-			for (const { line, number } of matching.slice(0, 4)) {
+			for (const { line, number } of matching) {
 				const at = line.search(expression)
 				const start = Math.max(0, at - 24)
 				const end = start + 64
@@ -302,7 +301,7 @@ const grep = (index: TerminalIndex, args: readonly string[]): string => {
 				: `experience/${roleFile(role)}: ${role.title}, ${role.company}`
 		)
 	}
-	return hits.length > 0 ? clip(hits) : `grep: ${pattern}: no matches`
+	return hits.length > 0 ? hits.join("\n") : `grep: ${pattern}: no matches`
 }
 
 /** Run one line. */
@@ -323,7 +322,7 @@ export const run = (line: string, cwd: string, index: TerminalIndex): Result => 
 				return { output: found ? arg : `ls: ${arg}: no such file or directory`, cwd }
 			}
 			return {
-				output: names.length === 0 ? "" : clip([...names].sort((a, b) => a.localeCompare(b))),
+				output: names.sort((a, b) => a.localeCompare(b)).join("\n"),
 				cwd
 			}
 		}
