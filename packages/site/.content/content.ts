@@ -8,7 +8,7 @@
 export const site = {
 	"name": "Emmanuel",
 	"tagline": "Software engineer. Notes on the tools, the science and the history.",
-	"date": "2026-12-09",
+	"date": "2026-12-17",
 	"sections": [
 		{
 			"slug": "projects",
@@ -5079,7 +5079,7 @@ export const roles = [
 		"highlights": [
 			"Built the web apps, backends and APIs end to end.",
 			"Wrote and published the SDKs and CLIs developers use to bridge to and build on Zeko.",
-			"Designed the infrastructure and migrated it to Cloudflare.",
+			"Designed the infrastructure as code across Terraform, NixOS, Wrangler and Northflank, and migrated it to Cloudflare.",
 			"Led the team's move to agentic development: Linear-based workflows from issue to merged PR, shared agent context, evals, verification and review.",
 			"Set up Sentry error reporting and the bug triage loop.",
 			"Worked on OCaml protocol code, smart contracts and ZK circuits."
@@ -5088,6 +5088,10 @@ export const roles = [
 			"TypeScript",
 			"Nuxt",
 			"Cloudflare",
+			"Terraform",
+			"NixOS",
+			"Wrangler",
+			"Northflank",
 			"OCaml",
 			"ZK circuits",
 			"Sentry",
@@ -5800,7 +5804,7 @@ export const skills = [
 ]
 
 /** A hash of everything above, so a cache written from older content can be told apart. */
-export const version = "21fc604201f1"
+export const version = "a8dd81e94768"
 
 export const content = { site, shelves, posts, roles, schools, skills, version }
 

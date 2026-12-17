@@ -66,12 +66,24 @@ export const roles: Role[] = [
 		highlights: [
 			"Built the web apps, backends and APIs end to end.",
 			"Wrote and published the SDKs and CLIs developers use to bridge to and build on Zeko.",
-			"Designed the infrastructure and migrated it to Cloudflare.",
+			"Designed the infrastructure as code across Terraform, NixOS, Wrangler and Northflank, and migrated it to Cloudflare.",
 			"Led the team's move to agentic development: Linear-based workflows from issue to merged PR, shared agent context, evals, verification and review.",
 			"Set up Sentry error reporting and the bug triage loop.",
 			"Worked on OCaml protocol code, smart contracts and ZK circuits."
 		],
-		stack: ["TypeScript", "Nuxt", "Cloudflare", "OCaml", "ZK circuits", "Sentry", "Linear"],
+		stack: [
+			"TypeScript",
+			"Nuxt",
+			"Cloudflare",
+			"Terraform",
+			"NixOS",
+			"Wrangler",
+			"Northflank",
+			"OCaml",
+			"ZK circuits",
+			"Sentry",
+			"Linear"
+		],
 		library: ["zeko"]
 	},
 	{
