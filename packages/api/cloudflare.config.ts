@@ -33,7 +33,7 @@ export default defineConfig({
 		},
 		env: {
 			ALLOWED_ORIGINS: bindings.text(
-				"https://emmanuel.style,http://localhost:4321,http://localhost:4399,http://localhost:4400"
+				"https://emmanuel.style,https://*-emmanuel-style.hebilicious.workers.dev,http://localhost:4321,http://localhost:4399,http://localhost:4400"
 			),
 			FAVOURITES: bindings.durableObject({
 				worker: "emmanuel-style-api",
