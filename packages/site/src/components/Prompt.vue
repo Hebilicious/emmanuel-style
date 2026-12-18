@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /**
- * The prompt: a command line over the site.
+ * The prompt: a floating command bar over the bottom of the site.
  *
- * A native modal keeps focus here and the page underneath at its original size.
- * The line stays in place while the results and completions scroll below it.
+ * A native modal keeps focus here and the page underneath at its original size
+ * without darkening or hiding the reading pane. Results and completions grow
+ * upward above the input line, capped in height so the page stays visible.
  *
  * The commands are `shell/terminal.ts`; this component reads the index they run
  * over through Flamme, keeps the history, and carries out what a command asks.
@@ -169,6 +170,8 @@ watch(
 			if (!viewport) return
 			element.style.top = `${viewport.offsetTop}px`
 			element.style.height = `${viewport.height}px`
+			const keyboardOpen = window.innerHeight - viewport.height > 120
+			element.dataset["keyboard"] = keyboardOpen ? "true" : "false"
 		}
 		fit()
 		viewport?.addEventListener("resize", fit)
@@ -181,6 +184,7 @@ watch(
 			viewport?.removeEventListener("scroll", fit)
 			element.style.top = ""
 			element.style.height = ""
+			delete element.dataset["keyboard"]
 			element.close()
 			matches.value = []
 			line.value = ""
@@ -195,7 +199,7 @@ watch(
 	<Teleport to="body">
 		<dialog
 			ref="dialog"
-			class="Overlay Console"
+			class="Console"
 			aria-modal="true"
 			data-prompt
 			aria-labelledby="prompt-title"
@@ -203,9 +207,33 @@ watch(
 			@click.self="close">
 			<section class="Sheet CommandSheet">
 				<header class="Heading">
-					<h2 id="prompt-title" class="Overline label">Search &amp; commands</h2>
+					<div class="HeadingLead">
+						<h2 id="prompt-title" class="Overline label">Prompt</h2>
+						<div v-if="!output && matches.length === 0" class="Examples" aria-label="Examples">
+							<button
+								v-for="example of ['help', 'ls', 'grep plato']"
+								:key="example"
+								type="button"
+								class="Example"
+								@click="onSubmit(example)">
+								{{ example }}
+							</button>
+						</div>
+					</div>
 					<button type="button" class="Close" @click="close"><kbd>esc</kbd> Close</button>
 				</header>
+
+				<div v-if="matches.length > 0 || output" ref="results" class="Results">
+					<ul v-if="matches.length > 0" class="Matches" aria-label="Completions">
+						<li v-for="(match, i) of matches" :key="match">
+							<button type="button" class="Match" :data-active="i === active" @click="accept(i)">
+								{{ match }}
+							</button>
+						</li>
+					</ul>
+					<pre v-else-if="output" class="Out" role="status">{{ output }}</pre>
+				</div>
+
 				<form class="Line" @submit.prevent="onSubmit()">
 					<label class="visually-hidden" for="prompt-input">Command</label>
 					<span class="Where" aria-hidden="true">{{ cwd }}</span>
@@ -222,31 +250,11 @@ watch(
 						autocorrect="off"
 						spellcheck="false"
 						enterkeyhint="go"
-						placeholder="Try grep plato"
+						placeholder="help · ls · grep plato"
 						@input="onInput"
 						@keydown="onKeydown" />
 					<button class="Run" type="submit" aria-label="Run command">Run ↵</button>
 				</form>
-				<div ref="results" class="Results">
-					<ul v-if="matches.length > 0" class="Matches" aria-label="Completions">
-						<li v-for="(match, i) of matches" :key="match">
-							<button type="button" class="Match" :data-active="i === active" @click="accept(i)">
-								{{ match }}
-							</button>
-						</li>
-					</ul>
-					<pre v-else-if="output" class="Out" role="status">{{ output }}</pre>
-					<div v-else class="Matches">
-						<button
-							v-for="example of ['help', 'ls', 'grep plato']"
-							:key="example"
-							type="button"
-							class="Match"
-							@click="onSubmit(example)">
-							{{ example }}
-						</button>
-					</div>
-				</div>
 			</section>
 		</dialog>
 	</Teleport>
@@ -257,31 +265,52 @@ watch(
 	display: none;
 }
 
+/* Float near the bottom over the clear page: no scrim, no blur, no layout shift. */
 .Console {
+	position: fixed;
+	inset: 0;
+	z-index: 30;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	align-items: end;
+	justify-items: center;
 	width: 100%;
 	height: 100dvh;
 	max-width: none;
 	max-height: none;
 	margin: 0;
-	padding: min(14dvh, 8rem) var(--spacing_fluid-gutter-space-gutter-s)
-		var(--spacing_fluid-tight-space-tight-l);
+	padding: var(--spacing_fluid-tight-space-tight-l) var(--spacing_fluid-gutter-space-gutter-s)
+		calc(3.75rem + env(safe-area-inset-bottom));
 	border: 0;
+	background: transparent;
 	color: var(--ink);
-	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-	align-items: start;
 }
 
 .Console::backdrop {
 	background: transparent;
 }
 
+.Console[data-keyboard="true"] {
+	padding-bottom: var(--spacing_fluid-tight-space-tight-s);
+}
+
 .CommandSheet {
 	width: min(100%, 48rem);
+	max-height: min(46dvh, 24rem);
 	min-height: 0;
+	gap: var(--spacing_fluid-tight-space-tight-s);
+	padding: var(--spacing_fluid-tight-space-tight-m);
+	border: var(--spacing-size-rule) double var(--rule-strong);
+	background: var(--surface);
+	box-shadow:
+		0 0 0 var(--spacing-size-hairline) var(--paper),
+		0 0.75rem 2.5rem rgb(0 0 0 / 42%);
 	font-size: var(--typography_fluid-micro-font-size-micro-m);
 }
 
 .Heading,
+.HeadingLead,
+.Examples,
 .Line,
 .Close {
 	display: flex;
@@ -291,10 +320,38 @@ watch(
 
 .Heading {
 	justify-content: space-between;
+	gap: var(--spacing_fluid-tight-space-tight-m);
+}
+
+.HeadingLead {
+	min-width: 0;
+	flex-wrap: wrap;
+	gap: 0.35rem var(--spacing_fluid-tight-space-tight-m);
+}
+
+.Examples {
+	flex-wrap: wrap;
+	gap: 0.35rem;
+}
+
+.Example {
+	padding: 0.12em 0.55em;
+	border: var(--spacing-size-hairline) solid var(--rule-strong);
+	color: var(--muted);
+	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	line-height: 1.45;
+}
+
+.Example:hover,
+.Example:focus-visible {
+	background: var(--sunk);
+	border-color: var(--accent);
+	color: var(--accent);
 }
 
 .Close,
 .Run {
+	flex: none;
 	color: var(--muted);
 	font-size: var(--typography_fluid-micro-font-size-micro-s);
 	letter-spacing: 0.1em;
@@ -314,7 +371,7 @@ watch(
 
 .Line {
 	flex: none;
-	padding: 0.35rem 0.35rem 0.35rem var(--spacing_fluid-tight-space-tight-m);
+	padding: 0.3rem 0.3rem 0.3rem var(--spacing_fluid-tight-space-tight-m);
 	border: var(--spacing-size-hairline) solid var(--faint);
 	background: var(--paper);
 	font-size: 1rem;
@@ -351,12 +408,16 @@ watch(
 }
 
 .Run {
-	padding: 0.45rem 0.7rem;
+	padding: 0.4rem 0.65rem;
 	background: var(--accent);
 	color: var(--accent-ink);
 }
 
 .Results {
+	min-height: 0;
+	max-height: min(32dvh, 16rem);
+	padding-top: var(--spacing_fluid-tight-space-tight-xs);
+	border-top: var(--spacing-size-hairline) solid var(--rule);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	overflow-wrap: anywhere;
@@ -364,6 +425,7 @@ watch(
 
 .Out {
 	font: inherit;
+	line-height: 1.5;
 	white-space: pre-wrap;
 }
 
@@ -379,7 +441,7 @@ watch(
 }
 
 .Match {
-	padding: 0.35em 0.75em;
+	padding: 0.3em 0.7em;
 	border: var(--spacing-size-hairline) solid var(--faint);
 	color: var(--muted);
 }
@@ -394,12 +456,16 @@ watch(
 @media (max-width: 40rem), (max-height: 32rem) {
 	.Console {
 		padding: max(var(--spacing_fluid-tight-space-tight-m), env(safe-area-inset-top))
-			var(--spacing_fluid-tight-space-tight-m)
-			max(var(--spacing_fluid-tight-space-tight-m), env(safe-area-inset-bottom));
+			var(--spacing_fluid-tight-space-tight-m) calc(3.4rem + env(safe-area-inset-bottom));
 	}
 
 	.CommandSheet {
-		padding: var(--spacing_fluid-tight-space-tight-m);
+		max-height: min(52dvh, 22rem);
+		padding: var(--spacing_fluid-tight-space-tight-s) var(--spacing_fluid-tight-space-tight-m);
+	}
+
+	.Results {
+		max-height: min(34dvh, 14rem);
 	}
 
 	.Close kbd {
@@ -407,7 +473,7 @@ watch(
 	}
 
 	.Close {
-		padding-block: 0.35rem;
+		padding-block: 0.25rem;
 	}
 
 	.Where {
