@@ -109,4 +109,23 @@ describe("terminal", () => {
 		expect(complete("cat blog/h", "/", index)).toEqual(["blog/hyper-anabasis.md"])
 		expect(complete("cat h", "/blog", index)).toEqual(["hyper-anabasis.md", "home/"])
 	})
+
+	it("keeps long output available to scroll in the prompt", () => {
+		const body = Array.from({ length: 25 }, (_, i) => `line ${i}`)
+		const articles = index.articles.map((article) => ({ ...article, body }))
+		const projects = body.map((_, i) => ({ ...index.projects[0]!, name: `project-${i}` }))
+		const long = { ...index, articles, projects }
+		expect(run("cat hyper-anabasis", "/", long).output).toContain(body.join("\n"))
+		expect(run("grep line", "/", long).output).toContain("line 24")
+		expect(run("ls library", "/", long).output.split("\n")).toHaveLength(projects.length)
+	})
+
+	it("offers prompt controls and reports their actions", () => {
+		expect(complete("theme ", "/", index)).toEqual(["light", "dark"])
+		expect(complete("mouse o", "/", index)).toEqual(["on", "off"])
+		expect(run("theme light", "/", index).action).toEqual({ kind: "theme", theme: "light" })
+		expect(run("mouse off", "/", index).action).toEqual({ kind: "mouse", on: false })
+		expect(run("clear", "/", index).action).toEqual({ kind: "clear" })
+		expect(run("exit", "/", index).action).toEqual({ kind: "exit" })
+	})
 })

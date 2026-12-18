@@ -382,7 +382,7 @@ const roleLink = (company: string) => {
 .Steps {
 	display: flex;
 	flex-direction: column;
-	gap: 0.55rem;
+	gap: min(0.55rem, 0.9vh);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -424,7 +424,7 @@ const roleLink = (company: string) => {
 	padding: 0 0.45em;
 	border: var(--spacing-size-hairline) solid var(--rule-strong);
 	color: var(--muted);
-	font-size: var(--typography_fluid-micro-font-size-micro-s);
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
 	letter-spacing: 0.08em;
 	line-height: 1.8;
 	text-transform: uppercase;
@@ -466,12 +466,12 @@ const roleLink = (company: string) => {
 
 .EvidenceLabel {
 	flex: none;
-	min-width: 10.5em;
+	min-width: 10em;
 	white-space: nowrap;
 	align-self: center;
 	color: var(--faint);
-	font-size: var(--typography_fluid-micro-font-size-micro-s);
-	letter-spacing: 0.14em;
+	font-size: var(--typography_fluid-micro-font-size-micro-m);
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
 

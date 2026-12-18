@@ -145,7 +145,7 @@ export const usePointer = (
 
 		const target = event.target as Element | null
 		// The dialogs are the way out, so a click inside one always works.
-		if (target?.closest("[role='dialog']")) return
+		if (target?.closest("[role='dialog'], dialog, [data-prompt-trigger]")) return
 
 		if (target?.closest(GATED)) {
 			event.preventDefault()

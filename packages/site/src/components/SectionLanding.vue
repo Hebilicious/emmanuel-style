@@ -269,10 +269,10 @@ withDefaults(
 
 .CtaDetail {
 	grid-area: detail;
-	overflow: hidden;
 	font-size: var(--typography_fluid-content-font-size-s);
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	line-height: 1.45;
+	text-wrap: pretty;
+	overflow-wrap: anywhere;
 }
 
 .CtaArrow {

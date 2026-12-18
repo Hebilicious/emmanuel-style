@@ -115,14 +115,14 @@
 --spacing-size-hairline: 0.0625rem;
 --spacing-size-rule: 0.1875rem;
 /*____ Typography ____*/
---typography_fluid-micro-font-size-micro-l: clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem);
---typography_fluid-micro-font-size-micro-m: clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem);
---typography_fluid-micro-font-size-micro-s: clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem);
+--typography_fluid-micro-font-size-micro-l: clamp(0.9109rem, 0.8626rem + 0.2415vw, 1.08rem);
+--typography_fluid-micro-font-size-micro-m: clamp(0.8281rem, 0.8076rem + 0.1027vw, 0.9rem);
+--typography_fluid-micro-font-size-micro-s: clamp(0.7528rem, 0.7342rem + 0.0933vw, 0.8182rem);
 --typography_fluid-micro-font-size-micro-pow-min-width: 20;
 --typography_fluid-micro-font-size-micro-pow-max-width: 90;
---typography_fluid-micro-font-size-micro-pow-min-font-size: 0.75;
---typography_fluid-micro-font-size-micro-pow-max-font-size: 0.875;
---typography_fluid-micro-font-size-micro-pow-min-type-scale: 1.2;
+--typography_fluid-micro-font-size-micro-pow-min-font-size: 0.828125;
+--typography_fluid-micro-font-size-micro-pow-max-font-size: 0.9;
+--typography_fluid-micro-font-size-micro-pow-min-type-scale: 1.1;
 --typography_fluid-micro-font-size-micro-pow-max-type-scale: 1.2;
 --typography_fluid-micro-font-size-micro-pow-progress: clamp(0rem, (100vw - var(--typography_fluid-micro-font-size-micro-pow-min-width) * 1rem) / (var(--typography_fluid-micro-font-size-micro-pow-max-width) - var(--typography_fluid-micro-font-size-micro-pow-min-width)), 1rem);
 --typography_fluid-micro-font-size-micro-pow-at-min: calc(var(--typography_fluid-micro-font-size-micro-pow-min-font-size) * (1rem - var(--typography_fluid-micro-font-size-micro-pow-progress)));
@@ -175,8 +175,8 @@
   /* colors */
   --paper: var(--palette-neutral-50);
   --ink: var(--palette-neutral-900);
-  --muted: var(--palette-neutral-600);
-  --faint: var(--palette-neutral-500);
+  --muted: var(--palette-neutral-700);
+  --faint: var(--palette-neutral-600);
   --rule: var(--palette-neutral-300);
   --rule-strong: var(--palette-neutral-800);
   --surface: var(--palette-neutral-100);
@@ -199,8 +199,8 @@
   /* colors */
   --paper: var(--palette-neutral-950);
   --ink: var(--palette-neutral-50);
-  --muted: var(--palette-neutral-300);
-  --faint: var(--palette-neutral-400);
+  --muted: var(--palette-neutral-200);
+  --faint: var(--palette-neutral-300);
   --rule: var(--palette-neutral-700);
   --rule-strong: var(--palette-neutral-400);
   --surface: var(--palette-neutral-900);

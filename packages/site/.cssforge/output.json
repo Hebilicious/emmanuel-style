@@ -390,13 +390,13 @@
         },
         "muted": {
           "key": "--muted",
-          "value": "var(--palette-neutral-600)",
-          "variable": "--muted: var(--palette-neutral-600);"
+          "value": "var(--palette-neutral-700)",
+          "variable": "--muted: var(--palette-neutral-700);"
         },
         "faint": {
           "key": "--faint",
-          "value": "var(--palette-neutral-500)",
-          "variable": "--faint: var(--palette-neutral-500);"
+          "value": "var(--palette-neutral-600)",
+          "variable": "--faint: var(--palette-neutral-600);"
         },
         "rule": {
           "key": "--rule",
@@ -494,13 +494,13 @@
         },
         "muted": {
           "key": "--muted",
-          "value": "var(--palette-neutral-300)",
-          "variable": "--muted: var(--palette-neutral-300);"
+          "value": "var(--palette-neutral-200)",
+          "variable": "--muted: var(--palette-neutral-200);"
         },
         "faint": {
           "key": "--faint",
-          "value": "var(--palette-neutral-400)",
-          "variable": "--faint: var(--palette-neutral-400);"
+          "value": "var(--palette-neutral-300)",
+          "variable": "--faint: var(--palette-neutral-300);"
         },
         "rule": {
           "key": "--rule",
@@ -751,18 +751,18 @@
   "typography_fluid": {
     "micro@l": {
       "key": "--typography_fluid-micro-font-size-micro-l",
-      "value": "clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem)",
-      "variable": "--typography_fluid-micro-font-size-micro-l: clamp(0.9rem, 0.8571rem + 0.2143vw, 1.05rem);"
+      "value": "clamp(0.9109rem, 0.8626rem + 0.2415vw, 1.08rem)",
+      "variable": "--typography_fluid-micro-font-size-micro-l: clamp(0.9109rem, 0.8626rem + 0.2415vw, 1.08rem);"
     },
     "micro@m": {
       "key": "--typography_fluid-micro-font-size-micro-m",
-      "value": "clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem)",
-      "variable": "--typography_fluid-micro-font-size-micro-m: clamp(0.75rem, 0.7143rem + 0.1786vw, 0.875rem);"
+      "value": "clamp(0.8281rem, 0.8076rem + 0.1027vw, 0.9rem)",
+      "variable": "--typography_fluid-micro-font-size-micro-m: clamp(0.8281rem, 0.8076rem + 0.1027vw, 0.9rem);"
     },
     "micro@s": {
       "key": "--typography_fluid-micro-font-size-micro-s",
-      "value": "clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem)",
-      "variable": "--typography_fluid-micro-font-size-micro-s: clamp(0.625rem, 0.5952rem + 0.1488vw, 0.7292rem);"
+      "value": "clamp(0.7528rem, 0.7342rem + 0.0933vw, 0.8182rem)",
+      "variable": "--typography_fluid-micro-font-size-micro-s: clamp(0.7528rem, 0.7342rem + 0.0933vw, 0.8182rem);"
     },
     "micro": {
       "pow": {
@@ -778,18 +778,18 @@
         },
         "min-font-size": {
           "key": "--typography_fluid-micro-font-size-micro-pow-min-font-size",
-          "value": "0.75",
-          "variable": "--typography_fluid-micro-font-size-micro-pow-min-font-size: 0.75;"
+          "value": "0.828125",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-min-font-size: 0.828125;"
         },
         "max-font-size": {
           "key": "--typography_fluid-micro-font-size-micro-pow-max-font-size",
-          "value": "0.875",
-          "variable": "--typography_fluid-micro-font-size-micro-pow-max-font-size: 0.875;"
+          "value": "0.9",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-max-font-size: 0.9;"
         },
         "min-type-scale": {
           "key": "--typography_fluid-micro-font-size-micro-pow-min-type-scale",
-          "value": "1.2",
-          "variable": "--typography_fluid-micro-font-size-micro-pow-min-type-scale: 1.2;"
+          "value": "1.1",
+          "variable": "--typography_fluid-micro-font-size-micro-pow-min-type-scale: 1.1;"
         },
         "max-type-scale": {
           "key": "--typography_fluid-micro-font-size-micro-pow-max-type-scale",

@@ -73,8 +73,8 @@ const boxOf = (rect: DOMRect | null): Box | null =>
 
 /** The portrait's plate: the copy of it that shows, on the leaf it is on. */
 const reliefOf = (): PressFrame["relief"] => {
-	// A dialog or the prompt over the page covers the plate.
-	if (shell.dialog !== null) return null
+	// A full-screen dialog over the page covers the plate; the floating prompt sits at the bottom.
+	if (shell.dialog !== null && shell.dialog.kind !== "prompt") return null
 	for (const element of document.querySelectorAll<HTMLElement>(".Page [data-relief]")) {
 		const rect = shown(element)
 		const whole = element.getBoundingClientRect()

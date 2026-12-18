@@ -80,7 +80,7 @@ const toggle = async () => {
 	align-items: center;
 	gap: 0.45em;
 	padding: 0.2em 0.6em;
-	border: var(--spacing-size-hairline) solid var(--rule);
+	border: var(--spacing-size-hairline) solid var(--faint);
 	color: var(--muted);
 	font-size: var(--typography_fluid-micro-font-size-micro-m);
 	font-variant-numeric: tabular-nums;

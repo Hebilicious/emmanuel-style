@@ -35,7 +35,7 @@ const shell = useShell()
 	width: 2rem;
 	height: 1.6rem;
 	padding: 0;
-	border: var(--spacing-size-hairline) solid var(--rule);
+	border: var(--spacing-size-hairline) solid var(--faint);
 	color: var(--muted);
 	font: inherit;
 	line-height: 1;

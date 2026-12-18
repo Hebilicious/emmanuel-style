@@ -32,15 +32,13 @@ const left = computed(() => {
 })
 
 const two = (value: number) => String(value).padStart(2, "0")
-const running = computed(() => {
+const sheet = computed(() => {
 	const position = shell.position
-	const sheet =
-		position === null
-			? ""
-			: position.counted
-				? ` · sheet ${two(position.current)} of ${two(position.total)}`
-				: ` · sheet ${two(position.current)}`
-	return `emmanuel.style · earth edition · ${sectionOf(route.path).dateline}${sheet}`
+	return position === null
+		? ""
+		: position.counted
+			? ` · sheet ${two(position.current)} of ${two(position.total)}`
+			: ` · sheet ${two(position.current)}`
 })
 </script>
 
@@ -54,13 +52,19 @@ const running = computed(() => {
 		<span class="Pile Read" :style="{ '--edges': read }"></span>
 		<span class="Pile Ahead" :style="{ '--edges': left }"></span>
 
-		<span class="Running">{{ running }}</span>
+		<span class="Running">
+			<span class="Publication">emmanuel.style · </span>
+			<span class="Edition">earth edition · </span>
+			{{ sectionOf(route.path).dateline }}{{ sheet }}
+		</span>
 	</div>
 </template>
 
 <style scoped>
 .Furniture {
-	--margin: var(--spacing_fluid-gutter-space-gutter-s);
+	--margin: var(--shell-gutter);
+	--step: 3px;
+	container: furniture / size;
 	position: absolute;
 	inset-block: 0;
 	inset-inline: calc(var(--margin) * -1);
@@ -129,15 +133,21 @@ const running = computed(() => {
 }
 
 /*
- * The piles: one hairline per page, three pixels apart, against the outer edge of
+ * The piles: one hairline per page, up to three pixels apart, against the outer edge of
  * the page. Each grows and shrinks as the pages turn from one to the other.
  */
 .Pile {
 	position: absolute;
 	inset-block: calc(var(--spacing_fluid-flow-space-xs) + 0.6rem)
 		calc(var(--spacing_fluid-tight-space-tight-l) + 0.6rem);
-	width: calc(var(--edges) * 3px);
-	background: repeating-linear-gradient(to right, var(--rule-strong) 0 1px, transparent 1px 3px);
+	width: calc(var(--edges) * var(--step));
+	/* Keep the running line clear even mid-transition when the gutter shrinks. */
+	max-width: calc(var(--margin) - 1.9rem);
+	background: repeating-linear-gradient(
+		to right,
+		var(--rule-strong) 0 1px,
+		transparent 1px var(--step)
+	);
 	transition: width 500ms cubic-bezier(0.22, 0.6, 0.36, 1);
 }
 
@@ -153,14 +163,40 @@ const running = computed(() => {
 .Running {
 	position: absolute;
 	top: 50%;
-	right: calc(var(--margin) * 0.3);
+	right: calc(var(--margin) * 0.1);
+	line-height: 1.1;
 	font-size: var(--typography_fluid-micro-font-size-micro-s);
 	font-variant-numeric: tabular-nums;
-	letter-spacing: 0.22em;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	white-space: nowrap;
 	writing-mode: vertical-rl;
 	transform: translateY(-50%);
+}
+
+/* Shorten the imprint in whole phrases as the space between the crop marks shrinks. */
+@container furniture (height < 40rem) {
+	.Edition {
+		display: none;
+	}
+}
+
+@container furniture (height < 31rem) {
+	.Publication {
+		display: none;
+	}
+}
+
+@container furniture (height < 22rem) {
+	.Running {
+		display: none;
+	}
+}
+
+@media (max-width: 88rem) {
+	.Furniture {
+		--step: 2px;
+	}
 }
 
 /* A margin too narrow for any of it: a phone, a tablet upright. */
