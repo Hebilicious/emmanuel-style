@@ -15,6 +15,7 @@
  */
 import { Hono } from "hono"
 import { cors } from "hono/cors"
+import { isAllowedOrigin } from "./cors"
 import { Favourites } from "./favourites"
 import { type GraphQLRequest, runGraphQL } from "./graphql"
 import { StarCache } from "./stars"
@@ -22,28 +23,6 @@ import { StarCache } from "./stars"
 export { Favourites, StarCache }
 
 const app = new Hono<{ Bindings: Env }>()
-
-/**
- * Origin policy.
- *
- * The allow-list is configuration, not a hardcoded domain, because the site is
- * served from emmanuel.style and previews run on workers.dev and localhost.
- * Anything not on the list is refused rather than echoed, so a stray origin
- * cannot read responses.
- */
-const isAllowedOrigin = (origin: string, configured: string): boolean => {
-	const allowed = configured
-		.split(",")
-		.map((value) => value.trim())
-		.filter(Boolean)
-
-	// With nothing configured, allow same-origin and local development only.
-	if (allowed.length === 0) {
-		return origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")
-	}
-
-	return allowed.includes(origin)
-}
 
 app.use(
 	"/api/*",
