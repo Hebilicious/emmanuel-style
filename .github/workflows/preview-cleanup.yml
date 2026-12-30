@@ -1,0 +1,56 @@
+# Deletes a pull request's Cloudflare Workers preview when the pull request closes.
+name: Preview cleanup
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  cleanup:
+    name: Delete deploy preview
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      CF_SEND_TELEMETRY: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          auto-install: true
+
+      - name: Install site-worker CLI
+        run: pnpm install --frozen-lockfile --filter @emmanuel/site-worker
+
+      - name: Delete preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          name="pr-${{ github.event.pull_request.number }}"
+          if ! out=$(moon run site-worker:delete-pr -- "$name" 2>&1); then
+            echo "$out"
+            if echo "$out" | grep -qiE 'not found|404|does not exist'; then
+              echo "Preview $name already absent."
+            else
+              exit 1
+            fi
+          else
+            echo "$out"
+          fi
+
+      - name: Update preview comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          marker="<!-- deploy-preview -->"
+          comment_id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --paginate --jq ".[] | select(.body | contains(\"${marker}\")) | .id" | head -n 1 || true)
+          if [ -n "$comment_id" ]; then
+            body=$(printf '%s\n**Deploy preview:** deleted after pull request closed.' "$marker")
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" -f body="$body" >/dev/null
+          fi

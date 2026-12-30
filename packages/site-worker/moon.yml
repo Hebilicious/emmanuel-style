@@ -18,8 +18,11 @@ tasks:
     options:
       cache: false
   deploy-pr:
-    command: cf previews deploy --prebuilt
-    deps: [build]
+    command: cf previews deploy
+    deps: [site:build]
     options:
       cache: false
-      runInCI: false
+  delete-pr:
+    command: cf previews delete --worker emmanuel-style --force
+    options:
+      cache: false
