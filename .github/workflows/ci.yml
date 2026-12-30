@@ -33,7 +33,7 @@ jobs:
           fetch-depth: 0
 
       # proto installs the tools `.prototools` pins (moon, Node, pnpm) and puts them on the path.
-      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+      - uses: titon/setup-toolchain@c4aa12fe097d6e6170213db1e7dbe63ab1e23955 # v0.6.6
         with:
           auto-install: true
 
@@ -85,14 +85,14 @@ jobs:
       # the builds above, so the build tasks they depend on do not run again.
       - name: Deploy the API worker
         if: github.event_name == 'push'
-        run: moon run api:deploy --upstream none -- --message "${{ github.sha }}"
+        run: moon run api:deploy --no-dependencies -- --message "${{ github.sha }}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Deploy the site
         if: github.event_name == 'push'
-        run: moon run site-worker:deploy --upstream none -- --message "${{ github.sha }}"
+        run: moon run site-worker:deploy --no-dependencies -- --message "${{ github.sha }}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
